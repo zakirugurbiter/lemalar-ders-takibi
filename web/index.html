@@ -197,12 +197,33 @@ function itemsHtml(items, opt={}){
       (p?`<div class="what">${esc(p.title)}${p.resume?` <span class="tag w"><span>kaldığı yer:</span> <span>${esc(p.resume)}</span></span>`:""}${p.tbd?` <span class="tag w">sayfa belirlenecek</span>`:""}</div>`
       :`<div class="snip">Parça yok. Ayarlar'dan yeni Lem'a ekle.</div>`)+
       (opt.fin?`<div class="acts"><button class="sm pri" data-fin="${i}">Burada kaldık</button></div>`:"")+
-      (opt.abs?`<div class="acts"><button class="sm" data-ab="${esc(it.m.id)}">Gelemeyecek</button></div>`:"")+
+      (opt.abs && p && p.start?`<div class="snip">“${esc(p.start)}…”</div>`:"")+
+      (opt.abs && p && !p.tbd?`<div class="acts"><a class="btn sm" href="${esc(textUrl(p,"osmanlica"))}" target="_blank" rel="noopener">Osmanlıca</a><a class="btn sm" href="${esc(textUrl(p,"latince"))}" target="_blank" rel="noopener">Latin</a></div>`:"")+
+      (opt.abs?`<div class="acts"><button class="sm" data-ab="${esc(it.m.id)}">Gelemeyecek</button>${p&&nextOpen(p)?`<button class="sm" data-mg="${esc(p.id)}">Sonrakiyle birleştir</button>`:""}${p&&p.mergedFrom&&p.mergedFrom.length?`<button class="sm" data-un="${esc(p.id)}">Ayır</button>`:""}</div>`:"")+
       `</div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
   });
   return `<ul class="list">${h}</ul>`;
 }
 let finishing = false;
+const TRM={"ı":"i","İ":"i","ü":"u","ö":"o","ç":"c","ş":"s","ğ":"g","â":"a","î":"i","û":"u","Â":"a","Î":"i","Û":"u"};
+const slugOf = lema => lema.toLocaleLowerCase("tr").replace(/[ıüöçşğâîû]/g,c=>TRM[c]).replace(/['’]/g,"-").replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"");
+const textUrl = (p,tip) => "https://risale.online/oku/lemalar/"+(p.slug||slugOf(p.lema))+"?tip="+tip;
+function nextOpen(p){ const i=S.parts.indexOf(S.parts.find(x=>x.id===p.id)); const n=S.parts[i+1]; return n && !n.done && !n.tbd && n.lema===p.lema ? n : null; }
+function mergeNext(id){
+  const i=S.parts.findIndex(x=>x.id===id), a=S.parts[i], nb=S.parts[i+1]; if(!a||!nb) return;
+  const keep=clone(a); keep.mergedFrom=(a.mergedFrom||[]).concat([{part:clone(nb), prevTitle:a.title, prevP2:a.p2}]);
+  keep.title=a.title+" + "+nb.title; keep.p2=nb.p2||a.p2; keep.custom=true;
+  S.parts.splice(i,2,keep); S.removed=(S.removed||[]).concat(nb.id);
+  toast("Birleştirildi, sonraki parçalar bir kişi kaydı"); save();
+}
+function unmerge(id){
+  const i=S.parts.findIndex(x=>x.id===id), a=S.parts[i]; if(!a||!a.mergedFrom||!a.mergedFrom.length) return;
+  const last=a.mergedFrom[a.mergedFrom.length-1], keep=clone(a);
+  keep.mergedFrom=a.mergedFrom.slice(0,-1); keep.title=last.prevTitle; keep.p2=last.prevP2;
+  if(!keep.mergedFrom.length){ delete keep.custom; delete keep.mergedFrom; }
+  S.parts.splice(i,1,keep,last.part); S.removed=(S.removed||[]).filter(x=>x!==last.part.id);
+  toast("Parçalar ayrıldı"); save();
+}
 function historyHtml(){
   if(!S.history.length) return `<p class="note">Henüz kayıt yok.</p>`;
   return `<ul class="list">${S.history.slice().reverse().map(h=>`<li class="item"><span class="num">•</span><div><div class="who">${esc(fmtDate(new Date(h.date+"T12:00")))}</div><div class="snip">${h.read.map(r=>"<span>"+esc(r.name)+"</span>: <span>"+esc(r.title)+"</span>").join("<br>")}${h.absent&&h.absent.length?"<br><span>Gelmeyen:</span> "+h.absent.map(x=>"<span>"+esc(x)+"</span>").join(", "):""}</div></div><span class="pg">${h.read.length} parça</span></li>`).join("")}</ul>`;
@@ -302,10 +323,11 @@ const PARTS_URL = "https://raw.githubusercontent.com/zakirugurbiter/lemalar-ders
 function mergeParts(remote){
   const local = S.parts, byId = new Map(local.map(p=>[p.id,p]));
   const lemas = new Set(remote.parts.map(r=>r.lema));
-  const merged = remote.parts.map(r=>{
+  const removed = new Set(S.removed||[]);
+  const merged = remote.parts.filter(r=>!removed.has(r.id)).map(r=>{
     const l = byId.get(r.id);
-    if(l && l.done) return l;
-    const n = Object.assign({}, l||{}, { id:r.id, lema:r.lema, title:r.title, p1:r.p1, p2:r.p2, start:r.start||"", summary:r.summary||"", done:false });
+    if(l && (l.done || l.custom)) return l;
+    const n = Object.assign({}, l||{}, { id:r.id, lema:r.lema, title:r.title, p1:r.p1, p2:r.p2, start:r.start||"", summary:r.summary||"", done:false }); if(r.slug) n.slug=r.slug;
     delete n.tbd; return n;
   });
   const ids = new Set(merged.map(p=>p.id));
@@ -421,6 +443,7 @@ const UI = {
  "Resmi kaydet, sonra WhatsApp grubuna resim olarak gönder. Resme basılı tutarak da paylaşabilirsin.":"رسمی صاقلا، صوكره واتس‌اپ غروپنه رسم اوله‌رق گوندر. رسمك اوزرینه باصیلی طوتارق ده پایلاشه‌بیلیرسك.",
  "Parça daha sonra bildirilecek":"پارچه صوكره بیلدیریله‌جك","Bu hafta katılamayacak:":"بو هفته اشتراك ایده‌میه‌جك:","Kaldığı yerden:":"قالدیغی یردن:",
  "Not: Hastalık ya da başka bir sebeple gelemeyecek olan lütfen önceden bildirsin, dersini sıradaki arkadaşımız hazırlasın. Ders nerede kalırsa gelecek hafta oradan devam edilecek.":"نوت: خسته‌لق ویاخود باشقه بر سببله گله‌میه‌جك اولان لطفاً اولجه‌دن بیلدیرسین، درسنی صره‌ده‌كی آرقداشمز حاضرلاسین. درس نره‌ده قالیرسه گله‌جك هفته اورادن دوام ایدیله‌جك.",
+ "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
  "Osmanlıca yazılışları buradan düzeltebilirsin. Boş bırakılanlar Claude ile tamamlanır.":"عثمانلیجه یازیلیشلری بورادن دوزلته‌بیلیرسك. بوش بیراقیلانلر Claude ایله تكمیل ایدیلیر."
@@ -621,6 +644,8 @@ document.addEventListener("click", async e=>{
   if(b.id==="rkBtn") return setRika(!rika);
   if(b.id==="waApp") return APP.shareText(message(weekPlan(), nextMonday()));
   if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
+  if(d.mg) return mergeNext(d.mg);
+  if(d.un) return unmerge(d.un);
   if(b.id==="getParts"){ toast("Parçalar getiriliyor…"); return fetchParts(true); }
   if(b.id==="bkSave"){ APP.setBackupConfig($("#bkRepo").value, $("#bkTok").value); if(!S.members.length){ toast("Kaydedildi. Veri olmadığı için yedek alınmadı."); return; } APP.backup(JSON.stringify(S)); toast("Yedekleniyor…"); return; }
   if(b.id==="bkRestore"){ APP.setBackupConfig($("#bkRepo").value, $("#bkTok").value); APP.restore(); toast("Yedek getiriliyor…"); return; }

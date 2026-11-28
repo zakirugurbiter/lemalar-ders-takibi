@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "note": "Lem'alar ders parçaları (risale.online sayfa numaraları). Yalnızca bölüm başlıkları ve sayfa aralıkları; metin yoktur.",
  "parts": [
   {
@@ -162,7 +162,8 @@
    "p1": 23,
    "p2": 23,
    "start": "âyetinin gāyet mühim bir hakîkatini",
-   "summary": "Hasbünallah ve Lâ havle hakikatlerini anlatması düşünülüp yazılmamış iki lem'a."
+   "summary": "Hasbünallah ve Lâ havle hakikatlerini anlatması düşünülüp yazılmamış iki lem'a.",
+   "slug": "besinci-lem-a"
   },
   {
    "id": "l7a",
@@ -238,6 +239,7 @@
   "Altıncısı": "آلتنجیسی",
   "Yedincisi ve mağfiret îmâsı": "یدنجیسی و مغفرت ایماسی",
   "Bir Tetimme: Birinci ve İkinci Nükte": "بر تتمه: برنجی و ایكنجی نكته",
-  "İkinci Îzâh ve Hâtime": "ایكنجی ایضاح و خاتمه"
+  "İkinci Îzâh ve Hâtime": "ایكنجی ایضاح و خاتمه",
+  "Sonrakiyle birleştir": "صوكرەكیله برلشدیر"
  }
 }
