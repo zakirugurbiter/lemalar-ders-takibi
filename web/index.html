@@ -202,7 +202,7 @@ function itemsHtml(items, opt={}){
       :`<div class="snip">Parça yok. Ayarlar'dan yeni Lem'a ekle.</div>`)+
       (opt.fin?`<div class="acts"><button class="sm pri" data-fin="${i}">Burada kaldık</button></div>`:"")+
       (opt.abs && p && p.start?`<div class="snip">“${esc(p.start)}…”</div>`:"")+
-      (opt.abs && p && !p.tbd?`<div class="acts"><a class="btn sm" href="${esc(textUrl(p,"osmanlica"))}" target="_blank" rel="noopener">Osmanlıca</a><a class="btn sm" href="${esc(textUrl(p,"latince"))}" target="_blank" rel="noopener">Latin</a></div>`:"")+
+      (opt.abs && p && !p.tbd?`<div class="acts">${APP?`<button class="sm pri" data-app="${esc(p.id)}">Uygulamada aç</button>`:""}<a class="btn sm" href="${esc(textUrl(p,"osmanlica"))}" target="_blank" rel="noopener">Osmanlıca</a><a class="btn sm" href="${esc(textUrl(p,"latince"))}" target="_blank" rel="noopener">Latin</a></div>`:"")+
       (opt.abs?`<div class="acts"><button class="sm" data-ab="${esc(it.m.id)}">Gelemeyecek</button>${p&&nextOpen(p)?`<button class="sm" data-mg="${esc(p.id)}">Sonrakiyle birleştir</button>`:""}${p&&p.mergedFrom&&p.mergedFrom.length?`<button class="sm" data-un="${esc(p.id)}">Ayır</button>`:""}</div>`:"")+
       `</div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
   });
@@ -485,6 +485,7 @@ const UI = {
  "Güncelle":"گونجللە","Uygulama sürümü":"تطبیقات نسخه‌سی","Güncellemeleri denetle":"گونجللەمه‌لری دنتله",
  "Buradan başla":"بورادن باشلا","Başla":"باشلا","Hoş geldin":"خوش گلدیك","Program kuruldu":"پروغرام قورولدی",
  "Tamamı":"تمامی","Okunan eser":"اوقونان اثر","Bu esere geç":"بو اثره گچ","Hangi eseri okuyacaksınız?":"هانكی اثری اوقویاجقسكز؟",
+ "Uygulamada aç":"تطبیقاتده آچ","Risale-i Nur uygulaması açılıyor…":"رسالهٔ نور تطبیقاتی آچیلیور…",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -696,6 +697,7 @@ document.addEventListener("click", async e=>{
     save(); if(APP) fetchParts(true); else toast("Eser değişti. Parçalar uygulamada otomatik gelir."); return;
   }
   if(d.from) return startFrom(d.from);
+  if(d.app){ const p=S.parts.find(x=>x.id===d.app); if(p){ toast("Risale-i Nur uygulaması açılıyor…"); APP.openInApp(textUrl(p,"latince"), +p.p1||0); } return; }
   if(d.mg) return mergeNext(d.mg);
   if(d.un) return unmerge(d.un);
   if(b.id==="getParts"){ toast("Parçalar getiriliyor…"); return fetchParts(true); }

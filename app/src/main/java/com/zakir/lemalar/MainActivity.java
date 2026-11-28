@@ -86,23 +86,24 @@ public class MainActivity extends Activity {
 
     /* Open in the web browser, not in another installed app that claims the link
        (the Risale-i Nur app opens at its last position and ignores the section). */
-    private void openInBrowser(Uri u) {
+    private void openInBrowser(Uri u) { openInBrowser(this, u); }
+    static void openInBrowser(Activity a, Uri u) {
         Intent i = new Intent(Intent.ACTION_VIEW, u);
         i.addCategory(Intent.CATEGORY_BROWSABLE);
         try {
-            android.content.pm.ResolveInfo ri = getPackageManager().resolveActivity(
+            android.content.pm.ResolveInfo ri = a.getPackageManager().resolveActivity(
                     new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.example.com")), PackageManager.MATCH_DEFAULT_ONLY);
             String pkg = ri != null && ri.activityInfo != null ? ri.activityInfo.packageName : null;
             if (pkg == null || "android".equals(pkg)) {
-                for (android.content.pm.ResolveInfo r : getPackageManager().queryIntentActivities(
+                for (android.content.pm.ResolveInfo r : a.getPackageManager().queryIntentActivities(
                         new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.example.com")), 0)) {
                     pkg = r.activityInfo.packageName; break;
                 }
             }
             if (pkg != null && !"android".equals(pkg)) i.setPackage(pkg);
-            startActivity(i);
+            a.startActivity(i);
         } catch (Exception e) {
-            try { i.setPackage(null); startActivity(i); } catch (Exception ignored) {}
+            try { i.setPackage(null); a.startActivity(i); } catch (Exception ignored) {}
         }
     }
 
@@ -118,6 +119,27 @@ public class MainActivity extends Activity {
         Bridge(Activity a, WebView w) { act = a; web = w; }
 
         private SharedPreferences prefs() { return act.getSharedPreferences("backup", 0); }
+
+        /* ---- Open a section in the Risale-i Nur app at the right page ---- */
+        @JavascriptInterface
+        public void openInApp(String sectionUrl, int page) {
+            new Thread(() -> {
+                String target = null;
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(sectionUrl).openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(15000);
+                    String html = read(c.getInputStream()); c.disconnect();
+                    java.util.regex.Matcher m = java.util.regex.Pattern.compile("uygulama\\.risale\\.dev/oku/(\\d+)/(\\d+)").matcher(html);
+                    if (m.find()) target = "https://uygulama.risale.dev/oku/" + m.group(1) + "/" + (page > 0 ? page : Integer.parseInt(m.group(2)));
+                } catch (Exception ignored) {}
+                final String t = target;
+                act.runOnUiThread(() -> {
+                    if (t == null) { toast("Uygulama bağlantısı bulunamadı, sitede açılıyor"); openInBrowser(act, Uri.parse(sectionUrl)); return; }
+                    try { act.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(t))); }
+                    catch (Exception e) { openInBrowser(act, Uri.parse(sectionUrl)); }
+                });
+            }).start();
+        }
 
         /* ---- In-app update from the latest GitHub release ---- */
         private static final String REL = "https://api.github.com/repos/zakirugurbiter/lemalar-ders-takibi/releases/latest";
