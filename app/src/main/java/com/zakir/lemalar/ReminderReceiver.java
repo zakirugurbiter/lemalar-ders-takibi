@@ -22,7 +22,7 @@ public class ReminderReceiver extends BroadcastReceiver {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, "ders") : new Notification.Builder(c);
         b.setSmallIcon(android.R.drawable.ic_menu_agenda)
                 .setColor(Color.parseColor("#6B1D2F"))
-                .setContentTitle("Lem'alar dersi")
+                .setContentTitle("Risale-i Nur dersi")
                 .setContentText("Haftanın ders listesini WhatsApp grubuna gönderme zamanı.")
                 .setContentIntent(open)
                 .setAutoCancel(true);

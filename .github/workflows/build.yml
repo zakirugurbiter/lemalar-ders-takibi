@@ -65,7 +65,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Lem'alar Dersi 1.0.${{ github.run_number }}
+          name: Risale-i Nur Haftalık Ders Takibi 1.0.${{ github.run_number }}
           body: |
             Telefona kurmak için aşağıdaki **LemalarDersi.apk** dosyasına dokun, indir ve aç.
             İlk kurulumda "bilinmeyen kaynaklardan yükleme" izni istenebilir.

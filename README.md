@@ -1,6 +1,6 @@
-# Lem'alar Ders Takibi
+# Risale-i Nur Haftalık Ders Takibi
 
-Risale-i Nur Lem'alar mütalaası için haftalık ders dağıtım uygulaması (Android).
+Risale-i Nur ders halkaları için haftalık ders dağıtım uygulaması (Android). Bütün eserler (Sözler, Lem'alar, Mektûbât, Şuâlar, Lâhikalar…) desteklenir.
 
 **İndir:** [En son APK](../../releases/latest)
 

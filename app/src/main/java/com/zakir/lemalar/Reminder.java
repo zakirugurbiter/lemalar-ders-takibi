@@ -65,7 +65,7 @@ final class Reminder {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, "guncelleme") : new Notification.Builder(c);
         b.setSmallIcon(android.R.drawable.stat_sys_download_done)
-                .setContentTitle("Lem'alar Dersi güncellemesi")
+                .setContentTitle("Ders Takibi güncellemesi")
                 .setContentText("Yeni sürüm hazır (" + tag + "). Uygulamayı açıp Güncelle'ye dokun.")
                 .setContentIntent(open).setAutoCancel(true);
         try { nm.notify(2, b.build()); } catch (SecurityException ignored) {}

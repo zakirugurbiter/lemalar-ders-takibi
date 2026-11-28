@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lem'alar Ders Takibi</title>
+<title>Risale-i Nur Haftalık Ders Takibi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -78,7 +78,7 @@ html.rika .snip,html.rika .note{font-size:18px}
 <body>
 <div class="wrap">
 <header>
-  <h1>Lem'alar Ders Takibi</h1>
+  <h1>Risale-i Nur Haftalık Ders Takibi</h1>
   <p class="sub" id="nextLbl">Yükleniyor…</p>
   <div class="prog"><i id="progBar" style="width:0%"></i></div>
   <div class="progt" id="progTxt"></div>
@@ -190,7 +190,7 @@ function header(){
   const maxPg = done.reduce((a,p)=>Math.max(a,+p.p2||0),0);
   $("#progBar").style.width = Math.min(100,maxPg/TOTAL_PAGES*100).toFixed(1)+"%";
   $("#progTxt").textContent = `Kitabın ${TOTAL_PAGES} sayfasından ${maxPg} sayfası okundu (%${Math.round(maxPg/TOTAL_PAGES*100)})`;
-  $("#nextLbl").innerHTML = "<span>Sıradaki ders:</span> <span>"+esc(fmtDate(nextMonday()))+"</span> · <span>"+esc(S.lesson.time)+"</span>";
+  $("#nextLbl").innerHTML = "<span>"+esc(workOf().name)+"</span> · <span>Sıradaki ders:</span> <span>"+esc(fmtDate(nextMonday()))+"</span> · <span>"+esc(S.lesson.time)+"</span>";
 }
 function itemsHtml(items, opt={}){
   let lema=null, h="";
@@ -413,7 +413,7 @@ const sec = (k, title, body) => `<details class="card" data-k="${k}" ${openSet.h
 function vAyar(){
   bar("");
   const days=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
-  return sec("yeni","Yeni Lem'a ekle (metin yapıştır)", splitForm())+
+  return sec("yeni","Yeni bölüm ekle (metin yapıştır)", splitForm())+
   sec("parca","Ders parçaları", partsList())+
   sec("kisi","Kişiler ve sıra", membersList())+
   sec("eser","Okunan eser", `<p class="note">Şu an: <b>${esc(workOf().name)}</b>. Başka bir esere geçersen ders parçaları o eserin parçalarıyla değişir; kişiler, sıra ve geçmiş kayıtlar kalır.</p>
@@ -442,7 +442,7 @@ function render(){
   const ca=$("#cpAll"); if(ca) ca.onclick=()=>copy(aylikText);
   const cb=$("#cpBtn"); if(cb) cb.onclick=()=>copy(message(weekPlan(), nextMonday()));
   $("#rkBtn").textContent = rika ? "Latin" : "رقعه";
-  const TL={hafta:"Bu hafta",aylik:"Aylık plan",ayar:"Ayarlar"}; document.querySelectorAll("#tabs button").forEach(b=>b.textContent=TL[b.dataset.t]); document.querySelector("h1").textContent=workOf().name+" Ders Takibi";
+  const TL={hafta:"Bu hafta",aylik:"Aylık plan",ayar:"Ayarlar"}; document.querySelectorAll("#tabs button").forEach(b=>b.textContent=TL[b.dataset.t]); document.querySelector("h1").textContent="Risale-i Nur Haftalık Ders Takibi";
   if(rika){ rikaPass(document.querySelector("header")); rikaPass($("#tabs")); rikaPass($("#view")); rikaPass($("#bar")); }
 }
 
@@ -452,7 +452,7 @@ const AD = "٠١٢٣٤٥٦٧٨٩";
 const ad = s => String(s).replace(/\d/g, d=>AD[+d]).replace(/%/g,"٪");
 /* Fixed interface text, written by hand. "#" stands for a number. */
 const UI = {
- "Lem'alar Ders Takibi":"لمعالر درس تعقیبی",
+ "Lem'alar Ders Takibi":"لمعالر درس تعقیبی","Risale-i Nur Haftalık Ders Takibi":"رسالهٔ نور هفته‌لق درس تعقیبی",
  "Sıradaki ders:":"صره‌ده‌كی درس:",
  "Kitabın # sayfasından # sayfası okundu (%#)":"كتابك # صحیفه‌سندن # صحیفه‌سی اوقوندی (٪#)",
  "Bu hafta":"بو هفته","Aylık plan":"آیلق پلان","Ayarlar":"آیارلر",
@@ -466,7 +466,7 @@ const UI = {
  "Parça yok. Ayarlar'dan yeni Lem'a ekle.":"پارچه یوق. آیارلردن یكی لمعه اكله.","sayfa belirlenecek":"صحیفه‌سی تعیین ایدیله‌جك","kaldığı yer:":"قالدیغی یر:",
  "Her hafta listenin tamamının okunduğu varsayılır. Ders nerede kalırsa, sonucu kaydettiğinde plan kendiliğinden kayar.":"هر هفته لیسته‌نك تمامی اوقوندیغی فرض ایدیلیر. درس نره‌ده قالیرسه، نتیجه‌یی قید ایتدیككده پلان كندیلیگندن قایار.",
  "Ayın tamamını kopyala":"آیك تمامنی قوپیاله","Bu haftayı paylaş":"بو هفته‌یی پایلاش","Plan için kişi ve parça gerekli.":"پلان ایچون كیمسه و پارچه لازم.",
- "Yeni Lem'a ekle (metin yapıştır)":"یكی لمعه اكله (متن یاپیشدیر)","Ders parçaları":"درس پارچه‌لری","Kişiler ve sıra":"كیمسه‌لر و صره","Ders günü ve saati":"درس گونی و ساعتی","Yedek":"یدك","Osmanlıca yazılışlar":"عثمانلیجه یازیلیشلر",
+ "Yeni bölüm ekle (metin yapıştır)":"یكی بولوم اكله (متن یاپیشدیر)","Yeni Lem'a ekle (metin yapıştır)":"یكی لمعه اكله (متن یاپیشدیر)","Ders parçaları":"درس پارچه‌لری","Kişiler ve sıra":"كیمسه‌لر و صره","Ders günü ve saati":"درس گونی و ساعتی","Yedek":"یدك","Osmanlıca yazılışlar":"عثمانلیجه یازیلیشلر",
  "Sitede Lem'anın metnini seç, kopyala ve aşağıya yapıştır. Uygulama metni nükte ve konu geçişlerine göre kişi başı en fazla yaklaşık # sayfalık parçalara böler. Önce önizlemeyi görürsün, uygunsa eklersin.":"سایتده لمعه‌نك متننی سچ، قوپیاله و آشاغی‌یه یاپیشدیر. متن، نكته و موضوع گچیشلرینه گوره هر كیمسه‌یه اك چوق # صحیفه‌لق پارچه‌لره آیریلیر. اول اوك باقیشی گوریرسك، مناسب ایسه اكلرسك.",
  "Lem'aları sitede aç":"لمعه‌لری سایتده آچ","Lem'a adı":"لمعه‌نك آدی","Başladığı sayfa":"باشلادیغی صحیفه","Metin":"متن","Parçalara böl":"پارچه‌لره بول","Bölünüyor…":"بولونیور…",
  "örn. Üçüncü Lem'a":"مثلا اوچنجی لمعه","örn. #":"مثلا #","Metni buraya yapıştır":"متنی بورایه یاپیشدیر",
