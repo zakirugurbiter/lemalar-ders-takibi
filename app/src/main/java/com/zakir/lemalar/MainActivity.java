@@ -64,7 +64,9 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
                 if ("appassets.androidplatform.net".equals(u.getHost())) return false;
-                try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {}
+                String host = u.getHost() == null ? "" : u.getHost();
+                if (host.endsWith("risale.online")) openInBrowser(u);
+                else { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {} }
                 return true;
             }
         });
@@ -80,6 +82,28 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
         }
         Reminder.ensureScheduled(this);
+    }
+
+    /* Open in the web browser, not in another installed app that claims the link
+       (the Risale-i Nur app opens at its last position and ignores the section). */
+    private void openInBrowser(Uri u) {
+        Intent i = new Intent(Intent.ACTION_VIEW, u);
+        i.addCategory(Intent.CATEGORY_BROWSABLE);
+        try {
+            android.content.pm.ResolveInfo ri = getPackageManager().resolveActivity(
+                    new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.example.com")), PackageManager.MATCH_DEFAULT_ONLY);
+            String pkg = ri != null && ri.activityInfo != null ? ri.activityInfo.packageName : null;
+            if (pkg == null || "android".equals(pkg)) {
+                for (android.content.pm.ResolveInfo r : getPackageManager().queryIntentActivities(
+                        new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.example.com")), 0)) {
+                    pkg = r.activityInfo.packageName; break;
+                }
+            }
+            if (pkg != null && !"android".equals(pkg)) i.setPackage(pkg);
+            startActivity(i);
+        } catch (Exception e) {
+            try { i.setPackage(null); startActivity(i); } catch (Exception ignored) {}
+        }
     }
 
     @Override
