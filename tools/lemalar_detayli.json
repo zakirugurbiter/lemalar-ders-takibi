@@ -1,5 +1,5 @@
 {
- "version": 6,
+ "version": 7,
  "parts": [
   {
    "id": "l1",
@@ -226,6 +226,205 @@
    "p2": 30,
    "start": "Bu Tetimmeye İkinci Îzâh",
    "summary": "Aynı âyetin halifelere dair ikinci izahı; “Hüve” kelimesindeki tevâfuk nüktesi."
+  },
+  {
+   "id": "l9a",
+   "lema": "Sekizinci Lem'a",
+   "title": "Not; Dokuzuncu Lem'a'nın girişi ve Birinci Suâl",
+   "p1": 32,
+   "p2": 33,
+   "start": "Azîz, sıddîk, muhlis, hâlis kardeşim",
+   "summary": "Sekizinci Lem'a'nın Sikke-i Tasdîk-i Gaybî'de olduğu notu; mektubun girişi ve ceddin imzasına dair suâl.",
+   "slug": "dokuzuncu-lem-a"
+  },
+  {
+   "id": "l9b",
+   "lema": "Dokuzuncu Lem'a",
+   "title": "İkinci Suâl (rûh ve vahdetü'l-vücûd)",
+   "p1": 33,
+   "p2": 35,
+   "start": "Azîz kardeşim, senin ikinci suâlin",
+   "summary": "Rûhun mahlûkiyeti; ayna ve güneş temsiliyle vahdetü'l-vücûd meselesi."
+  },
+  {
+   "id": "l9c",
+   "lema": "Dokuzuncu Lem'a",
+   "title": "Üçüncü Suâl (ilm-i cifir)",
+   "p1": 35,
+   "p2": 36,
+   "start": "Üçüncü Suâliniz: İlm-i cifre anahtar",
+   "summary": "İlm-i cifirle meşgul olmanın neden bırakıldığı."
+  },
+  {
+   "id": "l9d",
+   "lema": "Dokuzuncu Lem'a",
+   "title": "Dördüncü Suâl",
+   "p1": 36,
+   "p2": 38,
+   "start": "Dördüncü Suâliniz: Yani sizin değil",
+   "summary": "Hz. İsa'nın babasız doğumu; illet ile hikmetin farkı."
+  },
+  {
+   "id": "l9e",
+   "lema": "Dokuzuncu Lem'a",
+   "title": "Muhyiddîn-i Arabî hakkında zeyl",
+   "p1": 38,
+   "p2": 41,
+   "start": "Muhyiddîn-i Arabî Hakkındaki Suâlin Cevabına",
+   "summary": "Vahdetü'l-vücûd meşrebinin sebepleri ve tevhidin yüksek mertebesi."
+  },
+  {
+   "id": "l10a",
+   "lema": "Onuncu Lem'a",
+   "title": "Giriş ve Birincisi",
+   "p1": 42,
+   "p2": 43,
+   "start": "Hizmet-i Kur'âniyenin bir silsile-i kerâmeti;",
+   "summary": "Hizmette gevşeyenlere gelen şefkat tokatları; müellifin kendi tokadı."
+  },
+  {
+   "id": "l10b",
+   "lema": "Onuncu Lem'a",
+   "title": "İkincisi, Üçüncüsü ve Dördüncüsü",
+   "p1": 43,
+   "p2": 44,
+   "start": "Öz kardeşim ve en birinci",
+   "summary": "Abdülmecîd, Hulûsî Bey ve Hâfız Ahmed'in tokatları."
+  },
+  {
+   "id": "l10c",
+   "lema": "Onuncu Lem'a",
+   "title": "Beşincisi, Altıncısı ve Yedincisi",
+   "p1": 44,
+   "p2": 46,
+   "start": "Hakkı Efendi'dir. Şimdi burada olmadığı",
+   "summary": "Hakkı Efendi, Bekir Efendi ve Şâmlı Hâfız Tevfîk'in tokatları."
+  },
+  {
+   "id": "l10d",
+   "lema": "Onuncu Lem'a",
+   "title": "Sekizincisi'nden On İkincisi'ne kadar",
+   "p1": 46,
+   "p2": 48,
+   "start": "Seyrânî'dir. Bu zât, Husrev gibi",
+   "summary": "Seyrânî, Hâfız Zühdü, Hâfız Ahmed ve Muallim Gâlib'in tokatları."
+  },
+  {
+   "id": "l10e",
+   "lema": "Onuncu Lem'a",
+   "title": "On Üçüncüsü ve On Dördüncüsü (Üç Mustafa)",
+   "p1": 48,
+   "p2": 50,
+   "start": "Hâfız Hâlid'dir. Kendisi diyor:",
+   "summary": "Hâfız Hâlid'in ve üç Mustafa'nın küçük tokatları."
+  },
+  {
+   "id": "l11a",
+   "lema": "On Birinci Lem'a",
+   "title": "Birinci, İkinci ve Üçüncü Nükte",
+   "p1": 51,
+   "p2": 52,
+   "start": "Resûl-ü Ekrem Aleyhissalâtü Vesselâm ferman",
+   "summary": "Fitne zamanında sünnete ittibâın kıymeti; İmâm-ı Rabbânî'nin tespiti; müellifin tecrübesi."
+  },
+  {
+   "id": "l11b",
+   "lema": "On Birinci Lem'a",
+   "title": "Dördüncü Nükte",
+   "p1": 52,
+   "p2": 53,
+   "start": "Bir zaman râbıta-i mevtten ve",
+   "summary": "Râbıta-i mevt içinde âyetle teselli bulunan bir hâl."
+  },
+  {
+   "id": "l11c",
+   "lema": "On Birinci Lem'a",
+   "title": "Beşinci Nükte (“Elhâsıl” ile)",
+   "p1": 53,
+   "p2": 54,
+   "start": "âyet-i azîmesi, ittibâ‘-ı sünnet ne",
+   "summary": "“Allah'ı seviyorsanız bana uyun” âyetinin kıyası; muhabbetullah ittibâı gerektirir."
+  },
+  {
+   "id": "l11d",
+   "lema": "On Birinci Lem'a",
+   "title": "Altıncı Nükte",
+   "p1": 54,
+   "p2": 55,
+   "start": "Yani … âyetinin sırrıyla, kavâid-i",
+   "summary": "Dinin tamamlanması; bid'atler ve sünnetin mertebeleri."
+  },
+  {
+   "id": "l11e",
+   "lema": "On Birinci Lem'a",
+   "title": "Yedinci Nükte",
+   "p1": 55,
+   "p2": 56,
+   "start": "Sünnet-i seniye, edebdir. Hiç bir",
+   "summary": "Sünnet-i seniye edeptir."
+  },
+  {
+   "id": "l11f",
+   "lema": "On Birinci Lem'a",
+   "title": "Sekizinci ve Dokuzuncu Nükte",
+   "p1": 56,
+   "p2": 58,
+   "start": "âyetinden evvelki olan",
+   "summary": "Resûl-ü Ekrem'in şefkatine karşılık; sünnetin her nev'ine bağlılık."
+  },
+  {
+   "id": "l11g",
+   "lema": "On Birinci Lem'a",
+   "title": "Onuncu ve On Birinci Nükte, Hâtime",
+   "p1": 58,
+   "p2": 62,
+   "start": "âyetinde, i‘câzlı bir îcâz vardır.",
+   "summary": "“Allah sizi sevecek” ifadesindeki îcâz; son nükte ve hâtime."
+  },
+  {
+   "id": "l12a",
+   "lema": "On İkinci Lem'a",
+   "title": "Giriş ve Birinci Nükte'nin Birinci Noktası",
+   "p1": 63,
+   "p2": 64,
+   "start": "Re'fet Bey'in iki cüz'î suâlinin",
+   "summary": "Rızık Allah'ın elindedir; açlıktan ölümün hakikati."
+  },
+  {
+   "id": "l12b",
+   "lema": "On İkinci Lem'a",
+   "title": "Birinci Nükte'nin İkinci Noktası",
+   "p1": 64,
+   "p2": 65,
+   "start": "İmkânın envâı var. İmkân-ı aklî",
+   "summary": "İmkân çeşitleri; Seyyid Ahmed-i Bedevî'nin uzun orucu."
+  },
+  {
+   "id": "l12c",
+   "lema": "On İkinci Lem'a",
+   "title": "İkinci Nükte ve Birinci Mes'ele-i Mühimme",
+   "p1": 65,
+   "p2": 67,
+   "start": "İkinci Suâl münâsebetiyle iki mes'ele-i mühimme",
+   "summary": "Yerin de yedi tabaka olması."
+  },
+  {
+   "id": "l12d",
+   "lema": "On İkinci Lem'a",
+   "title": "İkinci Mes'ele-i Mühimme",
+   "p1": 67,
+   "p2": 69,
+   "start": "Şu âyet-i kerîmeler gibi müteaddid",
+   "summary": "Yedi gök: eski ve yeni felsefenin hatası, Kur'ân'ın orta yolu."
+  },
+  {
+   "id": "l12e",
+   "lema": "On İkinci Lem'a",
+   "title": "Elhâsıl ve kapanış",
+   "p1": 69,
+   "p2": 70,
+   "start": "Elhâsıl: Kadîr-i Zülcelâl, esîr maddesinden",
+   "summary": "Âyetlerin çok katmanlı ma'nâları ve kapanış duası."
   }
  ],
  "ota": {
@@ -249,6 +448,29 @@
   "Bir Tetimme: Birinci ve İkinci Nükte": "بر تتمه: برنجی و ایكنجی نكته",
   "İkinci Îzâh ve Hâtime": "ایكنجی ایضاح و خاتمه",
   "Sonrakiyle birleştir": "صوكرەكیله برلشدیر",
-  "Hz. Yûnus'un münâcâtı (tamamı)": "حضرت یونسك مناجاتی (تمامی)"
+  "Hz. Yûnus'un münâcâtı (tamamı)": "حضرت یونسك مناجاتی (تمامی)",
+  "Sekizinci Lem'a notu; Dokuzuncu Lem'a girişi ve Birinci Suâl": "سكزنجی لمعه نوتی؛ طقوزنجی لمعه مدخلی و برنجی سؤال",
+  "İkinci Suâl (rûh ve vahdetü'l-vücûd)": "ایكنجی سؤال (روح و وحدة الوجود)",
+  "Üçüncü Suâl (ilm-i cifir)": "اوچنجی سؤال (علم جفر)",
+  "Dördüncü Suâl": "دردنجی سؤال",
+  "Muhyiddîn-i Arabî hakkında zeyl": "محی الدین عربی حقنده ذیل",
+  "Giriş ve Birincisi": "مدخل و برنجیسی",
+  "İkincisi, Üçüncüsü ve Dördüncüsü": "ایكنجیسی، اوچنجیسی و دردنجیسی",
+  "Beşincisi, Altıncısı ve Yedincisi": "بشنجیسی، آلتنجیسی و یدنجیسی",
+  "Sekizincisi'nden On İkincisi'ne kadar": "سكزنجیسندن اون ایكنجیسنه قدر",
+  "On Üçüncüsü ve On Dördüncüsü (Üç Mustafa)": "اون اوچنجیسی و اون دردنجیسی (اوچ مصطفی)",
+  "Birinci, İkinci ve Üçüncü Nükte": "برنجی، ایكنجی و اوچنجی نكته",
+  "Dördüncü Nükte": "دردنجی نكته",
+  "Beşinci Nükte (“Elhâsıl” ile)": "بشنجی نكته («الحاصل» ایله)",
+  "Altıncı Nükte": "آلتنجی نكته",
+  "Yedinci Nükte": "یدنجی نكته",
+  "Sekizinci ve Dokuzuncu Nükte": "سكزنجی و طقوزنجی نكته",
+  "Onuncu ve On Birinci Nükte, Hâtime": "اوننجی و اون برنجی نكته، خاتمه",
+  "Giriş ve Birinci Nükte'nin Birinci Noktası": "مدخل و برنجی نكته‌نك برنجی نقطه‌سی",
+  "Birinci Nükte'nin İkinci Noktası": "برنجی نكته‌نك ایكنجی نقطه‌سی",
+  "İkinci Nükte ve Birinci Mes'ele-i Mühimme": "ایكنجی نكته و برنجی مسئلهٔ مهمه",
+  "İkinci Mes'ele-i Mühimme": "ایكنجی مسئلهٔ مهمه",
+  "Elhâsıl ve kapanış": "الحاصل و قاپانیش",
+  "Not; Dokuzuncu Lem'a'nın girişi ve Birinci Suâl": "نوت؛ طقوزنجی لمعه‌نك مدخلی و برنجی سؤال"
  }
 }

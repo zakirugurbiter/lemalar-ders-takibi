@@ -52,7 +52,7 @@ for wid in ORDER:
         done_lemas=set()
         if wid=="lemalar":
             parts=[dict(p) for p in detailed["parts"]]
-            done_lemas={p["lema"] for p in parts}|{"Beşinci Lem'a","Altıncı Lem'a"}
+            done_lemas={p["lema"] for p in parts}|{"Beşinci Lem'a","Altıncı Lem'a","Sekizinci Lem'a","Dokuzuncu Lem'a"}
         for i,s in enumerate(secs):
             if s in done_lemas: continue
             parts.append(dict(id=f"{wid}:s{i+1}", lema=s, title="Tamamı", slug=slug(s), sec=True))

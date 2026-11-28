@@ -336,7 +336,7 @@ function mergeParts(remote){
   });
   const ids = new Set(merged.map(p=>p.id));
   /* Keep the user's own parts; drop empty placeholders the new list now covers. */
-  const extra = local.filter(p=>!ids.has(p.id) && (p.done || p.p1 || !lemas.has(p.lema)));
+  const extra = local.filter(p=>!ids.has(p.id) && (p.done || ((p.p1 || !lemas.has(p.lema)) && !String(p.id).includes(":"))));
   extra.forEach(p=>{ let at = -1; merged.forEach((m,i)=>{ if(m.lema===p.lema) at=i; }); if(at<0 && p.done) at=-1; merged.splice(at<0 ? (p.done?0:merged.length) : at+1, 0, p); });
   S.parts = merged.sort((a,b)=> (b.done?1:0)-(a.done?1:0) || 0);
   S.ota = Object.assign({}, S.ota||{}, remote.ota||{});
