@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "works": [
+  {
+   "id": "sozler",
+   "name": "Sözler",
+   "pages": 379,
+   "count": 33,
+   "detailed": false
+  },
+  {
+   "id": "lemalar",
+   "name": "Lem'alar",
+   "pages": 419,
+   "count": 52,
+   "detailed": true
+  },
+  {
+   "id": "mektubat",
+   "name": "Mektûbât",
+   "pages": 515,
+   "count": 37,
+   "detailed": false
+  },
+  {
+   "id": "sualar",
+   "name": "Şuâlar",
+   "pages": 628,
+   "count": 15,
+   "detailed": false
+  },
+  {
+   "id": "isaratul-i-caz",
+   "name": "İşârâtü'l-İ'câz",
+   "pages": 284,
+   "count": 7,
+   "detailed": false
+  },
+  {
+   "id": "mesnevi-i-nuriye",
+   "name": "Mesnevî-i Nûriye",
+   "pages": 294,
+   "count": 21,
+   "detailed": false
+  },
+  {
+   "id": "muhakemat",
+   "name": "Muhâkemât",
+   "pages": 162,
+   "count": 81,
+   "detailed": false
+  },
+  {
+   "id": "asa-yi-musa",
+   "name": "Asâ-yı Mûsâ",
+   "pages": 318,
+   "count": 28,
+   "detailed": false
+  },
+  {
+   "id": "zulfikar",
+   "name": "Zülfikār",
+   "pages": 375,
+   "count": 5,
+   "detailed": false
+  },
+  {
+   "id": "tilsimlar",
+   "name": "Tılsımlar",
+   "pages": 164,
+   "count": 18,
+   "detailed": false
+  },
+  {
+   "id": "siracun-nur",
+   "name": "Sirâcü'n-Nûr",
+   "pages": 309,
+   "count": 9,
+   "detailed": false
+  },
+  {
+   "id": "sikke-i-tasdik-i-gaybi",
+   "name": "Sikke-i Tasdîk-i Gaybî",
+   "pages": 250,
+   "count": 7,
+   "detailed": false
+  },
+  {
+   "id": "genclik-rehberi",
+   "name": "Gençlik Rehberi",
+   "pages": 83,
+   "count": 10,
+   "detailed": false
+  },
+  {
+   "id": "hanimlar-rehberi",
+   "name": "Hanımlar Rehberi",
+   "pages": 161,
+   "count": 19,
+   "detailed": false
+  },
+  {
+   "id": "bes-risale",
+   "name": "Beş Risâle",
+   "pages": 94,
+   "count": 7,
+   "detailed": false
+  },
+  {
+   "id": "nurun-ilk-kapisi",
+   "name": "Nur'un İlk Kapısı",
+   "pages": 157,
+   "count": 79,
+   "detailed": false
+  },
+  {
+   "id": "barla-lahikasi",
+   "name": "Barla Lâhikası",
+   "pages": 368,
+   "count": 300,
+   "detailed": false
+  },
+  {
+   "id": "kastamonu-lahikasi",
+   "name": "Kastamonu Lâhikası",
+   "pages": 343,
+   "count": 170,
+   "detailed": false
+  },
+  {
+   "id": "emirdag-lahikasi-1",
+   "name": "Emirdağ Lâhikası 1",
+   "pages": 464,
+   "count": 161,
+   "detailed": false
+  },
+  {
+   "id": "emirdag-lahikasi-2",
+   "name": "Emirdağ Lâhikası 2",
+   "pages": 475,
+   "count": 193,
+   "detailed": false
+  },
+  {
+   "id": "emirdag-lahikasi-3",
+   "name": "Emirdağ Lâhikası 3",
+   "pages": 460,
+   "count": 152,
+   "detailed": false
+  },
+  {
+   "id": "emirdag-lahikasi-4",
+   "name": "Emirdağ Lâhikası 4",
+   "pages": 562,
+   "count": 215,
+   "detailed": false
+  },
+  {
+   "id": "secme-lahikalar",
+   "name": "Seçme Lâhikalar",
+   "pages": 318,
+   "count": 21,
+   "detailed": false
+  },
+  {
+   "id": "lahikaya-parlak-bir-zeyl",
+   "name": "Lâhikaya Parlak Bir Zeyl",
+   "pages": 229,
+   "count": 115,
+   "detailed": false
+  }
+ ]
+}

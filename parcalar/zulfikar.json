@@ -1,0 +1,49 @@
+{
+"version": 1,
+"work": "zulfikar",
+"name": "Zülfikār",
+"pages": 375,
+"parts": [
+{
+"id": "zulfikar:s1",
+"lema": "Risâle-i Nûr’un, felsefenin yalnız muzır kısmına hücûm ettiğine dâir bir mektûb",
+"title": "Tamamı",
+"slug": "risale-i-nur-un-felsefenin-yalniz-muzir-kismina-hucum-ettigine-dair-bir-mektub",
+"sec": true,
+"work": "zulfikar"
+},
+{
+"id": "zulfikar:s2",
+"lema": "Risâle-i Nûr hakkında gelecek i‘tirâzlara cevab olmak üzere yazılan bir mektûb",
+"title": "Tamamı",
+"slug": "risale-i-nur-hakkinda-gelecek-i-tirazlara-cevab-olmak-uzere-yazilan-bir-mektub",
+"sec": true,
+"work": "zulfikar"
+},
+{
+"id": "zulfikar:s3",
+"lema": "Onuncu Söz",
+"title": "Tamamı",
+"slug": "onuncu-soz",
+"sec": true,
+"work": "zulfikar"
+},
+{
+"id": "zulfikar:s4",
+"lema": "Yirmi Beşinci Söz",
+"title": "Tamamı",
+"slug": "yirmi-besinci-soz",
+"sec": true,
+"work": "zulfikar"
+},
+{
+"id": "zulfikar:s5",
+"lema": "On Dokuzuncu Mektub",
+"title": "Tamamı",
+"slug": "on-dokuzuncu-mektub",
+"sec": true,
+"work": "zulfikar"
+}
+],
+"ota": {}
+}

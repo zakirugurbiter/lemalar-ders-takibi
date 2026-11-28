@@ -1,0 +1,89 @@
+{
+"version": 1,
+"work": "genclik-rehberi",
+"name": "Gençlik Rehberi",
+"pages": 83,
+"parts": [
+{
+"id": "genclik-rehberi:s1",
+"lema": "Câzibedâr bir fitne içinde bulunan ve daha aklını kaybetmeyen bazı gençlerle bir muhâveredir",
+"title": "Tamamı",
+"slug": "cazibedar-bir-fitne-icinde-bulunan-ve-daha-aklini-kaybetmeyen-bazi-genclerle-bir-muhaveredir",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s2",
+"lema": "Bir zaman Eskişehir Hapishanesinin penceresinde oturmuştum",
+"title": "Tamamı",
+"slug": "bir-zaman-eskisehir-hapishanesinin-penceresinde-oturmustum",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s3",
+"lema": "Birden ihtar edilen bir mes'ele-i mühimme",
+"title": "Tamamı",
+"slug": "birden-ihtar-edilen-bir-mes-ele-i-muhimme",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s4",
+"lema": "Birkaç bîçare gençlere verilen bir tenbîh, bir ders ve bir ihtârdır",
+"title": "Tamamı",
+"slug": "birkac-bicare-genclere-verilen-bir-tenbih-bir-ders-ve-bir-ihtardir",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s5",
+"lema": "Risâle-i Nûr talebeleri tarafından sorulan bir suâle cevab",
+"title": "Tamamı",
+"slug": "risale-i-nur-talebeleri-tarafindan-sorulan-bir-suale-cevab",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s6",
+"lema": "Leyle-i Kadir'de ihtâr edilen bir mes'ele-i mühimme",
+"title": "Tamamı",
+"slug": "leyle-i-kadir-de-ihtar-edilen-bir-mes-ele-i-muhimme",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s7",
+"lema": "Yedinci Recâ",
+"title": "Tamamı",
+"slug": "yedinci-reca",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s8",
+"lema": "Altıncı Mesele",
+"title": "Tamamı",
+"slug": "altinci-mesele",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s9",
+"lema": "Dokuzuncu Şuâ‘",
+"title": "Tamamı",
+"slug": "dokuzuncu-sua",
+"sec": true,
+"work": "genclik-rehberi"
+},
+{
+"id": "genclik-rehberi:s10",
+"lema": "Dua",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "genclik-rehberi"
+}
+],
+"ota": {}
+}

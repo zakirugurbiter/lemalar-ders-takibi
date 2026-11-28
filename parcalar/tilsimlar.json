@@ -1,0 +1,153 @@
+{
+"version": 1,
+"work": "tilsimlar",
+"name": "Tılsımlar",
+"pages": 164,
+"parts": [
+{
+"id": "tilsimlar:s1",
+"lema": "Birinci Söz",
+"title": "Tamamı",
+"slug": "birinci-soz",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s2",
+"lema": "On Dördüncü Lem‘a’nın İkinci Makamı",
+"title": "Tamamı",
+"slug": "on-dorduncu-lem-a-nin-ikinci-makami",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s3",
+"lema": "On Birinci Söz",
+"title": "Tamamı",
+"slug": "on-birinci-soz",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s4",
+"lema": "On Altıncı Söz",
+"title": "Tamamı",
+"slug": "on-altinci-soz",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s5",
+"lema": "Yirminci Mektub’un Onuncu Kelimesi",
+"title": "Tamamı",
+"slug": "yirminci-mektub-un-onuncu-kelimesi",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s6",
+"lema": "On Birinci Kelime",
+"title": "Tamamı",
+"slug": "on-birinci-kelime",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s7",
+"lema": "Onuncu Kelimenin Zeyli",
+"title": "Tamamı",
+"slug": "onuncu-kelimenin-zeyli",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s8",
+"lema": "Yirmi İkinci Söz’ün İkinci Makamı",
+"title": "Tamamı",
+"slug": "yirmi-ikinci-soz-un-ikinci-makami",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s9",
+"lema": "Yirmi Dördüncü Mektub",
+"title": "Tamamı",
+"slug": "yirmi-dorduncu-mektub",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s10",
+"lema": "Yirmi Altıncı Söz",
+"title": "Tamamı",
+"slug": "yirmi-altinci-soz",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s11",
+"lema": "Yirmi Yedinci Söz’ün Zeyli",
+"title": "Tamamı",
+"slug": "yirmi-yedinci-soz-un-zeyli",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s12",
+"lema": "Yirmi Dokuzuncu Söz’ün İkinci Maksadı",
+"title": "Tamamı",
+"slug": "yirmi-dokuzuncu-soz-un-ikinci-maksadi",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s13",
+"lema": "Otuzuncu Söz’ün İkinci Maksadı",
+"title": "Tamamı",
+"slug": "otuzuncu-soz-un-ikinci-maksadi",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s14",
+"lema": "Yirmi Dördüncü Söz’ün Beşinci Dalı",
+"title": "Tamamı",
+"slug": "yirmi-dorduncu-soz-un-besinci-dali",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s15",
+"lema": "Otuz Birinci Söz’ün Dördüncü Esası",
+"title": "Tamamı",
+"slug": "otuz-birinci-soz-un-dorduncu-esasi",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s16",
+"lema": "Dördüncü Şuâ‘ın Birinci Mertebesi",
+"title": "Tamamı",
+"slug": "dorduncu-sua-in-birinci-mertebesi",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s17",
+"lema": "Hasan Feyzi’nin Bir Kasîdesi",
+"title": "Tamamı",
+"slug": "hasan-feyzi-nin-bir-kasidesi",
+"sec": true,
+"work": "tilsimlar"
+},
+{
+"id": "tilsimlar:s18",
+"lema": "Duâ",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "tilsimlar"
+}
+],
+"ota": {}
+}

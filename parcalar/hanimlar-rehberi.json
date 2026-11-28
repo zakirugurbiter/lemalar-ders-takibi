@@ -1,0 +1,161 @@
+{
+"version": 1,
+"work": "hanimlar-rehberi",
+"name": "Hanımlar Rehberi",
+"pages": 161,
+"parts": [
+{
+"id": "hanimlar-rehberi:s1",
+"lema": "Ehl-i îmân âhiret hemşirelerim olan kadınlar tâifesiyle bir muhâveredir",
+"title": "Tamamı",
+"slug": "ehl-i-iman-ahiret-hemsirelerim-olan-kadinlar-taifesiyle-bir-muhaveredir",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s2",
+"lema": "İhtiyâr kadınlara ehemmiyetli bir müjde.. ve bekâr kalmak isteyen genç kızlara bir ihtâr",
+"title": "Tamamı",
+"slug": "ihtiyar-kadinlara-ehemmiyetli-bir-mujde-ve-bekar-kalmak-isteyen-genc-kizlara-bir-ihtar",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s3",
+"lema": "Gāyet ehemmiyetli bir hakîkate gāyet kısa bir işaret",
+"title": "Tamamı",
+"slug": "gayet-ehemmiyetli-bir-hakikate-gayet-kisa-bir-isaret",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s4",
+"lema": "“Neden sünnet-i seniyeye muhâlif olarak mücerred kaldın, yani evlenmedin?” suâline cevab",
+"title": "Tamamı",
+"slug": "neden-sunnet-i-seniyeye-muhalif-olarak-mucerred-kaldin-yani-evlenmedin-sualine-cevab",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s5",
+"lema": "İhtiyârlar Risâlesi’nden Yedi Recâ",
+"title": "Tamamı",
+"slug": "ihtiyarlar-risalesi-nden-yedi-reca",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s6",
+"lema": "Yirmi Dördüncü Lem‘a",
+"title": "Tamamı",
+"slug": "yirmi-dorduncu-lem-a",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s7",
+"lema": "Lemeât Risâlesi’nden",
+"title": "Tamamı",
+"slug": "lemeat-risalesi-nden",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s8",
+"lema": "Yedinci Mektub",
+"title": "Tamamı",
+"slug": "yedinci-mektub",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s9",
+"lema": "Münâzarât Risâlesi’nden",
+"title": "Tamamı",
+"slug": "munazarat-risalesi-nden",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s10",
+"lema": "Otuz İkinci Söz’ün Üçüncü Mevkıfı’ndan",
+"title": "Tamamı",
+"slug": "otuz-ikinci-soz-un-ucuncu-mevkifi-ndan",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s11",
+"lema": "Münâcât",
+"title": "Tamamı",
+"slug": "munacat",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s12",
+"lema": "On Yedinci Mektub",
+"title": "Tamamı",
+"slug": "on-yedinci-mektub",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s13",
+"lema": "Çocuk vefeyâtıyla münâsebetdâr bir mektub parçası",
+"title": "Tamamı",
+"slug": "cocuk-vefeyatiyla-munasebetdar-bir-mektub-parcasi",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s14",
+"lema": "Emirdağı’nın ma‘nîdar bir hâtırası",
+"title": "Tamamı",
+"slug": "emirdagi-nin-ma-nidar-bir-hatirasi",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s15",
+"lema": "Risâle-i Nûr’un fıtrî talebeleri",
+"title": "Tamamı",
+"slug": "risale-i-nur-un-fitri-talebeleri",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s16",
+"lema": "On İkinci Nota",
+"title": "Tamamı",
+"slug": "on-ikinci-nota",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s17",
+"lema": "Altıncı Söz",
+"title": "Tamamı",
+"slug": "altinci-soz",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s18",
+"lema": "Yirmi Birinci Söz",
+"title": "Tamamı",
+"slug": "yirmi-birinci-soz",
+"sec": true,
+"work": "hanimlar-rehberi"
+},
+{
+"id": "hanimlar-rehberi:s19",
+"lema": "Duâ",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "hanimlar-rehberi"
+}
+],
+"ota": {}
+}

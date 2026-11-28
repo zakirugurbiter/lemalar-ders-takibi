@@ -1,0 +1,273 @@
+{
+"version": 1,
+"work": "sozler",
+"name": "Sözler",
+"pages": 379,
+"parts": [
+{
+"id": "sozler:s1",
+"lema": "Birinci Söz",
+"title": "Tamamı",
+"slug": "birinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s2",
+"lema": "İkinci Söz",
+"title": "Tamamı",
+"slug": "ikinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s3",
+"lema": "Üçüncü Söz",
+"title": "Tamamı",
+"slug": "ucuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s4",
+"lema": "Dördüncü Söz",
+"title": "Tamamı",
+"slug": "dorduncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s5",
+"lema": "Beşinci Söz",
+"title": "Tamamı",
+"slug": "besinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s6",
+"lema": "Altıncı Söz",
+"title": "Tamamı",
+"slug": "altinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s7",
+"lema": "Yedinci Söz",
+"title": "Tamamı",
+"slug": "yedinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s8",
+"lema": "Sekizinci Söz",
+"title": "Tamamı",
+"slug": "sekizinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s9",
+"lema": "Dokuzuncu Söz",
+"title": "Tamamı",
+"slug": "dokuzuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s10",
+"lema": "Onuncu Söz",
+"title": "Tamamı",
+"slug": "onuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s11",
+"lema": "On Birinci Söz",
+"title": "Tamamı",
+"slug": "on-birinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s12",
+"lema": "On İkinci Söz",
+"title": "Tamamı",
+"slug": "on-ikinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s13",
+"lema": "On Üçüncü Söz",
+"title": "Tamamı",
+"slug": "on-ucuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s14",
+"lema": "On Dördüncü Söz",
+"title": "Tamamı",
+"slug": "on-dorduncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s15",
+"lema": "On Beşinci Söz",
+"title": "Tamamı",
+"slug": "on-besinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s16",
+"lema": "On Altıncı Söz",
+"title": "Tamamı",
+"slug": "on-altinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s17",
+"lema": "On Yedinci Söz",
+"title": "Tamamı",
+"slug": "on-yedinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s18",
+"lema": "On Sekizinci Söz",
+"title": "Tamamı",
+"slug": "on-sekizinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s19",
+"lema": "On Dokuzuncu Söz",
+"title": "Tamamı",
+"slug": "on-dokuzuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s20",
+"lema": "Yirminci Söz",
+"title": "Tamamı",
+"slug": "yirminci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s21",
+"lema": "Yirmi Birinci Söz",
+"title": "Tamamı",
+"slug": "yirmi-birinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s22",
+"lema": "Yirmi İkinci Söz",
+"title": "Tamamı",
+"slug": "yirmi-ikinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s23",
+"lema": "Yirmi Üçüncü Söz",
+"title": "Tamamı",
+"slug": "yirmi-ucuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s24",
+"lema": "Yirmi Dördüncü Söz",
+"title": "Tamamı",
+"slug": "yirmi-dorduncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s25",
+"lema": "Yirmi Beşinci Söz",
+"title": "Tamamı",
+"slug": "yirmi-besinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s26",
+"lema": "Yirmi Altıncı Söz",
+"title": "Tamamı",
+"slug": "yirmi-altinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s27",
+"lema": "Yirmi Yedinci Söz",
+"title": "Tamamı",
+"slug": "yirmi-yedinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s28",
+"lema": "Yirmi Sekizinci Söz",
+"title": "Tamamı",
+"slug": "yirmi-sekizinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s29",
+"lema": "Yirmi Dokuzuncu Söz",
+"title": "Tamamı",
+"slug": "yirmi-dokuzuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s30",
+"lema": "Otuzuncu Söz",
+"title": "Tamamı",
+"slug": "otuzuncu-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s31",
+"lema": "Otuz Birinci Söz",
+"title": "Tamamı",
+"slug": "otuz-birinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s32",
+"lema": "Otuz İkinci Söz",
+"title": "Tamamı",
+"slug": "otuz-ikinci-soz",
+"sec": true,
+"work": "sozler"
+},
+{
+"id": "sozler:s33",
+"lema": "Otuz Üçüncü Söz",
+"title": "Tamamı",
+"slug": "otuz-ucuncu-soz",
+"sec": true,
+"work": "sozler"
+}
+],
+"ota": {}
+}

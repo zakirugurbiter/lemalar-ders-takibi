@@ -1,0 +1,233 @@
+{
+"version": 1,
+"work": "asa-yi-musa",
+"name": "Asâ-yı Mûsâ",
+"pages": 318,
+"parts": [
+{
+"id": "asa-yi-musa:s1",
+"lema": "Birinci Mes’ele",
+"title": "Tamamı",
+"slug": "birinci-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s2",
+"lema": "İkinci Mes’ele",
+"title": "Tamamı",
+"slug": "ikinci-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s3",
+"lema": "Üçüncü Mes’ele",
+"title": "Tamamı",
+"slug": "ucuncu-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s4",
+"lema": "Dördüncü Mes’ele",
+"title": "Tamamı",
+"slug": "dorduncu-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s5",
+"lema": "Beşinci Mes’ele",
+"title": "Tamamı",
+"slug": "besinci-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s6",
+"lema": "Altıncı Mes’ele",
+"title": "Tamamı",
+"slug": "altinci-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s7",
+"lema": "Yedinci Mes’ele",
+"title": "Tamamı",
+"slug": "yedinci-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s8",
+"lema": "Sekizinci Mes’ele",
+"title": "Tamamı",
+"slug": "sekizinci-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s9",
+"lema": "Dokuzuncu Mes’ele",
+"title": "Tamamı",
+"slug": "dokuzuncu-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s10",
+"lema": "Onuncu Mes’ele",
+"title": "Tamamı",
+"slug": "onuncu-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s11",
+"lema": "On Birinci Mes’ele",
+"title": "Tamamı",
+"slug": "on-birinci-mes-ele",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s12",
+"lema": "Birinci Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "birinci-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s13",
+"lema": "İkinci Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "ikinci-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s14",
+"lema": "Üçüncü Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "ucuncu-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s15",
+"lema": "Dördüncü Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "dorduncu-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s16",
+"lema": "Beşinci Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "besinci-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s17",
+"lema": "Altıncı Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "altinci-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s18",
+"lema": "Yedinci Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "yedinci-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s19",
+"lema": "Sekizinci Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "sekizinci-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s20",
+"lema": "Dokuzuncu Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "dokuzuncu-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s21",
+"lema": "Onuncu Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "onuncu-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s22",
+"lema": "On Birinci Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "on-birinci-huccet-i-imaniye",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s23",
+"lema": "Yirminci Lem‘a",
+"title": "Tamamı",
+"slug": "yirminci-lem-a",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s24",
+"lema": "Yirmi Birinci Lem‘a",
+"title": "Tamamı",
+"slug": "yirmi-birinci-lem-a",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s25",
+"lema": "On Dokuzuncu Lem‘a",
+"title": "Tamamı",
+"slug": "on-dokuzuncu-lem-a",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s26",
+"lema": "Şükür Risâlesi",
+"title": "Tamamı",
+"slug": "sukur-risalesi",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s27",
+"lema": "Hulâsatü’l-Hulâsa",
+"title": "Tamamı",
+"slug": "hulasatu-l-hulasa",
+"sec": true,
+"work": "asa-yi-musa"
+},
+{
+"id": "asa-yi-musa:s28",
+"lema": "Dua",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "asa-yi-musa"
+}
+],
+"ota": {}
+}

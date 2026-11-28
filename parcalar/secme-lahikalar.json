@@ -1,0 +1,177 @@
+{
+"version": 1,
+"work": "secme-lahikalar",
+"name": "Seçme Lâhikalar",
+"pages": 318,
+"parts": [
+{
+"id": "secme-lahikalar:s1",
+"lema": "Risâle-i Nûr",
+"title": "Tamamı",
+"slug": "risale-i-nur",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s2",
+"lema": "Risâle-i Nûr’un Gâyesi",
+"title": "Tamamı",
+"slug": "risale-i-nur-un-gayesi",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s3",
+"lema": "Risâle-i Nûr’un Mâhiyeti",
+"title": "Tamamı",
+"slug": "risale-i-nur-un-mahiyeti",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s4",
+"lema": "Husrev Efendi’nin Bâzı Husûsiyetleri",
+"title": "Tamamı",
+"slug": "husrev-efendi-nin-bazi-hususiyetleri",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s5",
+"lema": "Risâle-i Nûr Talebesinin Vazîfesi",
+"title": "Tamamı",
+"slug": "risale-i-nur-talebesinin-vazifesi",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s6",
+"lema": "Risâle-i Nûr Talebelerinin Hüsn-ü Âkıbetleri",
+"title": "Tamamı",
+"slug": "risale-i-nur-talebelerinin-husn-u-akibetleri",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s7",
+"lema": "Husrev Efendi ve Tevâfuklu Kur’ân-ı Kerîm",
+"title": "Tamamı",
+"slug": "husrev-efendi-ve-tevafuklu-kur-an-i-kerim",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s8",
+"lema": "Hazret-i Üstâdın Takvâsı",
+"title": "Tamamı",
+"slug": "hazret-i-ustadin-takvasi",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s9",
+"lema": "Hazret-i Üstâdın Husûsiyetleri",
+"title": "Tamamı",
+"slug": "hazret-i-ustadin-hususiyetleri",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s10",
+"lema": "Hazret-i Üstâdın Gâyesi",
+"title": "Tamamı",
+"slug": "hazret-i-ustadin-gayesi",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s11",
+"lema": "Risâle-i Nûr Talebelerinin Şahs-ı Ma‘nevîsi",
+"title": "Tamamı",
+"slug": "risale-i-nur-talebelerinin-sahs-i-ma-nevisi",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s12",
+"lema": "Hazret-i Üstâdın Târihçe-i Hayâtı",
+"title": "Tamamı",
+"slug": "hazret-i-ustadin-tarihce-i-hayati",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s13",
+"lema": "Husrev Efendi’nin Hizmetleri",
+"title": "Tamamı",
+"slug": "husrev-efendi-nin-hizmetleri",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s14",
+"lema": "Husrev Efendi’nin Hayrü’l-Halef Olması",
+"title": "Tamamı",
+"slug": "husrev-efendi-nin-hayru-l-halef-olmasi",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s15",
+"lema": "Risâle-i Nûr ile Hizmetin Kıymeti",
+"title": "Tamamı",
+"slug": "risale-i-nur-ile-hizmetin-kiymeti",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s16",
+"lema": "Risâle-i Nûr ile Hizmetin Mükâfâtı",
+"title": "Tamamı",
+"slug": "risale-i-nur-ile-hizmetin-mukafati",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s17",
+"lema": "Risâle-i Nûr’un Husûsiyetleri",
+"title": "Tamamı",
+"slug": "risale-i-nur-un-hususiyetleri",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s18",
+"lema": "Risâle-i Nûr Talebelerinin Birbirine Karşı Sorumlulukları",
+"title": "Tamamı",
+"slug": "risale-i-nur-talebelerinin-birbirine-karsi-sorumluluklari",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s19",
+"lema": "Risâle-i Nûr Talebesinin Husûsiyetleri",
+"title": "Tamamı",
+"slug": "risale-i-nur-talebesinin-hususiyetleri",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s20",
+"lema": "Hazret-i Üstâdın Müceddidliği",
+"title": "Tamamı",
+"slug": "hazret-i-ustadin-muceddidligi",
+"sec": true,
+"work": "secme-lahikalar"
+},
+{
+"id": "secme-lahikalar:s21",
+"lema": "Muhtelif Mes’eleler",
+"title": "Tamamı",
+"slug": "muhtelif-mes-eleler",
+"sec": true,
+"work": "secme-lahikalar"
+}
+],
+"ota": {}
+}

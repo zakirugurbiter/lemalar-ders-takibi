@@ -1,0 +1,305 @@
+{
+"version": 1,
+"work": "mektubat",
+"name": "Mektûbât",
+"pages": 515,
+"parts": [
+{
+"id": "mektubat:s1",
+"lema": "Birinci Mektub",
+"title": "Tamamı",
+"slug": "birinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s2",
+"lema": "İkinci Mektub",
+"title": "Tamamı",
+"slug": "ikinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s3",
+"lema": "Üçüncü Mektub",
+"title": "Tamamı",
+"slug": "ucuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s4",
+"lema": "Dördüncü Mektub",
+"title": "Tamamı",
+"slug": "dorduncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s5",
+"lema": "Beşinci Mektub",
+"title": "Tamamı",
+"slug": "besinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s6",
+"lema": "Altıncı Mektub",
+"title": "Tamamı",
+"slug": "altinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s7",
+"lema": "Yedinci Mektub",
+"title": "Tamamı",
+"slug": "yedinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s8",
+"lema": "Sekizinci Mektub",
+"title": "Tamamı",
+"slug": "sekizinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s9",
+"lema": "Dokuzuncu Mektub",
+"title": "Tamamı",
+"slug": "dokuzuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s10",
+"lema": "Onuncu Mektub",
+"title": "Tamamı",
+"slug": "onuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s11",
+"lema": "On Birinci Mektub",
+"title": "Tamamı",
+"slug": "on-birinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s12",
+"lema": "On İkinci Mektub",
+"title": "Tamamı",
+"slug": "on-ikinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s13",
+"lema": "On Üçüncü Mektub",
+"title": "Tamamı",
+"slug": "on-ucuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s14",
+"lema": "On Dördüncü Mektub",
+"title": "Tamamı",
+"slug": "on-dorduncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s15",
+"lema": "On Beşinci Mektub",
+"title": "Tamamı",
+"slug": "on-besinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s16",
+"lema": "On Altıncı Mektub",
+"title": "Tamamı",
+"slug": "on-altinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s17",
+"lema": "On Yedinci Mektub",
+"title": "Tamamı",
+"slug": "on-yedinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s18",
+"lema": "On Sekizinci Mektub",
+"title": "Tamamı",
+"slug": "on-sekizinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s19",
+"lema": "On Dokuzuncu Mektub",
+"title": "Tamamı",
+"slug": "on-dokuzuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s20",
+"lema": "Yirminci Mektub",
+"title": "Tamamı",
+"slug": "yirminci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s21",
+"lema": "Yirmi Birinci Mektub",
+"title": "Tamamı",
+"slug": "yirmi-birinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s22",
+"lema": "Yirmi İkinci Mektub",
+"title": "Tamamı",
+"slug": "yirmi-ikinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s23",
+"lema": "Yirmi Üçüncü Mektub",
+"title": "Tamamı",
+"slug": "yirmi-ucuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s24",
+"lema": "Yirmi Dördüncü Mektub",
+"title": "Tamamı",
+"slug": "yirmi-dorduncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s25",
+"lema": "Yirmi Beşinci Mektub",
+"title": "Tamamı",
+"slug": "yirmi-besinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s26",
+"lema": "Yirmi Altıncı Mektub",
+"title": "Tamamı",
+"slug": "yirmi-altinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s27",
+"lema": "Yirmi Yedinci Mektub",
+"title": "Tamamı",
+"slug": "yirmi-yedinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s28",
+"lema": "Fihriste-i Mektubât",
+"title": "Tamamı",
+"slug": "fihriste-i-mektubat",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s29",
+"lema": "Yirmi Sekizinci Mektub",
+"title": "Tamamı",
+"slug": "yirmi-sekizinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s30",
+"lema": "Duâ",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s31",
+"lema": "Yirmi Dokuzuncu Mektub",
+"title": "Tamamı",
+"slug": "yirmi-dokuzuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s32",
+"lema": "Otuzuncu Mektub",
+"title": "Tamamı",
+"slug": "otuzuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s33",
+"lema": "Otuz Birinci Mektub",
+"title": "Tamamı",
+"slug": "otuz-birinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s34",
+"lema": "Otuz İkinci Mektub",
+"title": "Tamamı",
+"slug": "otuz-ikinci-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s35",
+"lema": "Otuz Üçüncü Mektub",
+"title": "Tamamı",
+"slug": "otuz-ucuncu-mektub",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s36",
+"lema": "Münâzarât",
+"title": "Tamamı",
+"slug": "munazarat",
+"sec": true,
+"work": "mektubat"
+},
+{
+"id": "mektubat:s37",
+"lema": "Hutbe-i Şâmiye",
+"title": "Tamamı",
+"slug": "hutbe-i-samiye",
+"sec": true,
+"work": "mektubat"
+}
+],
+"ota": {}
+}

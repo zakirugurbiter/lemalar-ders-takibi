@@ -1,0 +1,641 @@
+{
+"version": 1,
+"work": "nurun-ilk-kapisi",
+"name": "Nur'un İlk Kapısı",
+"pages": 157,
+"parts": [
+{
+"id": "nurun-ilk-kapisi:p1",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 1–2",
+"p1": 1,
+"p2": 2,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p3",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 3–4",
+"p1": 3,
+"p2": 4,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p5",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 5–6",
+"p1": 5,
+"p2": 6,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p7",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 7–8",
+"p1": 7,
+"p2": 8,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p9",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 9–10",
+"p1": 9,
+"p2": 10,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p11",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 11–12",
+"p1": 11,
+"p2": 12,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p13",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 13–14",
+"p1": 13,
+"p2": 14,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p15",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 15–16",
+"p1": 15,
+"p2": 16,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p17",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 17–18",
+"p1": 17,
+"p2": 18,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p19",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 19–20",
+"p1": 19,
+"p2": 20,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p21",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 21–22",
+"p1": 21,
+"p2": 22,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p23",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 23–24",
+"p1": 23,
+"p2": 24,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p25",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 25–26",
+"p1": 25,
+"p2": 26,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p27",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 27–28",
+"p1": 27,
+"p2": 28,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p29",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 29–30",
+"p1": 29,
+"p2": 30,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p31",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 31–32",
+"p1": 31,
+"p2": 32,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p33",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 33–34",
+"p1": 33,
+"p2": 34,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p35",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 35–36",
+"p1": 35,
+"p2": 36,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p37",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 37–38",
+"p1": 37,
+"p2": 38,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p39",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 39–40",
+"p1": 39,
+"p2": 40,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p41",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 41–42",
+"p1": 41,
+"p2": 42,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p43",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 43–44",
+"p1": 43,
+"p2": 44,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p45",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 45–46",
+"p1": 45,
+"p2": 46,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p47",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 47–48",
+"p1": 47,
+"p2": 48,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p49",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 49–50",
+"p1": 49,
+"p2": 50,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p51",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 51–52",
+"p1": 51,
+"p2": 52,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p53",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 53–54",
+"p1": 53,
+"p2": 54,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p55",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 55–56",
+"p1": 55,
+"p2": 56,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p57",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 57–58",
+"p1": 57,
+"p2": 58,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p59",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 59–60",
+"p1": 59,
+"p2": 60,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p61",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 61–62",
+"p1": 61,
+"p2": 62,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p63",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 63–64",
+"p1": 63,
+"p2": 64,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p65",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 65–66",
+"p1": 65,
+"p2": 66,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p67",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 67–68",
+"p1": 67,
+"p2": 68,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p69",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 69–70",
+"p1": 69,
+"p2": 70,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p71",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 71–72",
+"p1": 71,
+"p2": 72,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p73",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 73–74",
+"p1": 73,
+"p2": 74,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p75",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 75–76",
+"p1": 75,
+"p2": 76,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p77",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 77–78",
+"p1": 77,
+"p2": 78,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p79",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 79–80",
+"p1": 79,
+"p2": 80,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p81",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 81–82",
+"p1": 81,
+"p2": 82,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p83",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 83–84",
+"p1": 83,
+"p2": 84,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p85",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 85–86",
+"p1": 85,
+"p2": 86,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p87",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 87–88",
+"p1": 87,
+"p2": 88,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p89",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 89–90",
+"p1": 89,
+"p2": 90,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p91",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 91–92",
+"p1": 91,
+"p2": 92,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p93",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 93–94",
+"p1": 93,
+"p2": 94,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p95",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 95–96",
+"p1": 95,
+"p2": 96,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p97",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 97–98",
+"p1": 97,
+"p2": 98,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p99",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 99–100",
+"p1": 99,
+"p2": 100,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p101",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 101–102",
+"p1": 101,
+"p2": 102,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p103",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 103–104",
+"p1": 103,
+"p2": 104,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p105",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 105–106",
+"p1": 105,
+"p2": 106,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p107",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 107–108",
+"p1": 107,
+"p2": 108,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p109",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 109–110",
+"p1": 109,
+"p2": 110,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p111",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 111–112",
+"p1": 111,
+"p2": 112,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p113",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 113–114",
+"p1": 113,
+"p2": 114,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p115",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 115–116",
+"p1": 115,
+"p2": 116,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p117",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 117–118",
+"p1": 117,
+"p2": 118,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p119",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 119–120",
+"p1": 119,
+"p2": 120,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p121",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 121–122",
+"p1": 121,
+"p2": 122,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p123",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 123–124",
+"p1": 123,
+"p2": 124,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p125",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 125–126",
+"p1": 125,
+"p2": 126,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p127",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 127–128",
+"p1": 127,
+"p2": 128,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p129",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 129–130",
+"p1": 129,
+"p2": 130,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p131",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 131–132",
+"p1": 131,
+"p2": 132,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p133",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 133–134",
+"p1": 133,
+"p2": 134,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p135",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 135–136",
+"p1": 135,
+"p2": 136,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p137",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 137–138",
+"p1": 137,
+"p2": 138,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p139",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 139–140",
+"p1": 139,
+"p2": 140,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p141",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 141–142",
+"p1": 141,
+"p2": 142,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p143",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 143–144",
+"p1": 143,
+"p2": 144,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p145",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 145–146",
+"p1": 145,
+"p2": 146,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p147",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 147–148",
+"p1": 147,
+"p2": 148,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p149",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 149–150",
+"p1": 149,
+"p2": 150,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p151",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 151–152",
+"p1": 151,
+"p2": 152,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p153",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 153–154",
+"p1": 153,
+"p2": 154,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p155",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 155–156",
+"p1": 155,
+"p2": 156,
+"work": "nurun-ilk-kapisi"
+},
+{
+"id": "nurun-ilk-kapisi:p157",
+"lema": "Nur'un İlk Kapısı",
+"title": "Sayfa 157–157",
+"p1": 157,
+"p2": 157,
+"work": "nurun-ilk-kapisi"
+}
+],
+"ota": {}
+}

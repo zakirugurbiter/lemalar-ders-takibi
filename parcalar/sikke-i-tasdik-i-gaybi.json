@@ -1,0 +1,65 @@
+{
+"version": 1,
+"work": "sikke-i-tasdik-i-gaybi",
+"name": "Sikke-i Tasdîk-i Gaybî",
+"pages": 250,
+"parts": [
+{
+"id": "sikke-i-tasdik-i-gaybi:s1",
+"lema": "Risâle-i Nûr'un Mahiyetine ve Hizmet-i Kur'âniye'ye Dâir Bir Kısım Mektublar – I",
+"title": "Tamamı",
+"slug": "risale-i-nur-un-mahiyetine-ve-hizmet-i-kur-aniye-ye-dair-bir-kisim-mektublar-i",
+"sec": true,
+"work": "sikke-i-tasdik-i-gaybi"
+},
+{
+"id": "sikke-i-tasdik-i-gaybi:s2",
+"lema": "Birinci Şuâ",
+"title": "Tamamı",
+"slug": "birinci-sua",
+"sec": true,
+"work": "sikke-i-tasdik-i-gaybi"
+},
+{
+"id": "sikke-i-tasdik-i-gaybi:s3",
+"lema": "Sekizinci Şuâ",
+"title": "Tamamı",
+"slug": "sekizinci-sua",
+"sec": true,
+"work": "sikke-i-tasdik-i-gaybi"
+},
+{
+"id": "sikke-i-tasdik-i-gaybi:s4",
+"lema": "Yirmi Sekizinci Lem‘a",
+"title": "Tamamı",
+"slug": "yirmi-sekizinci-lem-a",
+"sec": true,
+"work": "sikke-i-tasdik-i-gaybi"
+},
+{
+"id": "sikke-i-tasdik-i-gaybi:s5",
+"lema": "On Sekizinci Lem‘a",
+"title": "Tamamı",
+"slug": "on-sekizinci-lem-a",
+"sec": true,
+"work": "sikke-i-tasdik-i-gaybi"
+},
+{
+"id": "sikke-i-tasdik-i-gaybi:s6",
+"lema": "Sekizinci Lem‘a",
+"title": "Tamamı",
+"slug": "sekizinci-lem-a",
+"sec": true,
+"work": "sikke-i-tasdik-i-gaybi"
+},
+{
+"id": "sikke-i-tasdik-i-gaybi:s7",
+"lema": "Risâle-i Nûrun Mahiyetine ve Hizmet-i Kur'âniye'ye Dâir Bir Kısım Mektublar - II",
+"title": "Tamamı",
+"slug": "risale-i-nurun-mahiyetine-ve-hizmet-i-kur-aniye-ye-dair-bir-kisim-mektublar-ii",
+"sec": true,
+"work": "sikke-i-tasdik-i-gaybi"
+}
+],
+"ota": {}
+}

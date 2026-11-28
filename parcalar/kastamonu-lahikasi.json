@@ -1,0 +1,1369 @@
+{
+"version": 1,
+"work": "kastamonu-lahikasi",
+"name": "Kastamonu Lâhikası",
+"pages": 343,
+"parts": [
+{
+"id": "kastamonu-lahikasi:s1",
+"lema": "Mektup 1",
+"title": "Tamamı",
+"slug": "mektup-1",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s2",
+"lema": "Mektup 2",
+"title": "Tamamı",
+"slug": "mektup-2",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s3",
+"lema": "Mektup 3",
+"title": "Tamamı",
+"slug": "mektup-3",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s4",
+"lema": "Mektup 4",
+"title": "Tamamı",
+"slug": "mektup-4",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s5",
+"lema": "Mektup 5",
+"title": "Tamamı",
+"slug": "mektup-5",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s6",
+"lema": "Mektup 6",
+"title": "Tamamı",
+"slug": "mektup-6",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s7",
+"lema": "Mektup 7",
+"title": "Tamamı",
+"slug": "mektup-7",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s8",
+"lema": "Mektup 8",
+"title": "Tamamı",
+"slug": "mektup-8",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s9",
+"lema": "Mektup 9",
+"title": "Tamamı",
+"slug": "mektup-9",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s10",
+"lema": "Mektup 10",
+"title": "Tamamı",
+"slug": "mektup-10",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s11",
+"lema": "Mektup 11",
+"title": "Tamamı",
+"slug": "mektup-11",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s12",
+"lema": "Mektup 12",
+"title": "Tamamı",
+"slug": "mektup-12",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s13",
+"lema": "Mektup 13",
+"title": "Tamamı",
+"slug": "mektup-13",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s14",
+"lema": "Mektup 14",
+"title": "Tamamı",
+"slug": "mektup-14",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s15",
+"lema": "Mektup 15",
+"title": "Tamamı",
+"slug": "mektup-15",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s16",
+"lema": "Mektup 16",
+"title": "Tamamı",
+"slug": "mektup-16",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s17",
+"lema": "Mektup 17",
+"title": "Tamamı",
+"slug": "mektup-17",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s18",
+"lema": "Mektup 18",
+"title": "Tamamı",
+"slug": "mektup-18",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s19",
+"lema": "Mektup 19",
+"title": "Tamamı",
+"slug": "mektup-19",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s20",
+"lema": "Mektup 20",
+"title": "Tamamı",
+"slug": "mektup-20",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s21",
+"lema": "Mektup 21",
+"title": "Tamamı",
+"slug": "mektup-21",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s22",
+"lema": "Mektup 22",
+"title": "Tamamı",
+"slug": "mektup-22",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s23",
+"lema": "Mektup 23",
+"title": "Tamamı",
+"slug": "mektup-23",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s24",
+"lema": "Mektup 24",
+"title": "Tamamı",
+"slug": "mektup-24",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s25",
+"lema": "Mektup 25",
+"title": "Tamamı",
+"slug": "mektup-25",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s26",
+"lema": "Mektup 26",
+"title": "Tamamı",
+"slug": "mektup-26",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s27",
+"lema": "Mektup 27",
+"title": "Tamamı",
+"slug": "mektup-27",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s28",
+"lema": "Mektup 28",
+"title": "Tamamı",
+"slug": "mektup-28",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s29",
+"lema": "Mektup 29",
+"title": "Tamamı",
+"slug": "mektup-29",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s30",
+"lema": "Mektup 30",
+"title": "Tamamı",
+"slug": "mektup-30",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s31",
+"lema": "Mektup 31",
+"title": "Tamamı",
+"slug": "mektup-31",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s32",
+"lema": "Mektup 32",
+"title": "Tamamı",
+"slug": "mektup-32",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s33",
+"lema": "Mektup 33",
+"title": "Tamamı",
+"slug": "mektup-33",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s34",
+"lema": "Mektup 34",
+"title": "Tamamı",
+"slug": "mektup-34",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s35",
+"lema": "Mektup 35",
+"title": "Tamamı",
+"slug": "mektup-35",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s36",
+"lema": "Mektup 36",
+"title": "Tamamı",
+"slug": "mektup-36",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s37",
+"lema": "Mektup 37",
+"title": "Tamamı",
+"slug": "mektup-37",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s38",
+"lema": "Mektup 38",
+"title": "Tamamı",
+"slug": "mektup-38",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s39",
+"lema": "Mektup 39",
+"title": "Tamamı",
+"slug": "mektup-39",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s40",
+"lema": "Mektup 40",
+"title": "Tamamı",
+"slug": "mektup-40",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s41",
+"lema": "Mektup 41",
+"title": "Tamamı",
+"slug": "mektup-41",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s42",
+"lema": "Mektup 42",
+"title": "Tamamı",
+"slug": "mektup-42",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s43",
+"lema": "Mektup 43",
+"title": "Tamamı",
+"slug": "mektup-43",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s44",
+"lema": "Mektup 44",
+"title": "Tamamı",
+"slug": "mektup-44",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s45",
+"lema": "Mektup 45",
+"title": "Tamamı",
+"slug": "mektup-45",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s46",
+"lema": "Mektup 46",
+"title": "Tamamı",
+"slug": "mektup-46",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s47",
+"lema": "Mektup 47",
+"title": "Tamamı",
+"slug": "mektup-47",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s48",
+"lema": "Mektup 48",
+"title": "Tamamı",
+"slug": "mektup-48",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s49",
+"lema": "Mektup 49",
+"title": "Tamamı",
+"slug": "mektup-49",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s50",
+"lema": "Mektup 50",
+"title": "Tamamı",
+"slug": "mektup-50",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s51",
+"lema": "Mektup 51",
+"title": "Tamamı",
+"slug": "mektup-51",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s52",
+"lema": "Mektup 52",
+"title": "Tamamı",
+"slug": "mektup-52",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s53",
+"lema": "Mektup 53",
+"title": "Tamamı",
+"slug": "mektup-53",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s54",
+"lema": "Mektup 54",
+"title": "Tamamı",
+"slug": "mektup-54",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s55",
+"lema": "Mektup 55",
+"title": "Tamamı",
+"slug": "mektup-55",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s56",
+"lema": "Mektup 56",
+"title": "Tamamı",
+"slug": "mektup-56",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s57",
+"lema": "Mektup 57",
+"title": "Tamamı",
+"slug": "mektup-57",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s58",
+"lema": "Mektup 58",
+"title": "Tamamı",
+"slug": "mektup-58",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s59",
+"lema": "Mektup 59",
+"title": "Tamamı",
+"slug": "mektup-59",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s60",
+"lema": "Mektup 60",
+"title": "Tamamı",
+"slug": "mektup-60",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s61",
+"lema": "Mektup 61",
+"title": "Tamamı",
+"slug": "mektup-61",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s62",
+"lema": "Mektup 62",
+"title": "Tamamı",
+"slug": "mektup-62",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s63",
+"lema": "Mektup 63",
+"title": "Tamamı",
+"slug": "mektup-63",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s64",
+"lema": "Mektup 64",
+"title": "Tamamı",
+"slug": "mektup-64",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s65",
+"lema": "Mektup 65",
+"title": "Tamamı",
+"slug": "mektup-65",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s66",
+"lema": "Mektup 66",
+"title": "Tamamı",
+"slug": "mektup-66",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s67",
+"lema": "Mektup 67",
+"title": "Tamamı",
+"slug": "mektup-67",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s68",
+"lema": "Mektup 68",
+"title": "Tamamı",
+"slug": "mektup-68",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s69",
+"lema": "Mektup 69",
+"title": "Tamamı",
+"slug": "mektup-69",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s70",
+"lema": "Mektup 70",
+"title": "Tamamı",
+"slug": "mektup-70",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s71",
+"lema": "Mektup 71",
+"title": "Tamamı",
+"slug": "mektup-71",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s72",
+"lema": "Mektup 72",
+"title": "Tamamı",
+"slug": "mektup-72",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s73",
+"lema": "Mektup 73",
+"title": "Tamamı",
+"slug": "mektup-73",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s74",
+"lema": "Mektup 74",
+"title": "Tamamı",
+"slug": "mektup-74",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s75",
+"lema": "Mektup 75",
+"title": "Tamamı",
+"slug": "mektup-75",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s76",
+"lema": "Mektup 76",
+"title": "Tamamı",
+"slug": "mektup-76",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s77",
+"lema": "Mektup 77",
+"title": "Tamamı",
+"slug": "mektup-77",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s78",
+"lema": "Mektup 78",
+"title": "Tamamı",
+"slug": "mektup-78",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s79",
+"lema": "Mektup 79",
+"title": "Tamamı",
+"slug": "mektup-79",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s80",
+"lema": "Mektup 80",
+"title": "Tamamı",
+"slug": "mektup-80",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s81",
+"lema": "Mektup 81",
+"title": "Tamamı",
+"slug": "mektup-81",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s82",
+"lema": "Mektup 82",
+"title": "Tamamı",
+"slug": "mektup-82",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s83",
+"lema": "Mektup 83",
+"title": "Tamamı",
+"slug": "mektup-83",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s84",
+"lema": "Mektup 84",
+"title": "Tamamı",
+"slug": "mektup-84",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s85",
+"lema": "Mektup 85",
+"title": "Tamamı",
+"slug": "mektup-85",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s86",
+"lema": "Mektup 86",
+"title": "Tamamı",
+"slug": "mektup-86",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s87",
+"lema": "Mektup 87",
+"title": "Tamamı",
+"slug": "mektup-87",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s88",
+"lema": "Mektup 88",
+"title": "Tamamı",
+"slug": "mektup-88",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s89",
+"lema": "Mektup 89",
+"title": "Tamamı",
+"slug": "mektup-89",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s90",
+"lema": "Mektup 90",
+"title": "Tamamı",
+"slug": "mektup-90",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s91",
+"lema": "Mektup 91",
+"title": "Tamamı",
+"slug": "mektup-91",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s92",
+"lema": "Mektup 92",
+"title": "Tamamı",
+"slug": "mektup-92",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s93",
+"lema": "Mektup 93",
+"title": "Tamamı",
+"slug": "mektup-93",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s94",
+"lema": "Mektup 94",
+"title": "Tamamı",
+"slug": "mektup-94",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s95",
+"lema": "Mektup 95",
+"title": "Tamamı",
+"slug": "mektup-95",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s96",
+"lema": "Mektup 96",
+"title": "Tamamı",
+"slug": "mektup-96",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s97",
+"lema": "Mektup 97",
+"title": "Tamamı",
+"slug": "mektup-97",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s98",
+"lema": "Mektup 98",
+"title": "Tamamı",
+"slug": "mektup-98",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s99",
+"lema": "Mektup 99",
+"title": "Tamamı",
+"slug": "mektup-99",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s100",
+"lema": "Mektup 100",
+"title": "Tamamı",
+"slug": "mektup-100",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s101",
+"lema": "Mektup 101",
+"title": "Tamamı",
+"slug": "mektup-101",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s102",
+"lema": "Mektup 102",
+"title": "Tamamı",
+"slug": "mektup-102",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s103",
+"lema": "Mektup 103",
+"title": "Tamamı",
+"slug": "mektup-103",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s104",
+"lema": "Mektup 104",
+"title": "Tamamı",
+"slug": "mektup-104",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s105",
+"lema": "Mektup 105",
+"title": "Tamamı",
+"slug": "mektup-105",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s106",
+"lema": "Mektup 106",
+"title": "Tamamı",
+"slug": "mektup-106",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s107",
+"lema": "Mektup 107",
+"title": "Tamamı",
+"slug": "mektup-107",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s108",
+"lema": "Mektup 108",
+"title": "Tamamı",
+"slug": "mektup-108",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s109",
+"lema": "Mektup 109",
+"title": "Tamamı",
+"slug": "mektup-109",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s110",
+"lema": "Mektup 110",
+"title": "Tamamı",
+"slug": "mektup-110",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s111",
+"lema": "Mektup 111",
+"title": "Tamamı",
+"slug": "mektup-111",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s112",
+"lema": "Mektup 112",
+"title": "Tamamı",
+"slug": "mektup-112",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s113",
+"lema": "Mektup 113",
+"title": "Tamamı",
+"slug": "mektup-113",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s114",
+"lema": "Mektup 114",
+"title": "Tamamı",
+"slug": "mektup-114",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s115",
+"lema": "Mektup 115",
+"title": "Tamamı",
+"slug": "mektup-115",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s116",
+"lema": "Mektup 116",
+"title": "Tamamı",
+"slug": "mektup-116",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s117",
+"lema": "Mektup 117",
+"title": "Tamamı",
+"slug": "mektup-117",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s118",
+"lema": "Mektup 118",
+"title": "Tamamı",
+"slug": "mektup-118",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s119",
+"lema": "Mektup 119",
+"title": "Tamamı",
+"slug": "mektup-119",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s120",
+"lema": "Mektup 120",
+"title": "Tamamı",
+"slug": "mektup-120",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s121",
+"lema": "Mektup 121",
+"title": "Tamamı",
+"slug": "mektup-121",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s122",
+"lema": "Mektup 122",
+"title": "Tamamı",
+"slug": "mektup-122",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s123",
+"lema": "Mektup 123",
+"title": "Tamamı",
+"slug": "mektup-123",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s124",
+"lema": "Mektup 124",
+"title": "Tamamı",
+"slug": "mektup-124",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s125",
+"lema": "Mektup 125",
+"title": "Tamamı",
+"slug": "mektup-125",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s126",
+"lema": "Mektup 126",
+"title": "Tamamı",
+"slug": "mektup-126",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s127",
+"lema": "Mektup 127",
+"title": "Tamamı",
+"slug": "mektup-127",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s128",
+"lema": "Mektup 128",
+"title": "Tamamı",
+"slug": "mektup-128",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s129",
+"lema": "Mektup 129",
+"title": "Tamamı",
+"slug": "mektup-129",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s130",
+"lema": "Mektup 130",
+"title": "Tamamı",
+"slug": "mektup-130",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s131",
+"lema": "Mektup 131",
+"title": "Tamamı",
+"slug": "mektup-131",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s132",
+"lema": "Mektup 132",
+"title": "Tamamı",
+"slug": "mektup-132",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s133",
+"lema": "Mektup 133",
+"title": "Tamamı",
+"slug": "mektup-133",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s134",
+"lema": "Mektup 134",
+"title": "Tamamı",
+"slug": "mektup-134",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s135",
+"lema": "Mektup 135",
+"title": "Tamamı",
+"slug": "mektup-135",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s136",
+"lema": "Mektup 136",
+"title": "Tamamı",
+"slug": "mektup-136",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s137",
+"lema": "Mektup 137",
+"title": "Tamamı",
+"slug": "mektup-137",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s138",
+"lema": "Mektup 138",
+"title": "Tamamı",
+"slug": "mektup-138",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s139",
+"lema": "Mektup 139",
+"title": "Tamamı",
+"slug": "mektup-139",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s140",
+"lema": "Mektup 140",
+"title": "Tamamı",
+"slug": "mektup-140",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s141",
+"lema": "Mektup 141",
+"title": "Tamamı",
+"slug": "mektup-141",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s142",
+"lema": "Mektup 142",
+"title": "Tamamı",
+"slug": "mektup-142",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s143",
+"lema": "Mektup 143",
+"title": "Tamamı",
+"slug": "mektup-143",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s144",
+"lema": "Mektup 144",
+"title": "Tamamı",
+"slug": "mektup-144",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s145",
+"lema": "Mektup 145",
+"title": "Tamamı",
+"slug": "mektup-145",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s146",
+"lema": "Mektup 146",
+"title": "Tamamı",
+"slug": "mektup-146",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s147",
+"lema": "Mektup 147",
+"title": "Tamamı",
+"slug": "mektup-147",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s148",
+"lema": "Mektup 148",
+"title": "Tamamı",
+"slug": "mektup-148",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s149",
+"lema": "Mektup 149",
+"title": "Tamamı",
+"slug": "mektup-149",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s150",
+"lema": "Mektup 150",
+"title": "Tamamı",
+"slug": "mektup-150",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s151",
+"lema": "Mektup 151",
+"title": "Tamamı",
+"slug": "mektup-151",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s152",
+"lema": "Mektup 152",
+"title": "Tamamı",
+"slug": "mektup-152",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s153",
+"lema": "Mektup 153",
+"title": "Tamamı",
+"slug": "mektup-153",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s154",
+"lema": "Mektup 154",
+"title": "Tamamı",
+"slug": "mektup-154",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s155",
+"lema": "Mektup 155",
+"title": "Tamamı",
+"slug": "mektup-155",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s156",
+"lema": "Mektup 156",
+"title": "Tamamı",
+"slug": "mektup-156",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s157",
+"lema": "Mektup 157",
+"title": "Tamamı",
+"slug": "mektup-157",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s158",
+"lema": "Mektup 158",
+"title": "Tamamı",
+"slug": "mektup-158",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s159",
+"lema": "Mektup 159",
+"title": "Tamamı",
+"slug": "mektup-159",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s160",
+"lema": "Mektup 160",
+"title": "Tamamı",
+"slug": "mektup-160",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s161",
+"lema": "Mektup 161",
+"title": "Tamamı",
+"slug": "mektup-161",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s162",
+"lema": "Mektup 162",
+"title": "Tamamı",
+"slug": "mektup-162",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s163",
+"lema": "Mektup 163",
+"title": "Tamamı",
+"slug": "mektup-163",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s164",
+"lema": "Mektup 164",
+"title": "Tamamı",
+"slug": "mektup-164",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s165",
+"lema": "Mektup 165",
+"title": "Tamamı",
+"slug": "mektup-165",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s166",
+"lema": "Mektup 166",
+"title": "Tamamı",
+"slug": "mektup-166",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s167",
+"lema": "Mektup 167",
+"title": "Tamamı",
+"slug": "mektup-167",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s168",
+"lema": "Mektup 168",
+"title": "Tamamı",
+"slug": "mektup-168",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s169",
+"lema": "Mektup 169",
+"title": "Tamamı",
+"slug": "mektup-169",
+"sec": true,
+"work": "kastamonu-lahikasi"
+},
+{
+"id": "kastamonu-lahikasi:s170",
+"lema": "Dua",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "kastamonu-lahikasi"
+}
+],
+"ota": {}
+}

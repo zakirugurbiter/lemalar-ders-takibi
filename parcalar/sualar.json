@@ -1,0 +1,129 @@
+{
+"version": 1,
+"work": "sualar",
+"name": "Şuâlar",
+"pages": 628,
+"parts": [
+{
+"id": "sualar:s1",
+"lema": "Birinci Şuâ",
+"title": "Tamamı",
+"slug": "birinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s2",
+"lema": "İkinci Şuâ",
+"title": "Tamamı",
+"slug": "ikinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s3",
+"lema": "Üçüncü Şuâ",
+"title": "Tamamı",
+"slug": "ucuncu-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s4",
+"lema": "Dördüncü Şuâ",
+"title": "Tamamı",
+"slug": "dorduncu-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s5",
+"lema": "Beşinci Şuâ",
+"title": "Tamamı",
+"slug": "besinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s6",
+"lema": "Altıncı Şuâ",
+"title": "Tamamı",
+"slug": "altinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s7",
+"lema": "Yedinci Şuâ",
+"title": "Tamamı",
+"slug": "yedinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s8",
+"lema": "Sekizinci Şuâ",
+"title": "Tamamı",
+"slug": "sekizinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s9",
+"lema": "Dokuzuncu Şuâ",
+"title": "Tamamı",
+"slug": "dokuzuncu-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s10",
+"lema": "Onuncu Şuâ",
+"title": "Tamamı",
+"slug": "onuncu-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s11",
+"lema": "Onbirinci Şuâ",
+"title": "Tamamı",
+"slug": "onbirinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s12",
+"lema": "Onikinci Şuâ",
+"title": "Tamamı",
+"slug": "onikinci-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s13",
+"lema": "Onüçüncü Şuâ",
+"title": "Tamamı",
+"slug": "onucuncu-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s14",
+"lema": "Ondördüncü Şuâ",
+"title": "Tamamı",
+"slug": "ondorduncu-sua",
+"sec": true,
+"work": "sualar"
+},
+{
+"id": "sualar:s15",
+"lema": "Onbeşinci Şuâ",
+"title": "Tamamı",
+"slug": "onbesinci-sua",
+"sec": true,
+"work": "sualar"
+}
+],
+"ota": {}
+}

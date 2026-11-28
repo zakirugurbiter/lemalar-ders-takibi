@@ -1,0 +1,65 @@
+{
+"version": 1,
+"work": "isaratul-i-caz",
+"name": "İşârâtü'l-İ'câz",
+"pages": 284,
+"parts": [
+{
+"id": "isaratul-i-caz:s1",
+"lema": "Tenbîh",
+"title": "Tamamı",
+"slug": "tenbih",
+"sec": true,
+"work": "isaratul-i-caz"
+},
+{
+"id": "isaratul-i-caz:s2",
+"lema": "İfâdetü'l-merâm",
+"title": "Tamamı",
+"slug": "ifadetu-l-meram",
+"sec": true,
+"work": "isaratul-i-caz"
+},
+{
+"id": "isaratul-i-caz:s3",
+"lema": "Kur'ân nedir? Ta'rîfi nasıldır?",
+"title": "Tamamı",
+"slug": "kur-an-nedir-ta-rifi-nasildir",
+"sec": true,
+"work": "isaratul-i-caz"
+},
+{
+"id": "isaratul-i-caz:s4",
+"lema": "Fâtiha Sûresi'nin Tefsîri",
+"title": "Tamamı",
+"slug": "fatiha-suresi-nin-tefsiri",
+"sec": true,
+"work": "isaratul-i-caz"
+},
+{
+"id": "isaratul-i-caz:s5",
+"lema": "Bakara Sûresi'nin Tefsîri",
+"title": "Tamamı",
+"slug": "bakara-suresi-nin-tefsiri",
+"sec": true,
+"work": "isaratul-i-caz"
+},
+{
+"id": "isaratul-i-caz:s6",
+"lema": "Ecnebî Feylesofların Kur'ân-ı Kerîm Hakkındaki Şehâdetleri",
+"title": "Tamamı",
+"slug": "ecnebi-feylesoflarin-kur-an-i-kerim-hakkindaki-sehadetleri",
+"sec": true,
+"work": "isaratul-i-caz"
+},
+{
+"id": "isaratul-i-caz:s7",
+"lema": "Duâ",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "isaratul-i-caz"
+}
+],
+"ota": {}
+}

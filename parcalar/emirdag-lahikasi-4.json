@@ -1,0 +1,1729 @@
+{
+"version": 1,
+"work": "emirdag-lahikasi-4",
+"name": "Emirdağ Lâhikası 4",
+"pages": 562,
+"parts": [
+{
+"id": "emirdag-lahikasi-4:s1",
+"lema": "Mektup 504",
+"title": "Tamamı",
+"slug": "mektup-504",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s2",
+"lema": "Mektup 505",
+"title": "Tamamı",
+"slug": "mektup-505",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s3",
+"lema": "Mektup 506",
+"title": "Tamamı",
+"slug": "mektup-506",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s4",
+"lema": "Mektup 507",
+"title": "Tamamı",
+"slug": "mektup-507",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s5",
+"lema": "Mektup 508",
+"title": "Tamamı",
+"slug": "mektup-508",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s6",
+"lema": "Mektup 509",
+"title": "Tamamı",
+"slug": "mektup-509",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s7",
+"lema": "Mektup 510",
+"title": "Tamamı",
+"slug": "mektup-510",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s8",
+"lema": "Mektup 511",
+"title": "Tamamı",
+"slug": "mektup-511",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s9",
+"lema": "Mektup 512",
+"title": "Tamamı",
+"slug": "mektup-512",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s10",
+"lema": "Mektup 513",
+"title": "Tamamı",
+"slug": "mektup-513",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s11",
+"lema": "Mektup 514",
+"title": "Tamamı",
+"slug": "mektup-514",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s12",
+"lema": "Mektup 515",
+"title": "Tamamı",
+"slug": "mektup-515",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s13",
+"lema": "Mektup 516",
+"title": "Tamamı",
+"slug": "mektup-516",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s14",
+"lema": "Mektup 517",
+"title": "Tamamı",
+"slug": "mektup-517",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s15",
+"lema": "Mektup 518",
+"title": "Tamamı",
+"slug": "mektup-518",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s16",
+"lema": "Mektup 519",
+"title": "Tamamı",
+"slug": "mektup-519",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s17",
+"lema": "Mektup 520",
+"title": "Tamamı",
+"slug": "mektup-520",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s18",
+"lema": "Mektup 521",
+"title": "Tamamı",
+"slug": "mektup-521",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s19",
+"lema": "Mektup 522",
+"title": "Tamamı",
+"slug": "mektup-522",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s20",
+"lema": "Mektup 523",
+"title": "Tamamı",
+"slug": "mektup-523",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s21",
+"lema": "Mektup 524",
+"title": "Tamamı",
+"slug": "mektup-524",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s22",
+"lema": "Mektup 525",
+"title": "Tamamı",
+"slug": "mektup-525",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s23",
+"lema": "Mektup 526",
+"title": "Tamamı",
+"slug": "mektup-526",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s24",
+"lema": "Mektup 527",
+"title": "Tamamı",
+"slug": "mektup-527",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s25",
+"lema": "Mektup 528",
+"title": "Tamamı",
+"slug": "mektup-528",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s26",
+"lema": "Mektup 529",
+"title": "Tamamı",
+"slug": "mektup-529",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s27",
+"lema": "Mektup 530",
+"title": "Tamamı",
+"slug": "mektup-530",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s28",
+"lema": "Mektup 531",
+"title": "Tamamı",
+"slug": "mektup-531",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s29",
+"lema": "Mektup 532",
+"title": "Tamamı",
+"slug": "mektup-532",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s30",
+"lema": "Mektup 533",
+"title": "Tamamı",
+"slug": "mektup-533",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s31",
+"lema": "Mektup 534",
+"title": "Tamamı",
+"slug": "mektup-534",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s32",
+"lema": "Mektup 535",
+"title": "Tamamı",
+"slug": "mektup-535",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s33",
+"lema": "Mektup 536",
+"title": "Tamamı",
+"slug": "mektup-536",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s34",
+"lema": "Mektup 537",
+"title": "Tamamı",
+"slug": "mektup-537",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s35",
+"lema": "Mektup 538",
+"title": "Tamamı",
+"slug": "mektup-538",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s36",
+"lema": "Mektup 539",
+"title": "Tamamı",
+"slug": "mektup-539",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s37",
+"lema": "Mektup 540",
+"title": "Tamamı",
+"slug": "mektup-540",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s38",
+"lema": "Mektup 541",
+"title": "Tamamı",
+"slug": "mektup-541",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s39",
+"lema": "Mektup 542",
+"title": "Tamamı",
+"slug": "mektup-542",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s40",
+"lema": "Mektup 543",
+"title": "Tamamı",
+"slug": "mektup-543",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s41",
+"lema": "Mektup 544",
+"title": "Tamamı",
+"slug": "mektup-544",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s42",
+"lema": "Mektup 545",
+"title": "Tamamı",
+"slug": "mektup-545",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s43",
+"lema": "Mektup 546",
+"title": "Tamamı",
+"slug": "mektup-546",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s44",
+"lema": "Mektup 547",
+"title": "Tamamı",
+"slug": "mektup-547",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s45",
+"lema": "Mektup 548",
+"title": "Tamamı",
+"slug": "mektup-548",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s46",
+"lema": "Mektup 549",
+"title": "Tamamı",
+"slug": "mektup-549",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s47",
+"lema": "Mektup 550",
+"title": "Tamamı",
+"slug": "mektup-550",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s48",
+"lema": "Mektup 551",
+"title": "Tamamı",
+"slug": "mektup-551",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s49",
+"lema": "Mektup 552",
+"title": "Tamamı",
+"slug": "mektup-552",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s50",
+"lema": "Mektup 553",
+"title": "Tamamı",
+"slug": "mektup-553",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s51",
+"lema": "Mektup 554",
+"title": "Tamamı",
+"slug": "mektup-554",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s52",
+"lema": "Mektup 555",
+"title": "Tamamı",
+"slug": "mektup-555",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s53",
+"lema": "Mektup 556",
+"title": "Tamamı",
+"slug": "mektup-556",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s54",
+"lema": "Mektup 557",
+"title": "Tamamı",
+"slug": "mektup-557",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s55",
+"lema": "Mektup 558",
+"title": "Tamamı",
+"slug": "mektup-558",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s56",
+"lema": "Mektup 559",
+"title": "Tamamı",
+"slug": "mektup-559",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s57",
+"lema": "Mektup 560",
+"title": "Tamamı",
+"slug": "mektup-560",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s58",
+"lema": "Mektup 561",
+"title": "Tamamı",
+"slug": "mektup-561",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s59",
+"lema": "Mektup 562",
+"title": "Tamamı",
+"slug": "mektup-562",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s60",
+"lema": "Mektup 563",
+"title": "Tamamı",
+"slug": "mektup-563",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s61",
+"lema": "Mektup 564",
+"title": "Tamamı",
+"slug": "mektup-564",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s62",
+"lema": "Mektup 565",
+"title": "Tamamı",
+"slug": "mektup-565",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s63",
+"lema": "Mektup 566",
+"title": "Tamamı",
+"slug": "mektup-566",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s64",
+"lema": "Mektup 567",
+"title": "Tamamı",
+"slug": "mektup-567",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s65",
+"lema": "Mektup 568",
+"title": "Tamamı",
+"slug": "mektup-568",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s66",
+"lema": "Mektup 569",
+"title": "Tamamı",
+"slug": "mektup-569",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s67",
+"lema": "Mektup 570",
+"title": "Tamamı",
+"slug": "mektup-570",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s68",
+"lema": "Mektup 571",
+"title": "Tamamı",
+"slug": "mektup-571",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s69",
+"lema": "Mektup 572",
+"title": "Tamamı",
+"slug": "mektup-572",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s70",
+"lema": "Mektup 573",
+"title": "Tamamı",
+"slug": "mektup-573",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s71",
+"lema": "Mektup 574",
+"title": "Tamamı",
+"slug": "mektup-574",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s72",
+"lema": "Mektup 575",
+"title": "Tamamı",
+"slug": "mektup-575",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s73",
+"lema": "Mektup 576",
+"title": "Tamamı",
+"slug": "mektup-576",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s74",
+"lema": "Mektup 577",
+"title": "Tamamı",
+"slug": "mektup-577",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s75",
+"lema": "Mektup 578",
+"title": "Tamamı",
+"slug": "mektup-578",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s76",
+"lema": "Mektup 579",
+"title": "Tamamı",
+"slug": "mektup-579",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s77",
+"lema": "Mektup 580",
+"title": "Tamamı",
+"slug": "mektup-580",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s78",
+"lema": "Mektup 581",
+"title": "Tamamı",
+"slug": "mektup-581",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s79",
+"lema": "Mektup 582",
+"title": "Tamamı",
+"slug": "mektup-582",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s80",
+"lema": "Mektup 583",
+"title": "Tamamı",
+"slug": "mektup-583",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s81",
+"lema": "Mektup 584",
+"title": "Tamamı",
+"slug": "mektup-584",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s82",
+"lema": "Mektup 585",
+"title": "Tamamı",
+"slug": "mektup-585",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s83",
+"lema": "Mektup 586",
+"title": "Tamamı",
+"slug": "mektup-586",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s84",
+"lema": "Mektup 587",
+"title": "Tamamı",
+"slug": "mektup-587",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s85",
+"lema": "Mektup 588",
+"title": "Tamamı",
+"slug": "mektup-588",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s86",
+"lema": "Mektup 589",
+"title": "Tamamı",
+"slug": "mektup-589",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s87",
+"lema": "Mektup 590",
+"title": "Tamamı",
+"slug": "mektup-590",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s88",
+"lema": "Mektup 591",
+"title": "Tamamı",
+"slug": "mektup-591",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s89",
+"lema": "Mektup 592",
+"title": "Tamamı",
+"slug": "mektup-592",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s90",
+"lema": "Mektup 593",
+"title": "Tamamı",
+"slug": "mektup-593",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s91",
+"lema": "Mektup 594",
+"title": "Tamamı",
+"slug": "mektup-594",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s92",
+"lema": "Mektup 595",
+"title": "Tamamı",
+"slug": "mektup-595",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s93",
+"lema": "Mektup 596",
+"title": "Tamamı",
+"slug": "mektup-596",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s94",
+"lema": "Mektup 597",
+"title": "Tamamı",
+"slug": "mektup-597",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s95",
+"lema": "Mektup 598",
+"title": "Tamamı",
+"slug": "mektup-598",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s96",
+"lema": "Mektup 599",
+"title": "Tamamı",
+"slug": "mektup-599",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s97",
+"lema": "Mektup 600",
+"title": "Tamamı",
+"slug": "mektup-600",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s98",
+"lema": "Mektup 601",
+"title": "Tamamı",
+"slug": "mektup-601",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s99",
+"lema": "Mektup 602",
+"title": "Tamamı",
+"slug": "mektup-602",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s100",
+"lema": "Mektup 603",
+"title": "Tamamı",
+"slug": "mektup-603",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s101",
+"lema": "Mektup 604",
+"title": "Tamamı",
+"slug": "mektup-604",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s102",
+"lema": "Mektup 605",
+"title": "Tamamı",
+"slug": "mektup-605",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s103",
+"lema": "Mektup 606",
+"title": "Tamamı",
+"slug": "mektup-606",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s104",
+"lema": "Mektup 607",
+"title": "Tamamı",
+"slug": "mektup-607",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s105",
+"lema": "Mektup 608",
+"title": "Tamamı",
+"slug": "mektup-608",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s106",
+"lema": "Mektup 609",
+"title": "Tamamı",
+"slug": "mektup-609",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s107",
+"lema": "Mektup 610",
+"title": "Tamamı",
+"slug": "mektup-610",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s108",
+"lema": "Mektup 611",
+"title": "Tamamı",
+"slug": "mektup-611",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s109",
+"lema": "Mektup 612",
+"title": "Tamamı",
+"slug": "mektup-612",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s110",
+"lema": "Mektup 613",
+"title": "Tamamı",
+"slug": "mektup-613",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s111",
+"lema": "Mektup 614",
+"title": "Tamamı",
+"slug": "mektup-614",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s112",
+"lema": "Mektup 615",
+"title": "Tamamı",
+"slug": "mektup-615",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s113",
+"lema": "Mektup 616",
+"title": "Tamamı",
+"slug": "mektup-616",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s114",
+"lema": "Mektup 617",
+"title": "Tamamı",
+"slug": "mektup-617",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s115",
+"lema": "Mektup 618",
+"title": "Tamamı",
+"slug": "mektup-618",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s116",
+"lema": "Mektup 619",
+"title": "Tamamı",
+"slug": "mektup-619",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s117",
+"lema": "Mektup 620",
+"title": "Tamamı",
+"slug": "mektup-620",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s118",
+"lema": "Mektup 621",
+"title": "Tamamı",
+"slug": "mektup-621",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s119",
+"lema": "Mektup 622",
+"title": "Tamamı",
+"slug": "mektup-622",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s120",
+"lema": "Mektup 623",
+"title": "Tamamı",
+"slug": "mektup-623",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s121",
+"lema": "Mektup 624",
+"title": "Tamamı",
+"slug": "mektup-624",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s122",
+"lema": "Mektup 625",
+"title": "Tamamı",
+"slug": "mektup-625",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s123",
+"lema": "Mektup 626",
+"title": "Tamamı",
+"slug": "mektup-626",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s124",
+"lema": "Mektup 627",
+"title": "Tamamı",
+"slug": "mektup-627",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s125",
+"lema": "Mektup 628",
+"title": "Tamamı",
+"slug": "mektup-628",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s126",
+"lema": "Mektup 629",
+"title": "Tamamı",
+"slug": "mektup-629",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s127",
+"lema": "Mektup 630",
+"title": "Tamamı",
+"slug": "mektup-630",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s128",
+"lema": "Mektup 631",
+"title": "Tamamı",
+"slug": "mektup-631",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s129",
+"lema": "Mektup 632",
+"title": "Tamamı",
+"slug": "mektup-632",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s130",
+"lema": "Mektup 633",
+"title": "Tamamı",
+"slug": "mektup-633",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s131",
+"lema": "Mektup 634",
+"title": "Tamamı",
+"slug": "mektup-634",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s132",
+"lema": "Mektup 635",
+"title": "Tamamı",
+"slug": "mektup-635",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s133",
+"lema": "Mektup 636",
+"title": "Tamamı",
+"slug": "mektup-636",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s134",
+"lema": "Mektup 637",
+"title": "Tamamı",
+"slug": "mektup-637",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s135",
+"lema": "Mektup 638",
+"title": "Tamamı",
+"slug": "mektup-638",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s136",
+"lema": "Mektup 639",
+"title": "Tamamı",
+"slug": "mektup-639",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s137",
+"lema": "Mektup 640",
+"title": "Tamamı",
+"slug": "mektup-640",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s138",
+"lema": "Mektup 641",
+"title": "Tamamı",
+"slug": "mektup-641",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s139",
+"lema": "Mektup 642",
+"title": "Tamamı",
+"slug": "mektup-642",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s140",
+"lema": "Mektup 643",
+"title": "Tamamı",
+"slug": "mektup-643",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s141",
+"lema": "Mektup 644",
+"title": "Tamamı",
+"slug": "mektup-644",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s142",
+"lema": "Mektup 645",
+"title": "Tamamı",
+"slug": "mektup-645",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s143",
+"lema": "Mektup 646",
+"title": "Tamamı",
+"slug": "mektup-646",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s144",
+"lema": "Mektup 647",
+"title": "Tamamı",
+"slug": "mektup-647",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s145",
+"lema": "Mektup 648",
+"title": "Tamamı",
+"slug": "mektup-648",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s146",
+"lema": "Mektup 649",
+"title": "Tamamı",
+"slug": "mektup-649",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s147",
+"lema": "Mektup 650",
+"title": "Tamamı",
+"slug": "mektup-650",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s148",
+"lema": "Mektup 651",
+"title": "Tamamı",
+"slug": "mektup-651",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s149",
+"lema": "Mektup 652",
+"title": "Tamamı",
+"slug": "mektup-652",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s150",
+"lema": "Mektup 653",
+"title": "Tamamı",
+"slug": "mektup-653",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s151",
+"lema": "Mektup 654",
+"title": "Tamamı",
+"slug": "mektup-654",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s152",
+"lema": "Mektup 655",
+"title": "Tamamı",
+"slug": "mektup-655",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s153",
+"lema": "Mektup 656",
+"title": "Tamamı",
+"slug": "mektup-656",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s154",
+"lema": "Mektup 657",
+"title": "Tamamı",
+"slug": "mektup-657",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s155",
+"lema": "Mektup 658",
+"title": "Tamamı",
+"slug": "mektup-658",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s156",
+"lema": "Mektup 659",
+"title": "Tamamı",
+"slug": "mektup-659",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s157",
+"lema": "Mektup 660",
+"title": "Tamamı",
+"slug": "mektup-660",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s158",
+"lema": "Mektup 661",
+"title": "Tamamı",
+"slug": "mektup-661",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s159",
+"lema": "Mektup 662",
+"title": "Tamamı",
+"slug": "mektup-662",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s160",
+"lema": "Mektup 663",
+"title": "Tamamı",
+"slug": "mektup-663",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s161",
+"lema": "Mektup 664",
+"title": "Tamamı",
+"slug": "mektup-664",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s162",
+"lema": "Mektup 665",
+"title": "Tamamı",
+"slug": "mektup-665",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s163",
+"lema": "Mektup 666",
+"title": "Tamamı",
+"slug": "mektup-666",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s164",
+"lema": "Mektup 667",
+"title": "Tamamı",
+"slug": "mektup-667",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s165",
+"lema": "Mektup 668",
+"title": "Tamamı",
+"slug": "mektup-668",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s166",
+"lema": "Mektup 669",
+"title": "Tamamı",
+"slug": "mektup-669",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s167",
+"lema": "Mektup 670",
+"title": "Tamamı",
+"slug": "mektup-670",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s168",
+"lema": "Mektup 671",
+"title": "Tamamı",
+"slug": "mektup-671",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s169",
+"lema": "Mektup 672",
+"title": "Tamamı",
+"slug": "mektup-672",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s170",
+"lema": "Mektup 673",
+"title": "Tamamı",
+"slug": "mektup-673",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s171",
+"lema": "Mektup 674",
+"title": "Tamamı",
+"slug": "mektup-674",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s172",
+"lema": "Mektup 675",
+"title": "Tamamı",
+"slug": "mektup-675",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s173",
+"lema": "Mektup 676",
+"title": "Tamamı",
+"slug": "mektup-676",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s174",
+"lema": "Mektup 677",
+"title": "Tamamı",
+"slug": "mektup-677",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s175",
+"lema": "Mektup 678",
+"title": "Tamamı",
+"slug": "mektup-678",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s176",
+"lema": "Mektup 679",
+"title": "Tamamı",
+"slug": "mektup-679",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s177",
+"lema": "Mektup 680",
+"title": "Tamamı",
+"slug": "mektup-680",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s178",
+"lema": "Mektup 681",
+"title": "Tamamı",
+"slug": "mektup-681",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s179",
+"lema": "Mektup 682",
+"title": "Tamamı",
+"slug": "mektup-682",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s180",
+"lema": "Mektup 683",
+"title": "Tamamı",
+"slug": "mektup-683",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s181",
+"lema": "Mektup 684",
+"title": "Tamamı",
+"slug": "mektup-684",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s182",
+"lema": "Mektup 685",
+"title": "Tamamı",
+"slug": "mektup-685",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s183",
+"lema": "Mektup 686",
+"title": "Tamamı",
+"slug": "mektup-686",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s184",
+"lema": "Mektup 687",
+"title": "Tamamı",
+"slug": "mektup-687",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s185",
+"lema": "Mektup 688",
+"title": "Tamamı",
+"slug": "mektup-688",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s186",
+"lema": "Mektup 689",
+"title": "Tamamı",
+"slug": "mektup-689",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s187",
+"lema": "Mektup 690",
+"title": "Tamamı",
+"slug": "mektup-690",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s188",
+"lema": "Mektup 691",
+"title": "Tamamı",
+"slug": "mektup-691",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s189",
+"lema": "Mektup 692",
+"title": "Tamamı",
+"slug": "mektup-692",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s190",
+"lema": "Mektup 693",
+"title": "Tamamı",
+"slug": "mektup-693",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s191",
+"lema": "Mektup 694",
+"title": "Tamamı",
+"slug": "mektup-694",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s192",
+"lema": "Mektup 695",
+"title": "Tamamı",
+"slug": "mektup-695",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s193",
+"lema": "Mektup 696",
+"title": "Tamamı",
+"slug": "mektup-696",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s194",
+"lema": "Mektup 697",
+"title": "Tamamı",
+"slug": "mektup-697",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s195",
+"lema": "Mektup 698",
+"title": "Tamamı",
+"slug": "mektup-698",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s196",
+"lema": "Mektup 699",
+"title": "Tamamı",
+"slug": "mektup-699",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s197",
+"lema": "Mektup 700",
+"title": "Tamamı",
+"slug": "mektup-700",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s198",
+"lema": "Mektup 701",
+"title": "Tamamı",
+"slug": "mektup-701",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s199",
+"lema": "Mektup 702",
+"title": "Tamamı",
+"slug": "mektup-702",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s200",
+"lema": "Mektup 703",
+"title": "Tamamı",
+"slug": "mektup-703",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s201",
+"lema": "Mektup 704",
+"title": "Tamamı",
+"slug": "mektup-704",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s202",
+"lema": "Mektup 705",
+"title": "Tamamı",
+"slug": "mektup-705",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s203",
+"lema": "Mektup 706",
+"title": "Tamamı",
+"slug": "mektup-706",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s204",
+"lema": "Mektup 707",
+"title": "Tamamı",
+"slug": "mektup-707",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s205",
+"lema": "Mektup 708",
+"title": "Tamamı",
+"slug": "mektup-708",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s206",
+"lema": "Mektup 709",
+"title": "Tamamı",
+"slug": "mektup-709",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s207",
+"lema": "Mektup 710",
+"title": "Tamamı",
+"slug": "mektup-710",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s208",
+"lema": "Mektup 711",
+"title": "Tamamı",
+"slug": "mektup-711",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s209",
+"lema": "Mektup 712",
+"title": "Tamamı",
+"slug": "mektup-712",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s210",
+"lema": "Mektup 713",
+"title": "Tamamı",
+"slug": "mektup-713",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s211",
+"lema": "Mektup 714",
+"title": "Tamamı",
+"slug": "mektup-714",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s212",
+"lema": "Mektup 715",
+"title": "Tamamı",
+"slug": "mektup-715",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s213",
+"lema": "Mektup 716",
+"title": "Tamamı",
+"slug": "mektup-716",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s214",
+"lema": "Mektup 717",
+"title": "Tamamı",
+"slug": "mektup-717",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+},
+{
+"id": "emirdag-lahikasi-4:s215",
+"lema": "Mektup 718",
+"title": "Tamamı",
+"slug": "mektup-718",
+"sec": true,
+"work": "emirdag-lahikasi-4"
+}
+],
+"ota": {}
+}

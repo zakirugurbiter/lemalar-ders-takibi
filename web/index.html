@@ -99,7 +99,9 @@ html.rika .snip,html.rika .note{font-size:18px}
 
 <script>
 {
-const TOTAL_PAGES = 419;
+const WORKS = [["sozler", "Sözler", 379], ["lemalar", "Lem'alar", 419], ["mektubat", "Mektûbât", 515], ["sualar", "Şuâlar", 628], ["isaratul-i-caz", "İşârâtü'l-İ'câz", 284], ["mesnevi-i-nuriye", "Mesnevî-i Nûriye", 294], ["muhakemat", "Muhâkemât", 162], ["asa-yi-musa", "Asâ-yı Mûsâ", 318], ["zulfikar", "Zülfikār", 375], ["tilsimlar", "Tılsımlar", 164], ["siracun-nur", "Sirâcü'n-Nûr", 309], ["sikke-i-tasdik-i-gaybi", "Sikke-i Tasdîk-i Gaybî", 250], ["genclik-rehberi", "Gençlik Rehberi", 83], ["hanimlar-rehberi", "Hanımlar Rehberi", 161], ["bes-risale", "Beş Risâle", 94], ["nurun-ilk-kapisi", "Nur'un İlk Kapısı", 157], ["barla-lahikasi", "Barla Lâhikası", 368], ["kastamonu-lahikasi", "Kastamonu Lâhikası", 343], ["emirdag-lahikasi-1", "Emirdağ Lâhikası 1", 464], ["emirdag-lahikasi-2", "Emirdağ Lâhikası 2", 475], ["emirdag-lahikasi-3", "Emirdağ Lâhikası 3", 460], ["emirdag-lahikasi-4", "Emirdağ Lâhikası 4", 562], ["secme-lahikalar", "Seçme Lâhikalar", 318], ["lahikaya-parlak-bir-zeyl", "Lâhikaya Parlak Bir Zeyl", 229]].map(([id,name,pages])=>({id,name,pages}));
+const workOf = () => WORKS.find(w=>w.id===(S&&S.work||"lemalar")) || WORKS[1];
+let TOTAL_PAGES = 419;
 const RISALE = "https://risale.online/oku/lemalar?tip=latince";
 let S = null, db = null, ref = null, sample = null, tab = "hafta", saving = Promise.resolve();
 let draft = { absent:null, split:[] };
@@ -112,7 +114,7 @@ function toast(t){ const e=$("#toast"); e.textContent=(rika&&typeof trStr==="fun
 function status(t){ const e=$("#status"); e.textContent=t||""; e.classList.toggle("hide",!t); }
 
 function emptyState(){ return { v:1, members:[], parts:[], next:{member:null}, absent:[], owed:[], lesson:{day:1,time:"09:00–10:00",title:"Lem'alar Mütalaası"}, history:[] }; }
-function norm(s){ const e=emptyState(); s=Object.assign(e, s||{}); s.lesson=Object.assign(emptyState().lesson, s.lesson||{}); return s; }
+function norm(s){ const e=emptyState(); s=Object.assign(e, s||{}); if(!s.work) s.work="lemalar"; s.lesson=Object.assign(emptyState().lesson, s.lesson||{}); return s; }
 
 /* ---------- storage ---------- */
 async function save(){
@@ -171,7 +173,7 @@ function message(items, date){
     const p = it.p;
     if(p && p.lema!==lema){ lema=p.lema; out += "\n*"+lema+"*\n"; }
     out += "\n"+(i+1)+". *"+it.m.name+"*\n";
-    out += p ? "    "+p.title+" ("+pg(p)+")"+(p.resume?"\n    Kaldığı yerden: "+p.resume:"")+"\n" : "    Parça daha sonra bildirilecek\n";
+    out += p ? "    "+(p.sec?"Tamamı":p.title+" ("+pg(p)+")")+(p.resume?"\n    Kaldığı yerden: "+p.resume:"")+"\n" : "    Parça daha sonra bildirilecek\n";
   });
   const abs = (draft.absent ?? S.absent).map(mById).filter(Boolean);
   if(abs.length) out += "\nBu hafta katılamayacak: "+abs.map(m=>m.name).join(", ")+"\n";
@@ -183,6 +185,7 @@ const waLink = t => "https://wa.me/?text="+encodeURIComponent(t);
 
 /* ---------- views ---------- */
 function header(){
+  TOTAL_PAGES = workOf().pages;
   const done = S.parts.filter(p=>p.done && p.p2);
   const maxPg = done.reduce((a,p)=>Math.max(a,+p.p2||0),0);
   $("#progBar").style.width = Math.min(100,maxPg/TOTAL_PAGES*100).toFixed(1)+"%";
@@ -208,7 +211,7 @@ function itemsHtml(items, opt={}){
 let finishing = false;
 const TRM={"ı":"i","İ":"i","ü":"u","ö":"o","ç":"c","ş":"s","ğ":"g","â":"a","î":"i","û":"u","Â":"a","Î":"i","Û":"u"};
 const slugOf = lema => lema.toLocaleLowerCase("tr").replace(/[ıüöçşğâîû]/g,c=>TRM[c]).replace(/['’]/g,"-").replace(/\s+/g,"-").replace(/[^a-z0-9-]/g,"");
-const textUrl = (p,tip) => "https://risale.online/oku/lemalar/"+(p.slug||slugOf(p.lema))+"?tip="+tip;
+const textUrl = (p,tip) => { const w=p.work||S.work||"lemalar"; const sl = p.slug || (p.sec===false||String(p.id).includes(":p") ? "" : slugOf(p.lema)); return "https://risale.online/oku/"+w+(sl?"/"+sl:"")+"?tip="+tip; };
 function nextOpen(p){ const i=S.parts.indexOf(S.parts.find(x=>x.id===p.id)); const n=S.parts[i+1]; return n && !n.done && !n.tbd && n.lema===p.lema ? n : null; }
 function mergeNext(id){
   const i=S.parts.findIndex(x=>x.id===id), a=S.parts[i], nb=S.parts[i+1]; if(!a||!nb) return;
@@ -320,7 +323,7 @@ function membersList(){
   <div class="row" style="margin-top:10px"><input id="newM" placeholder="Yeni kişi adı" style="flex:1"><button id="addM">Ekle</button></div>`;
 }
 /* Lesson parts prepared by Claude, published in the app's public repository. */
-const PARTS_URL = "https://raw.githubusercontent.com/zakirugurbiter/lemalar-ders-takibi/main/parcalar.json";
+const partsUrl = () => "https://raw.githubusercontent.com/zakirugurbiter/lemalar-ders-takibi/main/parcalar/"+(S.work||"lemalar")+".json";
 function mergeParts(remote){
   const local = S.parts, byId = new Map(local.map(p=>[p.id,p]));
   const lemas = new Set(remote.parts.map(r=>r.lema));
@@ -328,7 +331,7 @@ function mergeParts(remote){
   const merged = remote.parts.filter(r=>!removed.has(r.id)).map(r=>{
     const l = byId.get(r.id);
     if(l && (l.done || l.custom)) return l;
-    const n = Object.assign({}, l||{}, { id:r.id, lema:r.lema, title:r.title, p1:r.p1, p2:r.p2, start:r.start||"", summary:r.summary||"", done:false }); if(r.slug) n.slug=r.slug;
+    const n = Object.assign({}, l||{}, { id:r.id, lema:r.lema, title:r.title, p1:r.p1, p2:r.p2, start:r.start||"", summary:r.summary||"", done:false }); if(r.slug) n.slug=r.slug; if(r.sec) n.sec=true; else delete n.sec; if(r.work) n.work=r.work;
     delete n.tbd; return n;
   });
   const ids = new Set(merged.map(p=>p.id));
@@ -341,9 +344,10 @@ function mergeParts(remote){
 }
 async function fetchParts(manual){
   try{
-    const r = await fetch(PARTS_URL+"?t="+Date.now(), {cache:"no-store"}); if(!r.ok) throw 0;
+    const r = await fetch(partsUrl()+"?t="+Date.now(), {cache:"no-store"}); if(!r.ok) throw 0;
     const remote = await r.json();
     if(!Array.isArray(remote.parts)) throw 0;
+    if(remote.work && remote.work!==(S.work||"lemalar")) return;
     if(!manual && (S.partsVersion||0) >= remote.version) return;
     if(!S.members.length) return;
     const before = S.parts.length; mergeParts(remote); save();
@@ -355,7 +359,8 @@ window.onUpdateProgress = pct => { const t=$("#updTxt"); if(!t) return; t.textCo
 function welcomeHtml(){
   const days=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
   return `<div class="card" style="margin-top:16px"><b>Hoş geldin</b><p class="note">Kendi ders halkan için yeni bir program kur. Ders parçaları hazır gelir; sen sadece isimleri ve ders gününü yaz.</p>
-  <label for="wTitle">Ders adı</label><input id="wTitle" value="Lem'alar Mütalaası">
+  <label for="wWork">Hangi eseri okuyacaksınız?</label><select id="wWork">${WORKS.map(w=>`<option value="${w.id}" ${w.id==="lemalar"?"selected":""}>${esc(w.name)}</option>`).join("")}</select>
+  <label for="wTitle">Ders adı</label><input id="wTitle" placeholder="Lem'alar Mütalaası">
   <label for="wNames">Ders arkadaşları (her satıra bir isim, okuma sırasıyla)</label><textarea id="wNames" style="min-height:180px" placeholder="Ahmet Yılmaz&#10;Mehmet Kaya&#10;…"></textarea>
   <div class="row"><div style="flex:1"><label for="wDay">Ders günü</label><select id="wDay">${days.map((d,i)=>`<option value="${i}" ${i===1?"selected":""}>${d}</option>`).join("")}</select></div><div style="flex:1"><label for="wTime">Saat</label><input id="wTime" value="09:00–10:00"></div></div>
   <div class="row" style="margin-top:12px"><button class="pri" id="wStart">Başla</button></div>
@@ -368,7 +373,8 @@ function startFresh(){
   S=norm(null);
   S.members=names.map(n=>({id:uid(), name:n}));
   S.next.member=S.members[0].id;
-  S.lesson={title:$("#wTitle").value.trim()||"Lem'alar Mütalaası", day:+$("#wDay").value, time:$("#wTime").value.trim()||"09:00–10:00"};
+  S.work=$("#wWork").value;
+  S.lesson={title:$("#wTitle").value.trim()||(workOf().name+" Mütalaası"), day:+$("#wDay").value, time:$("#wTime").value.trim()||"09:00–10:00"};
   save(); toast("Program kuruldu");
   if(APP) fetchParts(true);
 }
@@ -410,6 +416,9 @@ function vAyar(){
   return sec("yeni","Yeni Lem'a ekle (metin yapıştır)", splitForm())+
   sec("parca","Ders parçaları", partsList())+
   sec("kisi","Kişiler ve sıra", membersList())+
+  sec("eser","Okunan eser", `<p class="note">Şu an: <b>${esc(workOf().name)}</b>. Başka bir esere geçersen ders parçaları o eserin parçalarıyla değişir; kişiler, sıra ve geçmiş kayıtlar kalır.</p>
+  <select id="nWork">${WORKS.map(w=>`<option value="${w.id}" ${w.id===S.work?"selected":""}>${esc(w.name)}</option>`).join("")}</select>
+  <div class="row" style="margin-top:10px"><button id="swWork">Bu esere geç</button></div>`)+
   sec("ders","Ders günü ve saati", `<label for="lt">Ders adı</label><input id="lt" value="${esc(S.lesson.title)}">
   <label for="ld">Ders günü</label><select id="ld">${days.map((d,i)=>`<option value="${i}" ${S.lesson.day==i?"selected":""}>${d}</option>`).join("")}</select>
   <label for="lh">Saat</label><input id="lh" value="${esc(S.lesson.time)}"><div class="row" style="margin-top:10px"><button class="pri" id="saveL">Kaydet</button></div>`)+
@@ -433,7 +442,7 @@ function render(){
   const ca=$("#cpAll"); if(ca) ca.onclick=()=>copy(aylikText);
   const cb=$("#cpBtn"); if(cb) cb.onclick=()=>copy(message(weekPlan(), nextMonday()));
   $("#rkBtn").textContent = rika ? "Latin" : "رقعه";
-  const TL={hafta:"Bu hafta",aylik:"Aylık plan",ayar:"Ayarlar"}; document.querySelectorAll("#tabs button").forEach(b=>b.textContent=TL[b.dataset.t]); document.querySelector("h1").textContent="Lem'alar Ders Takibi";
+  const TL={hafta:"Bu hafta",aylik:"Aylık plan",ayar:"Ayarlar"}; document.querySelectorAll("#tabs button").forEach(b=>b.textContent=TL[b.dataset.t]); document.querySelector("h1").textContent=workOf().name+" Ders Takibi";
   if(rika){ rikaPass(document.querySelector("header")); rikaPass($("#tabs")); rikaPass($("#view")); rikaPass($("#bar")); }
 }
 
@@ -475,6 +484,7 @@ const UI = {
  "Not: Hastalık ya da başka bir sebeple gelemeyecek olan lütfen önceden bildirsin, dersini sıradaki arkadaşımız hazırlasın. Ders nerede kalırsa gelecek hafta oradan devam edilecek.":"نوت: خسته‌لق ویاخود باشقه بر سببله گله‌میه‌جك اولان لطفاً اولجه‌دن بیلدیرسین، درسنی صره‌ده‌كی آرقداشمز حاضرلاسین. درس نره‌ده قالیرسه گله‌جك هفته اورادن دوام ایدیله‌جك.",
  "Güncelle":"گونجللە","Uygulama sürümü":"تطبیقات نسخه‌سی","Güncellemeleri denetle":"گونجللەمه‌لری دنتله",
  "Buradan başla":"بورادن باشلا","Başla":"باشلا","Hoş geldin":"خوش گلدیك","Program kuruldu":"پروغرام قورولدی",
+ "Tamamı":"تمامی","Okunan eser":"اوقونان اثر","Bu esere geç":"بو اثره گچ","Hangi eseri okuyacaksınız?":"هانكی اثری اوقویاجقسكز؟",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -484,7 +494,7 @@ const UI = {
 const W = {"birinci":"برنجی","ikinci":"ایكنجی","üçüncü":"اوچنجی","dördüncü":"دردنجی","beşinci":"بشنجی","altıncı":"آلتنجی","yedinci":"یدنجی","sekizinci":"سكزنجی","dokuzuncu":"طقوزنجی","onuncu":"اوننجی","on":"اون","yirminci":"یگرمنجی","yirmi":"یگرمی","otuzuncu":"اوتوزنجی","otuz":"اوتوز","bir":"بر","iki":"ایكی","üç":"اوچ","dört":"درت","beş":"بش","altı":"آلتی","yedi":"یدی","sekiz":"سكز","dokuz":"طقوز",
  "lem'a":"لمعه","lem’a":"لمعه","nükte":"نكته","mes'ele":"مسئله","mesele":"مسئله","nokta":"نقطه","vecih":"وجه","makam":"مقام","mebhas":"مبحث","sebep":"سبب","sebeb":"سبب","ricâ":"رجا","rica":"رجا","hüccet":"حجت","sır":"سر","esas":"اساس","kısım":"قسم","mertebe":"مرتبه","mukaddime":"مقدمه","zeyl":"ذیل","hâtime":"خاتمه","elhâsıl":"الحاصل","elhasıl":"الحاصل","giriş":"مدخل","ve":"و","devamı":"دوامی","tamamı":"تمامی","misali":"مثالی","mesele)":"مسئله)","yeni":"یكی","parça":"پارچه",
  "ocak":"كانون ثانی","şubat":"شباط","mart":"مارت","nisan":"نیسان","mayıs":"مایس","haziran":"حزیران","temmuz":"تموز","ağustos":"آغستوس","eylül":"ایلول","ekim":"تشرین اول","kasım":"تشرین ثانی","aralık":"كانون اول",
- "pazar":"پازار","pazartesi":"پازارتسی","salı":"صالی","çarşamba":"چارشنبه","perşembe":"پنجشنبه","cuma":"جمعه","cumartesi":"جمعه ایرتسی"};
+ "söz":"سوز","mektub":"مكتوب","mektup":"مكتوب","şuâ":"شعاع","şua":"شعاع","şuâ‘":"شعاع","ders":"درس","dua":"دعا","duâ":"دعا","sayfa":"صحیفه","huccet-i":"حجت","îmâniye":"ایمانیه","risâlesi":"رساله‌سی","pazar":"پازار","pazartesi":"پازارتسی","salı":"صالی","çarşamba":"چارشنبه","perşembe":"پنجشنبه","cuma":"جمعه","cumartesi":"جمعه ایرتسی"};
 const keyOf = t => t.replace(/\d+/g,"#");
 function fill(tpl, t){ const n=(t.match(/\d+/g)||[]); let i=0; return tpl.replace(/#/g,()=>n[i++]??""); }
 function byWords(t){
@@ -679,6 +689,12 @@ document.addEventListener("click", async e=>{
   if(b.id==="updBtn"){ $("#updTxt").textContent="İndiriliyor…"; APP.installUpdate(); return; }
   if(b.id==="chkUpd"){ toast("Denetleniyor…"); APP.checkUpdate(); return; }
   if(b.id==="wStart") return startFresh();
+  if(b.id==="swWork"){
+    const nw=$("#nWork").value; if(nw===S.work){ toast("Zaten bu eser seçili"); return; }
+    if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Emin misin? Tekrar bas"; return; }
+    S.work=nw; S.parts=[]; S.partsVersion=0; S.removed=[]; S.lesson.title=workOf().name+" Mütalaası";
+    save(); if(APP) fetchParts(true); else toast("Eser değişti. Parçalar uygulamada otomatik gelir."); return;
+  }
   if(d.from) return startFrom(d.from);
   if(d.mg) return mergeNext(d.mg);
   if(d.un) return unmerge(d.un);

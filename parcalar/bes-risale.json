@@ -1,0 +1,65 @@
+{
+"version": 1,
+"work": "bes-risale",
+"name": "Beş Risâle",
+"pages": 94,
+"parts": [
+{
+"id": "bes-risale:s1",
+"lema": "Birinci Söz",
+"title": "Tamamı",
+"slug": "birinci-soz",
+"sec": true,
+"work": "bes-risale"
+},
+{
+"id": "bes-risale:s2",
+"lema": "Yazı Mektubu",
+"title": "Tamamı",
+"slug": "yazi-mektubu",
+"sec": true,
+"work": "bes-risale"
+},
+{
+"id": "bes-risale:s3",
+"lema": "Onuncu Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "onuncu-huccet-i-imaniye",
+"sec": true,
+"work": "bes-risale"
+},
+{
+"id": "bes-risale:s4",
+"lema": "Altıncı Huccet-i Îmâniye",
+"title": "Tamamı",
+"slug": "altinci-huccet-i-imaniye",
+"sec": true,
+"work": "bes-risale"
+},
+{
+"id": "bes-risale:s5",
+"lema": "Mu‘cizât-ı Ahmediye (asm)",
+"title": "Tamamı",
+"slug": "mu-cizat-i-ahmediye-asm",
+"sec": true,
+"work": "bes-risale"
+},
+{
+"id": "bes-risale:s6",
+"lema": "İhlâs Risâlesi",
+"title": "Tamamı",
+"slug": "ihlas-risalesi",
+"sec": true,
+"work": "bes-risale"
+},
+{
+"id": "bes-risale:s7",
+"lema": "Tabiat Risâlesi",
+"title": "Tamamı",
+"slug": "tabiat-risalesi",
+"sec": true,
+"work": "bes-risale"
+}
+],
+"ota": {}
+}

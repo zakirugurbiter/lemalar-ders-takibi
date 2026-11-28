@@ -1,0 +1,81 @@
+{
+"version": 1,
+"work": "siracun-nur",
+"name": "Sirâcü'n-Nûr",
+"pages": 309,
+"parts": [
+{
+"id": "siracun-nur:s1",
+"lema": "Üçüncü Şuâ",
+"title": "Tamamı",
+"slug": "ucuncu-sua",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s2",
+"lema": "Yirmi Beşinci Lem‘a",
+"title": "Tamamı",
+"slug": "yirmi-besinci-lem-a",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s3",
+"lema": "Yirmi Altıncı Lem‘a",
+"title": "Tamamı",
+"slug": "yirmi-altinci-lem-a",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s4",
+"lema": "Dördüncü Şuâ",
+"title": "Tamamı",
+"slug": "dorduncu-sua",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s5",
+"lema": "On Üçüncü Lem‘a",
+"title": "Tamamı",
+"slug": "on-ucuncu-lem-a",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s6",
+"lema": "Otuz Üçüncü Mektub",
+"title": "Tamamı",
+"slug": "otuz-ucuncu-mektub",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s7",
+"lema": "On İkinci Şuâ",
+"title": "Tamamı",
+"slug": "on-ikinci-sua",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s8",
+"lema": "Beşinci Şuâ",
+"title": "Tamamı",
+"slug": "besinci-sua",
+"sec": true,
+"work": "siracun-nur"
+},
+{
+"id": "siracun-nur:s9",
+"lema": "Dua",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "siracun-nur"
+}
+],
+"ota": {}
+}

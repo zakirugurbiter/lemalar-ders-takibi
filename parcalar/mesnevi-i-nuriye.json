@@ -1,0 +1,177 @@
+{
+"version": 1,
+"work": "mesnevi-i-nuriye",
+"name": "Mesnevî-i Nûriye",
+"pages": 294,
+"parts": [
+{
+"id": "mesnevi-i-nuriye:s1",
+"lema": "Mukaddeme",
+"title": "Tamamı",
+"slug": "mukaddeme",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s2",
+"lema": "Lem‘alar Risâlesi",
+"title": "Tamamı",
+"slug": "lem-alar-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s3",
+"lema": "Reşhalar Risâlesi",
+"title": "Tamamı",
+"slug": "reshalar-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s4",
+"lema": "Lâsiyyemâlar",
+"title": "Tamamı",
+"slug": "lasiyyemalar",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s5",
+"lema": "Katre Risâlesi",
+"title": "Tamamı",
+"slug": "katre-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s6",
+"lema": "Katre’nin Zeyli",
+"title": "Tamamı",
+"slug": "katre-nin-zeyli",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s7",
+"lema": "Habâb Risalesi",
+"title": "Tamamı",
+"slug": "habab-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s8",
+"lema": "Zeylü’l-Habâb",
+"title": "Tamamı",
+"slug": "zeylu-l-habab",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s9",
+"lema": "Habbe Risâlesi",
+"title": "Tamamı",
+"slug": "habbe-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s10",
+"lema": "Zeylü’l-Habbe",
+"title": "Tamamı",
+"slug": "zeylu-l-habbe",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s11",
+"lema": "Zeylü’z-Zeyl",
+"title": "Tamamı",
+"slug": "zeylu-z-zeyl",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s12",
+"lema": "Zehre Risâlesi",
+"title": "Tamamı",
+"slug": "zehre-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s13",
+"lema": "Zerre Risâlesi",
+"title": "Tamamı",
+"slug": "zerre-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s14",
+"lema": "Şemme Risâlesi",
+"title": "Tamamı",
+"slug": "semme-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s15",
+"lema": "Onuncu Risâle",
+"title": "Tamamı",
+"slug": "onuncu-risale",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s16",
+"lema": "On Dördüncü Reşha",
+"title": "Tamamı",
+"slug": "on-dorduncu-resha",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s17",
+"lema": "Şu‘le Risâlesi",
+"title": "Tamamı",
+"slug": "su-le-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s18",
+"lema": "Şu‘le’nin Zeyli",
+"title": "Tamamı",
+"slug": "su-le-nin-zeyli",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s19",
+"lema": "Nokta Risâlesi",
+"title": "Tamamı",
+"slug": "nokta-risalesi",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s20",
+"lema": "On Dördüncü Lem‘a’nın İkinci Makamı",
+"title": "Tamamı",
+"slug": "on-dorduncu-lem-a-nin-ikinci-makami",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+},
+{
+"id": "mesnevi-i-nuriye:s21",
+"lema": "Duâ",
+"title": "Tamamı",
+"slug": "dua",
+"sec": true,
+"work": "mesnevi-i-nuriye"
+}
+],
+"ota": {}
+}
