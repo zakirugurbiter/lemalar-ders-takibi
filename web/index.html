@@ -127,7 +127,7 @@ async function save(){
 async function init(){
   try{ S = norm(JSON.parse(localStorage.getItem("lemalar")||"null")); }catch(e){ S = norm(null); }
   if(APP){
-    render(); return;
+    render(); fetchParts(false); return;
   }
   render();
   try{ db = await claude.use("db"); }catch(e){ db = null; }
@@ -278,7 +278,7 @@ function partsList(){
       `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button></div>
        <div id="ed-${esc(p.id)}"></div></div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
   });
-  return `<ul class="list">${h||'<li class="note">Henüz parça yok.</li>'}</ul><div class="row" style="margin-top:10px"><button id="addPart">Elle parça ekle</button></div>`;
+  return `<ul class="list">${h||'<li class="note">Henüz parça yok.</li>'}</ul><div class="row" style="margin-top:10px">${APP?`<button class="pri" id="getParts">Yeni parçaları getir</button>`:""}<button id="addPart">Elle parça ekle</button></div>`;
 }
 function splitPreview(){
   if(!draft.split.length) return "";
@@ -296,6 +296,36 @@ function membersList(){
   return `<p class="note">Sıra bu listeye göre döner. Gelecek hafta ilk okuyacak: <b>${esc(mById(S.next.member)?.name||"—")}</b></p>
   <ul class="list">${S.members.map((m,i)=>`<li class="item"><span class="num">${i+1}</span><div><input data-mn="${esc(m.id)}" value="${esc(m.name)}" aria-label="İsim"><div class="acts"><button class="sm" data-mf="${esc(m.id)}">İlk o okusun</button><button class="sm" data-mu="${i}" aria-label="Yukarı taşı">↑</button><button class="sm" data-md="${i}" aria-label="Aşağı taşı">↓</button><button class="sm" data-mx="${esc(m.id)}">Sil</button></div></div><span></span></li>`).join("")}</ul>
   <div class="row" style="margin-top:10px"><input id="newM" placeholder="Yeni kişi adı" style="flex:1"><button id="addM">Ekle</button></div>`;
+}
+/* Lesson parts prepared by Claude, published in the app's public repository. */
+const PARTS_URL = "https://raw.githubusercontent.com/zakirugurbiter/lemalar-ders-takibi/main/parcalar.json";
+function mergeParts(remote){
+  const local = S.parts, byId = new Map(local.map(p=>[p.id,p]));
+  const lemas = new Set(remote.parts.map(r=>r.lema));
+  const merged = remote.parts.map(r=>{
+    const l = byId.get(r.id);
+    if(l && l.done) return l;
+    const n = Object.assign({}, l||{}, { id:r.id, lema:r.lema, title:r.title, p1:r.p1, p2:r.p2, start:r.start||"", summary:r.summary||"", done:false });
+    delete n.tbd; return n;
+  });
+  const ids = new Set(merged.map(p=>p.id));
+  /* Keep the user's own parts; drop empty placeholders the new list now covers. */
+  const extra = local.filter(p=>!ids.has(p.id) && (p.done || p.p1 || !lemas.has(p.lema)));
+  extra.forEach(p=>{ let at = -1; merged.forEach((m,i)=>{ if(m.lema===p.lema) at=i; }); if(at<0 && p.done) at=-1; merged.splice(at<0 ? (p.done?0:merged.length) : at+1, 0, p); });
+  S.parts = merged.sort((a,b)=> (b.done?1:0)-(a.done?1:0) || 0);
+  S.ota = Object.assign({}, S.ota||{}, remote.ota||{});
+  S.partsVersion = remote.version;
+}
+async function fetchParts(manual){
+  try{
+    const r = await fetch(PARTS_URL+"?t="+Date.now(), {cache:"no-store"}); if(!r.ok) throw 0;
+    const remote = await r.json();
+    if(!Array.isArray(remote.parts)) throw 0;
+    if(!manual && (S.partsVersion||0) >= remote.version) return;
+    if(!S.members.length) return;
+    const before = S.parts.length; mergeParts(remote); save();
+    toast("Ders parçaları güncellendi ("+S.parts.length+" parça)");
+  }catch(e){ if(manual) toast("Parçalar alınamadı, internet bağlantını kontrol et"); }
 }
 function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ return {}; } }
 window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: "+msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
@@ -591,6 +621,7 @@ document.addEventListener("click", async e=>{
   if(b.id==="rkBtn") return setRika(!rika);
   if(b.id==="waApp") return APP.shareText(message(weekPlan(), nextMonday()));
   if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
+  if(b.id==="getParts"){ toast("Parçalar getiriliyor…"); return fetchParts(true); }
   if(b.id==="bkSave"){ APP.setBackupConfig($("#bkRepo").value, $("#bkTok").value); if(!S.members.length){ toast("Kaydedildi. Veri olmadığı için yedek alınmadı."); return; } APP.backup(JSON.stringify(S)); toast("Yedekleniyor…"); return; }
   if(b.id==="bkRestore"){ APP.setBackupConfig($("#bkRepo").value, $("#bkTok").value); APP.restore(); toast("Yedek getiriliyor…"); return; }
   if(b.id==="saveRem"){ const r={on:$("#remOn").checked, day:+$("#remD").value, time:$("#remT").value||"20:00"}; try{ localStorage.setItem("reminder", JSON.stringify(r)); }catch(e){} const [hh,mm]=r.time.split(":").map(Number); APP.setReminder(r.on, r.day, hh, mm); toast("Kaydedildi"); return; }
