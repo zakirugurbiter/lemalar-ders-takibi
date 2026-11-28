@@ -640,7 +640,8 @@ async function applyUserFont(){
 async function importFont(file){
   try{
     const buf=await file.arrayBuffer(); let r;
-    if(/\.zip$/i.test(file.name)) r=await unzipFont(buf); else r={name:file.name, bytes:new Uint8Array(buf)};
+    const head=new Uint8Array(buf.slice(0,4));
+    if(head[0]===0x50 && head[1]===0x4b) r=await unzipFont(buf); else r={name:file.name||"yazitipi.ttf", bytes:new Uint8Array(buf)};
     const ff=new FontFace("UserRika", r.bytes.buffer); await ff.load();
     localStorage.setItem("rikaFont", JSON.stringify({name:r.name.split("/").pop(), data:b64(r.bytes)}));
     await applyUserFont(); toast("Yazı tipi yüklendi: "+r.name.split("/").pop()); render();

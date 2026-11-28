@@ -44,6 +44,8 @@ import java.io.OutputStream;
 
 public class MainActivity extends Activity {
     private WebView web;
+    private android.webkit.ValueCallback<Uri[]> fileCb;
+    private static final int PICK_FILE = 41;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,6 +69,19 @@ public class MainActivity extends Activity {
                 String host = u.getHost() == null ? "" : u.getHost();
                 if (host.endsWith("risale.online")) openInBrowser(u);
                 else { try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) {} }
+                return true;
+            }
+        });
+        web.setWebChromeClient(new android.webkit.WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, android.webkit.ValueCallback<Uri[]> cb, FileChooserParams params) {
+                if (fileCb != null) fileCb.onReceiveValue(null);
+                fileCb = cb;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType("*/*");
+                try { startActivityForResult(Intent.createChooser(i, "Dosya seç"), PICK_FILE); }
+                catch (Exception e) { fileCb = null; cb.onReceiveValue(null); return false; }
                 return true;
             }
         });
@@ -105,6 +120,19 @@ public class MainActivity extends Activity {
         } catch (Exception e) {
             try { i.setPackage(null); a.startActivity(i); } catch (Exception ignored) {}
         }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != PICK_FILE || fileCb == null) return;
+        Uri[] out = null;
+        if (res == RESULT_OK && data != null) {
+            if (data.getClipData() != null && data.getClipData().getItemCount() > 0) out = new Uri[]{data.getClipData().getItemAt(0).getUri()};
+            else if (data.getData() != null) out = new Uri[]{data.getData()};
+        }
+        fileCb.onReceiveValue(out);
+        fileCb = null;
     }
 
     @Override
