@@ -63,10 +63,11 @@ pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;
 .hide{display:none}
 .rk{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;border:0;font:700 22px "Aref Ruqaa",serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 html.rika .rk{font:700 15px Figtree,sans-serif}
-html.rika body{font-family:"Aref Ruqaa",Figtree,serif;font-size:21px;line-height:1.7}
-html.rika h1,html.rika h2,html.rika .num,html.rika .pg,html.rika .lema{font-family:"Aref Ruqaa",serif}
+html{--rkf:"Aref Ruqaa"}
+html.rika body{font-family:var(--rkf),Figtree,serif;font-size:21px;line-height:1.7}
+html.rika h1,html.rika h2,html.rika .num,html.rika .pg,html.rika .lema{font-family:var(--rkf),serif}
 html.rika h1{font-size:40px}html.rika h2{font-size:30px}
-html.rika button,html.rika .btn,html.rika label,html.rika summary{font-family:"Aref Ruqaa",Figtree,serif;font-size:19px}
+html.rika button,html.rika .btn,html.rika label,html.rika summary{font-family:var(--rkf),Figtree,serif;font-size:19px}
 html.rika .pg{text-align:left}
 html.rika .snip,html.rika .note{font-size:18px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
@@ -424,6 +425,7 @@ function vAyar(){
   <label for="lh">Saat</label><input id="lh" value="${esc(S.lesson.time)}"><div class="row" style="margin-top:10px"><button class="pri" id="saveL">Kaydet</button></div>`)+
   (APP?sec("hatir","Haftalık hatırlatma", reminderForm()):"")+
   (APP?sec("bk","Otomatik yedek (GitHub)", backupForm()):"")+
+  sec("font","Rıka yazı tipi", fontForm())+
   sec("ota","Osmanlıca yazılışlar", otaEditor())+
   (APP?sec("surum","Uygulama sürümü", `<p class="note">Kurulu sürüm: ${esc((()=>{ try{ return APP.getVersion(); }catch(e){ return ""; } })())}. Yeni sürüm çıkınca bildirim gelir ve en üstte “Güncelle” düğmesi görünür.</p><div class="row"><button id="chkUpd">Güncellemeleri denetle</button></div>`):"")+
   sec("yedek","Yedek", `<p class="note">Veriler buluta kaydediliyor. Ek güvence için yedeği kopyalayıp bir yere saklayabilirsin.</p>
@@ -486,6 +488,8 @@ const UI = {
  "Buradan başla":"بورادن باشلا","Başla":"باشلا","Hoş geldin":"خوش گلدیك","Program kuruldu":"پروغرام قورولدی",
  "Tamamı":"تمامی","Okunan eser":"اوقونان اثر","Bu esere geç":"بو اثره گچ","Hangi eseri okuyacaksınız?":"هانكی اثری اوقویاجقسكز؟",
  "Uygulamada aç":"تطبیقاتده آچ","Risale-i Nur uygulaması açılıyor…":"رسالهٔ نور تطبیقاتی آچیلیور…",
+ "Lem'alar":"لمعالر","Sözler":"سوزلر","Mektûbât":"مكتوبات","Şuâlar":"شعاعلر","İşârâtü'l-İ'câz":"اشارات الاعجاز","Mesnevî-i Nûriye":"مثنوی نوریه","Muhâkemât":"محاكمات","Asâ-yı Mûsâ":"عصای موسی","Zülfikār":"ذوالفقار","Tılsımlar":"طلسملر","Sirâcü'n-Nûr":"سراج النور","Sikke-i Tasdîk-i Gaybî":"سكهٔ تصدیق غیبی","Gençlik Rehberi":"گنجلك رهبری","Hanımlar Rehberi":"خانملر رهبری","Beş Risâle":"بش رساله","Barla Lâhikası":"بارله لاحقه‌سی","Kastamonu Lâhikası":"قسطمونی لاحقه‌سی","Seçme Lâhikalar":"سچمه لاحقه‌لر",
+ "Rıka yazı tipi":"رقعه یازی تیپی","Varsayılana dön":"وارسایلانه دون","eKalem.zip ya da .ttf dosyası seç":"eKalem.zip یاخود .ttf دوسیه‌سی سچ",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -573,10 +577,11 @@ function otaMessageLines(items, date){
   return L;
 }
 async function makeImage(items, date){
-  try{ await Promise.all([document.fonts.load('700 40px "Aref Ruqaa"',"لمعه"), document.fonts.load('400 40px "Aref Ruqaa"',"لمعه")]); }catch(e){}
+  const rkf = getComputedStyle(document.documentElement).getPropertyValue("--rkf").trim() || '"Aref Ruqaa"';
+  try{ await Promise.all([document.fonts.load('700 40px '+rkf,"لمعه"), document.fonts.load('400 40px '+rkf,"لمعه")]); }catch(e){}
   const lines=otaMessageLines(items,date), Wd=1080, P=80, maxW=Wd-2*P;
   const c=document.createElement("canvas"), x=c.getContext("2d");
-  const fam=' "Aref Ruqaa", serif';
+  const fam=' '+rkf+', serif';
   const wrap=(t,f,mw)=>{ x.font=f+fam; const ws=t.split(" "); const out=[]; let cur=""; ws.forEach(w=>{ const tr=cur?cur+" "+w:w; if(x.measureText(tr).width>mw && cur){ out.push(cur); cur=w; } else cur=tr; }); if(cur) out.push(cur); return out; };
   const laid=lines.map(l=>{ const size=+l.f.match(/(\d+)px/)[1]; const mw=maxW-(l.ind?40:0); return {...l, size, rows:wrap(l.t,l.f,mw)}; });
   let H=P+20; laid.forEach(l=>{ H+=(l.top||0)+(l.rule?40:0)+l.rows.length*l.size*1.55+l.g; }); H+=P;
@@ -604,6 +609,49 @@ async function showImage(items, date){
   if(APP){ $("#appImg").onclick=()=>APP.shareImage(img.url); $("#dlImg").onclick=()=>{ APP.saveImage(img.url); toast("Kaydedildi"); }; $("#closeM").onclick=()=>m.classList.add("hide"); return; }
   $("#dlImg").onclick=async()=>{ try{ const dl=await claude.use("downloads"); if(!dl) throw 0; await dl.save({filename:"lemalar-ders-"+iso(date)+".png", data:img.blob}); }catch(e){ toast("Kaydedilemedi; resme basılı tutup kaydet"); } };
   $("#closeM").onclick=()=>m.classList.add("hide");
+}
+/* The user's own Rıka font (e.g. e-Kalem from klavye.osmanlica.online), kept only on this device. */
+async function unzipFont(buf){
+  const u=new Uint8Array(buf), dv=new DataView(buf); let eocd=-1;
+  for(let i=u.length-22;i>=0;i--){ if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw 0;
+  let off=dv.getUint32(eocd+16,true), n=dv.getUint16(eocd+10,true), files=[];
+  for(let k=0;k<n;k++){
+    const method=dv.getUint16(off+10,true), csize=dv.getUint32(off+20,true), nl=dv.getUint16(off+28,true), el=dv.getUint16(off+30,true), cl=dv.getUint16(off+32,true), lho=dv.getUint32(off+42,true);
+    const name=new TextDecoder().decode(u.slice(off+46,off+46+nl)); files.push({name,method,csize,lho}); off+=46+nl+el+cl;
+  }
+  const ttf=files.filter(f=>/\.(ttf|otf)$/i.test(f.name));
+  const f=ttf.find(f=>/duz/i.test(f.name))||ttf.find(f=>/tezyin/i.test(f.name))||ttf[0]; if(!f) throw 0;
+  const start=f.lho+30+dv.getUint16(f.lho+26,true)+dv.getUint16(f.lho+28,true), data=u.slice(start,start+f.csize);
+  if(f.method===0) return {name:f.name,bytes:data};
+  const out=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+  return {name:f.name,bytes:new Uint8Array(out)};
+}
+const b64=bytes=>{ let s=""; for(let i=0;i<bytes.length;i+=32768) s+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768)); return btoa(s); };
+async function applyUserFont(){
+  let st=null; try{ st=JSON.parse(localStorage.getItem("rikaFont")||"null"); }catch(e){}
+  if(!st) { document.documentElement.style.removeProperty("--rkf"); return; }
+  try{
+    const bin=Uint8Array.from(atob(st.data),c=>c.charCodeAt(0));
+    const ff=new FontFace("UserRika", bin.buffer); await ff.load(); document.fonts.add(ff);
+    document.documentElement.style.setProperty("--rkf",'"UserRika","Aref Ruqaa"');
+  }catch(e){}
+}
+async function importFont(file){
+  try{
+    const buf=await file.arrayBuffer(); let r;
+    if(/\.zip$/i.test(file.name)) r=await unzipFont(buf); else r={name:file.name, bytes:new Uint8Array(buf)};
+    const ff=new FontFace("UserRika", r.bytes.buffer); await ff.load();
+    localStorage.setItem("rikaFont", JSON.stringify({name:r.name.split("/").pop(), data:b64(r.bytes)}));
+    await applyUserFont(); toast("Yazı tipi yüklendi: "+r.name.split("/").pop()); render();
+  }catch(e){ toast("Yazı tipi okunamadı. eKalem.zip ya da .ttf dosyası seç."); }
+}
+function fontForm(){
+  let st=null; try{ st=JSON.parse(localStorage.getItem("rikaFont")||"null"); }catch(e){}
+  return `<p class="note">Rıka modunda kullanılacak hat. Kendi indirdiğin bir yazı tipini (örneğin klavye.osmanlica.online sitesindeki eKalem.zip) seçebilirsin; dosya yalnızca bu telefonda kalır.</p>
+  <p class="note">Şu an: <b>${esc(st?st.name:"Aref Ruqaa (varsayılan)")}</b></p>
+  <label for="fontIn">eKalem.zip ya da .ttf dosyası seç</label><input id="fontIn" type="file" accept=".zip,.ttf,.otf,application/zip,font/ttf">
+  ${st?`<div class="row" style="margin-top:10px"><button id="fontReset">Varsayılana dön</button></div>`:""}`;
 }
 function otaEditor(){
   const keys=new Set(); S.members.forEach(m=>keys.add(m.name)); S.parts.filter(p=>!p.done).forEach(p=>{ keys.add(p.lema); keys.add(keyOf(p.title)); }); keys.add(S.lesson.title);
@@ -690,6 +738,7 @@ document.addEventListener("click", async e=>{
   if(b.id==="updBtn"){ $("#updTxt").textContent="İndiriliyor…"; APP.installUpdate(); return; }
   if(b.id==="chkUpd"){ toast("Denetleniyor…"); APP.checkUpdate(); return; }
   if(b.id==="wStart") return startFresh();
+  if(b.id==="fontReset"){ try{ localStorage.removeItem("rikaFont"); }catch(e){} applyUserFont(); toast("Varsayılan hatta dönüldü"); render(); return; }
   if(b.id==="swWork"){
     const nw=$("#nWork").value; if(nw===S.work){ toast("Zaten bu eser seçili"); return; }
     if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Emin misin? Tekrar bas"; return; }
@@ -738,9 +787,11 @@ document.addEventListener("click", async e=>{
 document.addEventListener("toggle", e=>{ const k=e.target.dataset&&e.target.dataset.k; if(!k) return; if(e.target.open) openSet.add(k); else openSet.delete(k); }, true);
 document.addEventListener("change", e=>{
   const t=e.target;
+  if(t.id==="fontIn" && t.files && t.files[0]){ importFont(t.files[0]); return; }
   if(t.dataset.mn){ const m=mById(t.dataset.mn); const v=t.value.trim(); if(m && v && v!==m.name){ m.name=v; save(); } }
 });
 if(rika){ document.documentElement.classList.add("rika"); document.documentElement.dir="rtl"; }
+applyUserFont();
 init();
 }
 </script>
