@@ -6,4 +6,5 @@ for p in figtree literata aref-ruqaa; do (cd "$TMP" && npm pack "@fontsource/$p@
 for w in 400 600 700; do cp "$TMP"/figtree/package/files/figtree-latin{,-ext}-$w-normal.woff2 "$OUT/"; done
 for w in 500 700; do cp "$TMP"/literata/package/files/literata-latin{,-ext}-$w-normal.woff2 "$OUT/"; done
 for w in 400 700; do cp "$TMP"/aref-ruqaa/package/files/aref-ruqaa-arabic-$w-normal.woff2 "$OUT/"; done
+cp fonts/eKalemDuz.ttf "$OUT/"
 ls "$OUT"

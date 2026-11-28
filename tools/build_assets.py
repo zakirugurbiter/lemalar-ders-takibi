@@ -12,8 +12,10 @@ for w in (500,700):
     face("Literata", f"literata-latin-{w}-normal.woff2", w, LAT); face("Literata", f"literata-latin-ext-{w}-normal.woff2", w, EXT)
 for w in (400,700):
     face("Aref Ruqaa", f"aref-ruqaa-arabic-{w}-normal.woff2", w, "U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFF,U+0020-0040")
+faces.append("@font-face{font-family:'e-Kalem';font-display:swap;src:url(fonts/eKalemDuz.ttf) format('truetype')}")
 html = re.sub(r'<link rel="preconnect"[^>]*>\s*', '', html)
 html = re.sub(r'<link href="https://fonts.googleapis.com[^>]*>', '<style>'+''.join(faces)+'</style>', html)
-assert 'fonts.googleapis' not in html
+html = html.replace('html{--rkf:"Aref Ruqaa"}', 'html{--rkf:"e-Kalem","Aref Ruqaa"}')
+assert 'fonts.googleapis' not in html and '"e-Kalem","Aref Ruqaa"' in html
 out.write_text(html)
 print("ok", len(html))

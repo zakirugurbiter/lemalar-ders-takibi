@@ -649,8 +649,8 @@ async function importFont(file){
 }
 function fontForm(){
   let st=null; try{ st=JSON.parse(localStorage.getItem("rikaFont")||"null"); }catch(e){}
-  return `<p class="note">Rıka modunda kullanılacak hat. Kendi indirdiğin bir yazı tipini (örneğin klavye.osmanlica.online sitesindeki eKalem.zip) seçebilirsin; dosya yalnızca bu telefonda kalır.</p>
-  <p class="note">Şu an: <b>${esc(st?st.name:"Aref Ruqaa (varsayılan)")}</b></p>
+  return `<p class="note">Rıka modunda kullanılan hat. Varsayılan e-Kalem Düz'dür (Hayrat Vakfı'nın izniyle). İstersen başka bir yazı tipi dosyası seçebilirsin; dosya yalnızca bu telefonda kalır.</p>
+  <p class="note">Şu an: <b>${esc(st?st.name:(getComputedStyle(document.documentElement).getPropertyValue("--rkf").includes("e-Kalem")?"e-Kalem Düz (varsayılan)":"Aref Ruqaa (varsayılan)"))}</b></p>
   <label for="fontIn">eKalem.zip ya da .ttf dosyası seç</label><input id="fontIn" type="file" accept=".zip,.ttf,.otf,application/zip,font/ttf">
   ${st?`<div class="row" style="margin-top:10px"><button id="fontReset">Varsayılana dön</button></div>`:""}`;
 }
