@@ -5,6 +5,10 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.os.Build;
 
 import java.util.Calendar;
 
@@ -47,5 +51,23 @@ final class Reminder {
         t.add(Calendar.DAY_OF_MONTH, add);
         if (!t.after(now)) t.add(Calendar.DAY_OF_MONTH, 7);
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.getTimeInMillis(), pi);
+    }
+
+    static void notifyUpdate(Context c, String tag) {
+        SharedPreferences p = c.getSharedPreferences(P, 0);
+        if (tag.equals(p.getString("notifiedTag", ""))) return;
+        p.edit().putString("notifiedTag", tag).apply();
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= 26) {
+            nm.createNotificationChannel(new NotificationChannel("guncelleme", "Uygulama güncellemesi", NotificationManager.IMPORTANCE_DEFAULT));
+        }
+        PendingIntent open = PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, "guncelleme") : new Notification.Builder(c);
+        b.setSmallIcon(android.R.drawable.stat_sys_download_done)
+                .setContentTitle("Lem'alar Dersi güncellemesi")
+                .setContentText("Yeni sürüm hazır (" + tag + "). Uygulamayı açıp Güncelle'ye dokun.")
+                .setContentIntent(open).setAutoCancel(true);
+        try { nm.notify(2, b.build()); } catch (SecurityException ignored) {}
     }
 }

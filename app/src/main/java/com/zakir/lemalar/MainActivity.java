@@ -15,6 +15,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -93,6 +94,78 @@ public class MainActivity extends Activity {
         Bridge(Activity a, WebView w) { act = a; web = w; }
 
         private SharedPreferences prefs() { return act.getSharedPreferences("backup", 0); }
+
+        /* ---- In-app update from the latest GitHub release ---- */
+        private static final String REL = "https://api.github.com/repos/zakirugurbiter/lemalar-ders-takibi/releases/latest";
+        private static final String APK = "https://github.com/zakirugurbiter/lemalar-ders-takibi/releases/latest/download/LemalarDersi.apk";
+
+        private long myCode() {
+            try {
+                android.content.pm.PackageInfo pi = act.getPackageManager().getPackageInfo(act.getPackageName(), 0);
+                return Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+            } catch (Exception e) { return 0; }
+        }
+
+        @JavascriptInterface
+        public String getVersion() {
+            try { return act.getPackageManager().getPackageInfo(act.getPackageName(), 0).versionName; }
+            catch (Exception e) { return ""; }
+        }
+
+        @JavascriptInterface
+        public void checkUpdate() {
+            new Thread(() -> {
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(REL).openConnection();
+                    c.setConnectTimeout(15000); c.setReadTimeout(20000);
+                    c.setRequestProperty("Accept", "application/vnd.github+json");
+                    if (c.getResponseCode() != 200) { c.disconnect(); return; }
+                    String tag = new JSONObject(read(c.getInputStream())).optString("tag_name", "");
+                    c.disconnect();
+                    long remote = Long.parseLong(tag.substring(tag.lastIndexOf('.') + 1));
+                    if (remote > myCode()) {
+                        js("window.onUpdate&&window.onUpdate(" + JSONObject.quote(tag) + ")");
+                        Reminder.notifyUpdate(act, tag);
+                    }
+                } catch (Exception ignored) {}
+            }).start();
+        }
+
+        @JavascriptInterface
+        public void installUpdate() {
+            if (Build.VERSION.SDK_INT >= 26 && !act.getPackageManager().canRequestPackageInstalls()) {
+                toast("Bir kereliğine izin ver, sonra tekrar Güncelle'ye bas");
+                act.runOnUiThread(() -> {
+                    try { act.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + act.getPackageName()))); }
+                    catch (Exception ignored) {}
+                });
+                return;
+            }
+            new Thread(() -> {
+                try {
+                    File dir = new File(act.getCacheDir(), "update"); dir.mkdirs();
+                    File f = new File(dir, "LemalarDersi.apk");
+                    HttpURLConnection c = (HttpURLConnection) new URL(APK).openConnection();
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(20000); c.setReadTimeout(60000);
+                    int total = c.getContentLength(); long got = 0; int last = -1;
+                    try (InputStream in = c.getInputStream(); FileOutputStream o = new FileOutputStream(f)) {
+                        byte[] buf = new byte[16384]; int n;
+                        while ((n = in.read(buf)) > 0) {
+                            o.write(buf, 0, n); got += n;
+                            int pct = total > 0 ? (int) (got * 100 / total) : -1;
+                            if (pct != last && pct % 10 == 0) { last = pct; js("window.onUpdateProgress&&window.onUpdateProgress(" + pct + ")"); }
+                        }
+                    }
+                    c.disconnect();
+                    Uri uri = FileProvider.getUriForFile(act, "com.zakir.lemalar.files", f);
+                    Intent i = new Intent(Intent.ACTION_VIEW);
+                    i.setDataAndType(uri, "application/vnd.android.package-archive");
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    act.runOnUiThread(() -> act.startActivity(i));
+                } catch (Exception e) { toast("Güncelleme indirilemedi"); js("window.onUpdateProgress&&window.onUpdateProgress(-2)"); }
+            }).start();
+        }
 
         /* ---- Automatic backup to a private GitHub repository ---- */
         @JavascriptInterface

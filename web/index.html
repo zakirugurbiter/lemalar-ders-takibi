@@ -89,6 +89,7 @@ html.rika .snip,html.rika .note{font-size:18px}
   <button data-t="ayar">Ayarlar</button>
 </nav>
 <div id="status" class="warnbox hide"></div>
+<div id="upd" class="card hide" style="border:2px solid var(--gold)"><div class="row" style="justify-content:space-between"><span id="updTxt">Yeni sürüm hazır</span><button class="pri sm" id="updBtn">Güncelle</button></div></div>
 <main id="view"></main>
 </div>
 <div class="bar hide" id="bar"><div class="row" id="barRow"></div></div>
@@ -127,7 +128,7 @@ async function save(){
 async function init(){
   try{ S = norm(JSON.parse(localStorage.getItem("lemalar")||"null")); }catch(e){ S = norm(null); }
   if(APP){
-    render(); fetchParts(false); return;
+    render(); fetchParts(false); setTimeout(()=>{ try{ APP.checkUpdate(); }catch(e){} }, 2500); return;
   }
   render();
   try{ db = await claude.use("db"); }catch(e){ db = null; }
@@ -349,6 +350,8 @@ async function fetchParts(manual){
     toast("Ders parçaları güncellendi ("+S.parts.length+" parça)");
   }catch(e){ if(manual) toast("Parçalar alınamadı, internet bağlantını kontrol et"); }
 }
+window.onUpdate = tag => { const u=$("#upd"); u.classList.remove("hide"); $("#updTxt").textContent="Yeni sürüm hazır ("+tag+")"; };
+window.onUpdateProgress = pct => { const t=$("#updTxt"); if(!t) return; t.textContent = pct===-2 ? "İndirilemedi, tekrar dene" : (pct>=0 ? "İndiriliyor… %"+pct : "İndiriliyor…"); if(pct>=100) t.textContent="Kurulum ekranı açılıyor…"; };
 function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ return {}; } }
 window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: "+msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
 window.onRestore = (json,msg)=>{
@@ -387,6 +390,7 @@ function vAyar(){
   (APP?sec("hatir","Haftalık hatırlatma", reminderForm()):"")+
   (APP?sec("bk","Otomatik yedek (GitHub)", backupForm()):"")+
   sec("ota","Osmanlıca yazılışlar", otaEditor())+
+  (APP?sec("surum","Uygulama sürümü", `<p class="note">Kurulu sürüm: ${esc((()=>{ try{ return APP.getVersion(); }catch(e){ return ""; } })())}. Yeni sürüm çıkınca bildirim gelir ve en üstte “Güncelle” düğmesi görünür.</p><div class="row"><button id="chkUpd">Güncellemeleri denetle</button></div>`):"")+
   sec("yedek","Yedek", `<p class="note">Veriler buluta kaydediliyor. Ek güvence için yedeği kopyalayıp bir yere saklayabilirsin.</p>
   <div class="row"><button id="exp">Yedeği kopyala</button></div><label for="imp">Yedekten geri yükle</label><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button id="impB">Geri yükle</button></div>`);
 }
@@ -443,6 +447,7 @@ const UI = {
  "Resmi kaydet, sonra WhatsApp grubuna resim olarak gönder. Resme basılı tutarak da paylaşabilirsin.":"رسمی صاقلا، صوكره واتس‌اپ غروپنه رسم اوله‌رق گوندر. رسمك اوزرینه باصیلی طوتارق ده پایلاشه‌بیلیرسك.",
  "Parça daha sonra bildirilecek":"پارچه صوكره بیلدیریله‌جك","Bu hafta katılamayacak:":"بو هفته اشتراك ایده‌میه‌جك:","Kaldığı yerden:":"قالدیغی یردن:",
  "Not: Hastalık ya da başka bir sebeple gelemeyecek olan lütfen önceden bildirsin, dersini sıradaki arkadaşımız hazırlasın. Ders nerede kalırsa gelecek hafta oradan devam edilecek.":"نوت: خسته‌لق ویاخود باشقه بر سببله گله‌میه‌جك اولان لطفاً اولجه‌دن بیلدیرسین، درسنی صره‌ده‌كی آرقداشمز حاضرلاسین. درس نره‌ده قالیرسه گله‌جك هفته اورادن دوام ایدیله‌جك.",
+ "Güncelle":"گونجللە","Uygulama sürümü":"تطبیقات نسخه‌سی","Güncellemeleri denetle":"گونجللەمه‌لری دنتله",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -644,6 +649,8 @@ document.addEventListener("click", async e=>{
   if(b.id==="rkBtn") return setRika(!rika);
   if(b.id==="waApp") return APP.shareText(message(weekPlan(), nextMonday()));
   if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
+  if(b.id==="updBtn"){ $("#updTxt").textContent="İndiriliyor…"; APP.installUpdate(); return; }
+  if(b.id==="chkUpd"){ toast("Denetleniyor…"); APP.checkUpdate(); return; }
   if(d.mg) return mergeNext(d.mg);
   if(d.un) return unmerge(d.un);
   if(b.id==="getParts"){ toast("Parçalar getiriliyor…"); return fetchParts(true); }
