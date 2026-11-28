@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lem'alar Ders Takibi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, devotional, orderly — a study circle's notebook.
+   IDEA: a ders cetveli (lesson register): each week a ruled list of names and pages.
+   PICTURE: the week's list itself, large, with page ranges hanging on the right.
+   COLOUR+TYPE: white / deep maroon / gold; Literata titles, Figtree body.
+   LAYOUT: one column, max 760px; tabs on top; actions stick to the bottom on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1916,#efe8df);--mut:light-dark(#6d655d,#a89e93);--line:light-dark(#e8e1d8,#2f2823);--pri:light-dark(#6b1d2f,#e3a4b1);--pri-ink:light-dark(#fff,#1a0f12);--gold:light-dark(#9a7426,#d8b665);--soft:light-dark(#f6f1ea,#201a16);--ok:light-dark(#2f6b3a,#8fd19c);--warn:light-dark(#9b3b14,#f0a27f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 120px}
+header{padding:22px 0 10px}
+h1{font:700 30px/1.08 Literata,Georgia,serif;margin:0;text-wrap:balance;color:var(--pri)}
+h2{font:700 22px/1.15 Literata,Georgia,serif;margin:22px 0 8px}
+.sub{color:var(--mut);margin:4px 0 0}
+.prog{margin:14px 0 4px;height:8px;background:var(--soft);border-radius:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--gold)}
+.progt{font-size:14px;color:var(--mut)}
+nav{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+nav button{flex:1 1 0}
+details.card>summary{font-weight:700;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.item.off{opacity:.5}
+.acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+button,.btn{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav button[aria-selected=true]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.wa{background:#1f8a4c;color:#fff;border-color:#1f8a4c}
+.sm{min-height:36px;padding:0 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.num{font:700 20px/1.2 Literata,serif;color:var(--gold)}
+.who{font-weight:700;font-size:17px}
+.what{color:var(--ink)}
+.snip{font-size:14px;color:var(--mut)}
+.pg{font:700 17px/1.2 Literata,serif;white-space:nowrap;color:var(--pri);text-align:right}
+.lema{grid-column:1/-1;font:700 15px Literata,serif;color:var(--gold);padding-top:10px}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:20px;background:var(--soft);color:var(--mut)}
+.tag.ok{color:var(--ok)}.tag.w{color:var(--warn)}
+.card{background:var(--soft);border-radius:14px;padding:14px 16px;margin:12px 0}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,textarea,select{font:16px Figtree,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:160px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;margin:6px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:6}
+.bar .row{max-width:760px;margin:0 auto}
+.bar .row>*{flex:1 1 140px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.note{font-size:14px;color:var(--mut)}
+.warnbox{border-left:4px solid var(--warn);padding:8px 12px;background:var(--soft);border-radius:8px;font-size:14px;margin:10px 0}
+pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:10px;font:14px/1.5 Figtree,sans-serif}
+.hide{display:none}
+.rk{position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;width:64px;height:64px;border-radius:50%;background:var(--gold);color:#fff;border:0;font:700 22px "Aref Ruqaa",serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html.rika .rk{font:700 15px Figtree,sans-serif}
+html.rika body{font-family:"Aref Ruqaa",Figtree,serif;font-size:21px;line-height:1.7}
+html.rika h1,html.rika h2,html.rika .num,html.rika .pg,html.rika .lema{font-family:"Aref Ruqaa",serif}
+html.rika h1{font-size:40px}html.rika h2{font-size:30px}
+html.rika button,html.rika .btn,html.rika label,html.rika summary{font-family:"Aref Ruqaa",Figtree,serif;font-size:19px}
+html.rika .pg{text-align:left}
+html.rika .snip,html.rika .note{font-size:18px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 12px}
+.modal>div{background:var(--bg);border-radius:16px;padding:16px;max-width:560px;width:100%}
+.modal.hide{display:none}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Lem'alar Ders Takibi</h1>
+  <p class="sub" id="nextLbl">Yükleniyor…</p>
+  <div class="prog"><i id="progBar" style="width:0%"></i></div>
+  <div class="progt" id="progTxt"></div>
+</header>
+<nav id="tabs" role="tablist">
+  <button data-t="hafta" aria-selected="true">Bu hafta</button>
+  <button data-t="aylik">Aylık plan</button>
+  <button data-t="ayar">Ayarlar</button>
+</nav>
+<div id="status" class="warnbox hide"></div>
+<main id="view"></main>
+</div>
+<div class="bar hide" id="bar"><div class="row" id="barRow"></div></div>
+<div class="toast" id="toast"></div>
+<button class="rk" id="rkBtn" aria-label="Rıka hattına geç">رقعه</button>
+<div class="modal hide" id="modal"><div id="modalBody"></div></div>
+
+<script>
+{
+const TOTAL_PAGES = 419;
+const RISALE = "https://risale.online/oku/lemalar?tip=latince";
+let S = null, db = null, ref = null, sample = null, tab = "hafta", saving = Promise.resolve();
+let draft = { absent:null, split:[] };
+const APP = (typeof window.Android!=="undefined") ? window.Android : null;
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const clone = o => JSON.parse(JSON.stringify(o));
+function toast(t){ const e=$("#toast"); e.textContent=(rika&&typeof trStr==="function"&&trStr(t))||t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),2200); }
+function status(t){ const e=$("#status"); e.textContent=t||""; e.classList.toggle("hide",!t); }
+
+function emptyState(){ return { v:1, members:[], parts:[], next:{member:null}, absent:[], owed:[], lesson:{day:1,time:"09:00–10:00",title:"Lem'alar Mütalaası"}, history:[] }; }
+function norm(s){ const e=emptyState(); s=Object.assign(e, s||{}); s.lesson=Object.assign(emptyState().lesson, s.lesson||{}); return s; }
+
+/* ---------- storage ---------- */
+async function save(){
+  S.updated = new Date().toISOString();
+  const body = clone(S);
+  saving = saving.then(async()=>{
+    if(ref){ try{ await ref.set(body); status(""); }catch(e){ status("Kaydedilemedi: "+(e&&e.message||e.code||e)); } }
+    else { try{ localStorage.setItem("lemalar", JSON.stringify(body)); }catch(e){} }
+  });
+  render();
+}
+async function init(){
+  try{ S = norm(JSON.parse(localStorage.getItem("lemalar")||"null")); }catch(e){ S = norm(null); }
+  if(APP){
+    render(); return;
+  }
+  render();
+  try{ db = await claude.use("db"); }catch(e){ db = null; }
+  try{ sample = await claude.use("sample"); }catch(e){ sample = null; }
+  if(!db){ status("Bulut kaydı şu an açılamadı; veriler yalnızca bu tarayıcıda tutuluyor. Ayarlar'dan yedek alabilirsin."); render(); return; }
+  ref = db.doc("app/main");
+  const timer = setTimeout(()=>status("Veriler henüz yüklenemedi, bağlantını kontrol et."),10000);
+  ref.onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){ clearTimeout(timer); status(""); }
+    if(snap.exists){ S = norm(clone(snap.data())); }
+    render();
+  }, err=>{ clearTimeout(timer); status("Veri bağlantısı kesildi ("+err.code+"). Sayfayı sonra yeniden aç."); });
+}
+
+/* ---------- logic ---------- */
+const mById = id => S.members.find(m=>m.id===id);
+const firstOpen = () => S.parts.findIndex(p=>!p.done);
+function pagesTxt(p){ if(!p) return ""; if(p.tbd||!p.p1) return ""; return "s. "+p.p1+(p.p2&&p.p2!==p.p1?"–"+p.p2:(p.p2?"":"–…")); }
+function nextMonday(from){ const d=new Date(from||Date.now()); d.setHours(12,0,0,0); const day=S.lesson.day??1; let add=(day-d.getDay()+7)%7; if(add===0 && from===undefined && new Date().getHours()>=10) add=7; d.setDate(d.getDate()+add); return d; }
+const fmtDate = d => d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"});
+const iso = d => d.toISOString().slice(0,10);
+
+function planFrom(st, absent){
+  const present = st.members.filter(m=>!absent.includes(m.id));
+  const seq = [];
+  st.owed.forEach(id=>{ const m=st.members.find(x=>x.id===id); if(m && !absent.includes(id)) seq.push(m); });
+  let start = Math.max(0, st.members.findIndex(m=>m.id===st.next.member));
+  for(let i=0;i<st.members.length;i++){ const m=st.members[(start+i)%st.members.length]; if(!absent.includes(m.id) && !seq.includes(m)) seq.push(m); }
+  let pi = st.parts.findIndex(p=>!p.done);
+  return seq.slice(0,present.length).map((m,i)=>({ m, p: pi<0?null:(st.parts[pi+i]||null) }));
+}
+function weekPlan(){ return planFrom(S, draft.absent ?? S.absent); }
+
+function message(items, date){
+  /* Only plain letters and simple marks: emoji break in some WhatsApp share links. */
+  const pg = p => (p.tbd||!p.p1) ? "sayfa belirlenecek" : (p.p2 ? (p.p2!==p.p1 ? "s. "+p.p1+"–"+p.p2 : "s. "+p.p1) : "s. "+p.p1+" ve devamı");
+  let out = "*"+S.lesson.title.toUpperCase()+"*\n"+fmtDate(date)+" · "+S.lesson.time+"\n";
+  let lema = null;
+  items.forEach((it,i)=>{
+    const p = it.p;
+    if(p && p.lema!==lema){ lema=p.lema; out += "\n*"+lema+"*\n"; }
+    out += "\n"+(i+1)+". *"+it.m.name+"*\n";
+    out += p ? "    "+p.title+" ("+pg(p)+")"+(p.resume?"\n    Kaldığı yerden: "+p.resume:"")+"\n" : "    Parça daha sonra bildirilecek\n";
+  });
+  const abs = (draft.absent ?? S.absent).map(mById).filter(Boolean);
+  if(abs.length) out += "\nBu hafta katılamayacak: "+abs.map(m=>m.name).join(", ")+"\n";
+  out += "\n_Not: Hastalık ya da başka bir sebeple gelemeyecek olan lütfen önceden bildirsin, dersini sıradaki arkadaşımız hazırlasın. Ders nerede kalırsa gelecek hafta oradan devam edilecek._";
+  return out;
+}
+async function copy(t){ if(APP){ APP.copy(t); toast("Kopyalandı"); return; } try{ await navigator.clipboard.writeText(t); toast("Kopyalandı"); }catch(e){ toast("Kopyalanamadı; metni basılı tutup kopyala"); } }
+const waLink = t => "https://wa.me/?text="+encodeURIComponent(t);
+
+/* ---------- views ---------- */
+function header(){
+  const done = S.parts.filter(p=>p.done && p.p2);
+  const maxPg = done.reduce((a,p)=>Math.max(a,+p.p2||0),0);
+  $("#progBar").style.width = Math.min(100,maxPg/TOTAL_PAGES*100).toFixed(1)+"%";
+  $("#progTxt").textContent = `Kitabın ${TOTAL_PAGES} sayfasından ${maxPg} sayfası okundu (%${Math.round(maxPg/TOTAL_PAGES*100)})`;
+  $("#nextLbl").innerHTML = "<span>Sıradaki ders:</span> <span>"+esc(fmtDate(nextMonday()))+"</span> · <span>"+esc(S.lesson.time)+"</span>";
+}
+function itemsHtml(items, opt={}){
+  let lema=null, h="";
+  items.forEach((it,i)=>{
+    const p=it.p;
+    if(p && p.lema!==lema){ lema=p.lema; h+=`<li class="lema">${esc(lema)}</li>`; }
+    h+=`<li class="item"><span class="num">${i+1}</span><div><div class="who">${esc(it.m.name)}</div>`+
+      (p?`<div class="what">${esc(p.title)}${p.resume?` <span class="tag w"><span>kaldığı yer:</span> <span>${esc(p.resume)}</span></span>`:""}${p.tbd?` <span class="tag w">sayfa belirlenecek</span>`:""}</div>`
+      :`<div class="snip">Parça yok. Ayarlar'dan yeni Lem'a ekle.</div>`)+
+      (opt.fin?`<div class="acts"><button class="sm pri" data-fin="${i}">Burada kaldık</button></div>`:"")+
+      (opt.abs?`<div class="acts"><button class="sm" data-ab="${esc(it.m.id)}">Gelemeyecek</button></div>`:"")+
+      `</div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
+  });
+  return `<ul class="list">${h}</ul>`;
+}
+let finishing = false;
+function historyHtml(){
+  if(!S.history.length) return `<p class="note">Henüz kayıt yok.</p>`;
+  return `<ul class="list">${S.history.slice().reverse().map(h=>`<li class="item"><span class="num">•</span><div><div class="who">${esc(fmtDate(new Date(h.date+"T12:00")))}</div><div class="snip">${h.read.map(r=>"<span>"+esc(r.name)+"</span>: <span>"+esc(r.title)+"</span>").join("<br>")}${h.absent&&h.absent.length?"<br><span>Gelmeyen:</span> "+h.absent.map(x=>"<span>"+esc(x)+"</span>").join(", "):""}</div></div><span class="pg">${h.read.length} parça</span></li>`).join("")}</ul>`;
+}
+function vHafta(){
+  const items = weekPlan(), date = nextMonday();
+  if(finishing){
+    bar(`<button id="cancelFin">Vazgeç</button>`);
+    return `<h2>Ders nerede kaldı?</h2><p class="note">En son okunan parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır, gelecek hafta sıradaki kişiden devam edilir.</p>
+    <div class="card"><label class="chk"><input type="checkbox" id="partial"> Son parça yarıda kaldı</label>
+    <div id="partialBox" class="hide"><input id="resume" placeholder="Nerede kaldınız? örn. s. 7, “Ama gelecek günler ise”"></div></div>
+    ${itemsHtml(items,{fin:true})}`;
+  }
+  const msg = message(items, date);
+  bar((rika?`<button class="wa" id="imgBtn">Resim olarak paylaş</button>`:(APP?`<button class="wa" id="waApp">WhatsApp'ta paylaş</button>`:`<a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">WhatsApp'ta paylaş</a>`))+`<button class="pri" id="finBtn">Ders bitti</button>`);
+  const abs = S.absent.map(mById).filter(Boolean);
+  return `<h2>${esc(fmtDate(date))}</h2>
+  ${itemsHtml(items,{abs:true})}
+  ${abs.length?`<div class="card"><b>Bu hafta gelemeyecek</b>${abs.map(m=>`<div class="row" style="justify-content:space-between;margin-top:8px"><span>${esc(m.name)}</span><button class="sm" data-back="${esc(m.id)}">Geri al</button></div>`).join("")}<p class="note">Geldiği ilk hafta sırası öne alınır.</p></div>`:""}
+  ${rika?"":`<details class="card"><summary>Mesajı gör ya da kopyala</summary><pre>${esc(msg)}</pre><button id="cpBtn">Kopyala</button></details>`}
+  <details class="card"><summary>Geçmiş dersler</summary>${historyHtml()}</details>`;
+}
+function saveResult(k){
+  const items = weekPlan();
+  const partial = $("#partial").checked, resume = $("#resume").value.trim();
+  const date = iso(nextMonday(Date.now()-86400000*6));
+  const read = [];
+  items.slice(0,k+1).forEach((it,i)=>{
+    if(!it.p) return;
+    const p = S.parts.find(x=>x.id===it.p.id);
+    const last = i===k;
+    if(last && partial){ p.resume = resume || "yarıda kaldı"; }
+    else { p.done = true; p.readBy = it.m.name; p.readDate = date; delete p.resume; }
+    read.push({ name: it.m.name, title: p.lema+" · "+p.title+(last&&partial?" (yarım)":"") });
+  });
+  const readers = items.slice(0,k+1).map(it=>it.m.id);
+  S.owed = S.owed.filter(id=>!readers.includes(id)).concat(S.absent.filter(id=>!S.owed.includes(id)));
+  const ix = S.members.findIndex(m=>m.id===items[k].m.id);
+  S.next.member = partial ? items[k].m.id : S.members[(ix+1)%S.members.length].id;
+  S.history.push({ date, read, absent: S.absent.map(id=>mById(id)?.name).filter(Boolean) });
+  S.absent = []; finishing = false;
+  toast("Kaydedildi. Gelecek haftanın listesi hazır."); window.scrollTo(0,0); save();
+}
+function vAylik(){
+  bar("");
+  let st = clone(S); let d = nextMonday(); let h = "", all = "";
+  for(let w=0; w<4; w++){
+    const items = planFrom(st, w===0 ? (draft.absent ?? st.absent) : []);
+    if(!items.length) break;
+    const m = message(items, d); all += m+"\n\n———\n\n"; aylikWeeks[w]={items,d};
+    h += `<h2>${esc(fmtDate(d))}</h2>${itemsHtml(items)}<div class="row" style="margin:10px 0 6px">${rika?`<button class="wa sm" data-wimg="${w}">Bu haftayı paylaş</button>`:(APP?`<button class="wa sm" data-wtxt="${w}">Bu haftayı paylaş</button>`:`<a class="btn wa sm" href="${esc(waLink(m))}" target="_blank" rel="noopener">Bu haftayı paylaş</a>`)}</div>`;
+    const lastIx = st.members.findIndex(x=>x.id===items[items.length-1].m.id);
+    items.forEach(it=>{ if(it.p){ const p=st.parts.find(x=>x.id===it.p.id); p.done=true; } });
+    st.owed = []; st.next.member = st.members[(lastIx+1)%st.members.length]?.id; d = new Date(d.getTime()+7*86400000);
+  }
+  aylikText = all;
+  return `<p class="note">Her hafta listenin tamamının okunduğu varsayılır. Ders nerede kalırsa, sonucu kaydettiğinde plan kendiliğinden kayar.</p><div class="row"><button id="cpAll">Ayın tamamını kopyala</button></div>${h||'<p class="note">Plan için kişi ve parça gerekli.</p>'}`;
+}
+let aylikText = "", aylikWeeks = [];
+function splitForm(){
+  return `<p class="note">Sitede Lem'anın metnini seç, kopyala ve aşağıya yapıştır. Uygulama metni nükte ve konu geçişlerine göre kişi başı en fazla yaklaşık 2 sayfalık parçalara böler. Önce önizlemeyi görürsün, uygunsa eklersin. <a href="${RISALE}" target="_blank" rel="noopener">Lem'aları sitede aç</a></p>
+   <label for="spL">Lem'a adı</label><input id="spL" placeholder="örn. Üçüncü Lem'a">
+   <label for="spP">Başladığı sayfa</label><input id="spP" type="number" inputmode="numeric" placeholder="örn. 9">
+   <label for="spT">Metin</label><textarea id="spT" placeholder="Metni buraya yapıştır"></textarea>
+   <div class="row" style="margin-top:10px"><button class="pri" id="spGo">Parçalara böl</button></div>
+   <div id="spOut">${splitPreview()}</div>`;
+}
+function partsList(){
+  let lema=null, h="";
+  S.parts.forEach((p,i)=>{
+    if(p.lema!==lema){ lema=p.lema; h+=`<li class="lema">${esc(lema)}</li>`; }
+    h+=`<li class="item"><span class="num">${i+1}</span><div><div class="what">${esc(p.title)}</div>`+
+      `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button></div>
+       <div id="ed-${esc(p.id)}"></div></div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
+  });
+  return `<ul class="list">${h||'<li class="note">Henüz parça yok.</li>'}</ul><div class="row" style="margin-top:10px"><button id="addPart">Elle parça ekle</button></div>`;
+}
+function splitPreview(){
+  if(!draft.split.length) return "";
+  return `<h2>Önizleme</h2><ul class="list">${draft.split.map((p,i)=>`<li class="item"><span class="num">${i+1}</span><div><b>${esc(p.title)}</b><div class="snip">${p.start?"“"+esc(p.start)+"…”":""}${p.end?" → “…"+esc(p.end)+"”":""}</div><div class="snip">${esc(p.summary||"")}</div></div><span class="pg">${esc(pagesTxt(p))}</span></li>`).join("")}</ul>
+  <div class="row"><button class="pri" id="spAdd">Listeye ekle</button><button id="spClr">Vazgeç</button></div>`;
+}
+function editForm(p){
+  return `<div class="card"><label>Başlık</label><input data-f="title" value="${esc(p.title)}">
+  <div class="row"><div style="flex:1"><label>İlk sayfa</label><input data-f="p1" type="number" value="${esc(p.p1||"")}"></div><div style="flex:1"><label>Son sayfa</label><input data-f="p2" type="number" value="${esc(p.p2||"")}"></div></div>
+  <label>Lem'a</label><input data-f="lema" value="${esc(p.lema)}">
+  <label class="chk"><input type="checkbox" data-f="done" ${p.done?"checked":""}> Okundu</label>
+  <div class="row"><button class="pri sm" data-sv="${esc(p.id)}">Kaydet</button><button class="sm" data-del="${esc(p.id)}">Sil</button></div></div>`;
+}
+function membersList(){
+  return `<p class="note">Sıra bu listeye göre döner. Gelecek hafta ilk okuyacak: <b>${esc(mById(S.next.member)?.name||"—")}</b></p>
+  <ul class="list">${S.members.map((m,i)=>`<li class="item"><span class="num">${i+1}</span><div><input data-mn="${esc(m.id)}" value="${esc(m.name)}" aria-label="İsim"><div class="acts"><button class="sm" data-mf="${esc(m.id)}">İlk o okusun</button><button class="sm" data-mu="${i}" aria-label="Yukarı taşı">↑</button><button class="sm" data-md="${i}" aria-label="Aşağı taşı">↓</button><button class="sm" data-mx="${esc(m.id)}">Sil</button></div></div><span></span></li>`).join("")}</ul>
+  <div class="row" style="margin-top:10px"><input id="newM" placeholder="Yeni kişi adı" style="flex:1"><button id="addM">Ekle</button></div>`;
+}
+function reminderForm(){
+  let r={on:true,day:6,time:"20:00"}; try{ r=Object.assign(r, JSON.parse(localStorage.getItem("reminder")||"{}")); }catch(e){}
+  const days=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  return `<p class="note">Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.</p>
+  <label class="chk"><input type="checkbox" id="remOn" ${r.on?"checked":""}> Hatırlatma açık</label>
+  <label for="remD">Gün</label><select id="remD">${days.map((d,i)=>`<option value="${i}" ${r.day==i?"selected":""}>${d}</option>`).join("")}</select>
+  <label for="remT">Saat</label><input id="remT" type="time" value="${esc(r.time)}">
+  <div class="row" style="margin-top:10px"><button class="pri" id="saveRem">Kaydet</button></div>`;
+}
+const openSet = new Set();
+const sec = (k, title, body) => `<details class="card" data-k="${k}" ${openSet.has(k)?"open":""}><summary>${title}</summary>${body}</details>`;
+function vAyar(){
+  bar("");
+  const days=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  return sec("yeni","Yeni Lem'a ekle (metin yapıştır)", splitForm())+
+  sec("parca","Ders parçaları", partsList())+
+  sec("kisi","Kişiler ve sıra", membersList())+
+  sec("ders","Ders günü ve saati", `<label for="lt">Ders adı</label><input id="lt" value="${esc(S.lesson.title)}">
+  <label for="ld">Ders günü</label><select id="ld">${days.map((d,i)=>`<option value="${i}" ${S.lesson.day==i?"selected":""}>${d}</option>`).join("")}</select>
+  <label for="lh">Saat</label><input id="lh" value="${esc(S.lesson.time)}"><div class="row" style="margin-top:10px"><button class="pri" id="saveL">Kaydet</button></div>`)+
+  (APP?sec("hatir","Haftalık hatırlatma", reminderForm()):"")+
+  sec("ota","Osmanlıca yazılışlar", otaEditor())+
+  sec("yedek","Yedek", `<p class="note">Veriler buluta kaydediliyor. Ek güvence için yedeği kopyalayıp bir yere saklayabilirsin.</p>
+  <div class="row"><button id="exp">Yedeği kopyala</button></div><label for="imp">Yedekten geri yükle</label><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button id="impB">Geri yükle</button></div>`);
+}
+function bar(html){ $("#bar").classList.toggle("hide",!html); $("#barRow").innerHTML = html; }
+
+function render(){
+  if(!S) return;
+  header();
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.t===tab));
+  const v = {hafta:vHafta,aylik:vAylik,ayar:vAyar}[tab];
+  if(!S.members.length && tab!=="ayar"){ bar(""); $("#view").innerHTML = APP ? `<div class="card" style="margin-top:16px"><b>Hoş geldin</b><p class="note">Verilerini web sürümünden taşımak için: web sürümünde Ayarlar → Yedek → “Yedeği kopyala”ya bas, sonra buraya yapıştır.</p><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="impB">Geri yükle</button></div><p class="note">Ya da Ayarlar → Kişiler ve sıra bölümünden baştan başla.</p></div>` : `<p class="note" style="margin-top:20px">Önce Ayarlar → Kişiler bölümünden ders arkadaşlarını ekle.</p>`; return; }
+  $("#view").innerHTML = v();
+  const pb=$("#partial"); if(pb) pb.onchange=()=>$("#partialBox").classList.toggle("hide",!pb.checked);
+  const ca=$("#cpAll"); if(ca) ca.onclick=()=>copy(aylikText);
+  const cb=$("#cpBtn"); if(cb) cb.onclick=()=>copy(message(weekPlan(), nextMonday()));
+  $("#rkBtn").textContent = rika ? "Latin" : "رقعه";
+  const TL={hafta:"Bu hafta",aylik:"Aylık plan",ayar:"Ayarlar"}; document.querySelectorAll("#tabs button").forEach(b=>b.textContent=TL[b.dataset.t]); document.querySelector("h1").textContent="Lem'alar Ders Takibi";
+  if(rika){ rikaPass(document.querySelector("header")); rikaPass($("#tabs")); rikaPass($("#view")); rikaPass($("#bar")); }
+}
+
+/* ---------- Rıka (Osmanlıca) ---------- */
+let rika = false; try{ rika = localStorage.getItem("rika")==="1"; }catch(e){}
+const AD = "٠١٢٣٤٥٦٧٨٩";
+const ad = s => String(s).replace(/\d/g, d=>AD[+d]).replace(/%/g,"٪");
+/* Fixed interface text, written by hand. "#" stands for a number. */
+const UI = {
+ "Lem'alar Ders Takibi":"لمعالر درس تعقیبی",
+ "Sıradaki ders:":"صره‌ده‌كی درس:",
+ "Kitabın # sayfasından # sayfası okundu (%#)":"كتابك # صحیفه‌سندن # صحیفه‌سی اوقوندی (٪#)",
+ "Bu hafta":"بو هفته","Aylık plan":"آیلق پلان","Ayarlar":"آیارلر",
+ "WhatsApp'ta paylaş":"واتس‌اپده پایلاش","Resim olarak paylaş":"رسم اوله‌رق پایلاش","Ders bitti":"درس بیتدی",
+ "Gelemeyecek":"گله‌میه‌جك","Burada kaldık":"بوراده قالدق","Geri al":"گری آل","Vazgeç":"واز گچ",
+ "Bu hafta gelemeyecek":"بو هفته گله‌میه‌جك","Geldiği ilk hafta sırası öne alınır.":"گلدیگی ایلك هفته صره‌سی اوكه آلینیر.",
+ "Mesajı gör ya da kopyala":"مساژی گور یاخود قوپیاله","Kopyala":"قوپیاله","Geçmiş dersler":"گچمش درسلر","Henüz kayıt yok.":"هنوز قید یوق.",
+ "Gelmeyen:":"گلمه‌ین:","# parça":"# پارچه","Ders nerede kaldı?":"درس نره‌ده قالدی؟",
+ "En son okunan parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır, gelecek hafta sıradaki kişiden devam edilir.":"اك صوك اوقونان پارچه‌نك آلتنده‌كی «بوراده قالدق» دوگمه‌سنه باص. اوندن اولكیلر اوقونمش صاییلیر، گله‌جك هفته صره‌ده‌كی كیمسه‌دن دوام ایدیلیر.",
+ "Son parça yarıda kaldı":"صوك پارچه یاریده قالدی","Nerede kaldınız? örn. s. #, “Ama gelecek günler ise”":"نره‌ده قالدیكز؟",
+ "Parça yok. Ayarlar'dan yeni Lem'a ekle.":"پارچه یوق. آیارلردن یكی لمعه اكله.","sayfa belirlenecek":"صحیفه‌سی تعیین ایدیله‌جك","kaldığı yer:":"قالدیغی یر:",
+ "Her hafta listenin tamamının okunduğu varsayılır. Ders nerede kalırsa, sonucu kaydettiğinde plan kendiliğinden kayar.":"هر هفته لیسته‌نك تمامی اوقوندیغی فرض ایدیلیر. درس نره‌ده قالیرسه، نتیجه‌یی قید ایتدیككده پلان كندیلیگندن قایار.",
+ "Ayın tamamını kopyala":"آیك تمامنی قوپیاله","Bu haftayı paylaş":"بو هفته‌یی پایلاش","Plan için kişi ve parça gerekli.":"پلان ایچون كیمسه و پارچه لازم.",
+ "Yeni Lem'a ekle (metin yapıştır)":"یكی لمعه اكله (متن یاپیشدیر)","Ders parçaları":"درس پارچه‌لری","Kişiler ve sıra":"كیمسه‌لر و صره","Ders günü ve saati":"درس گونی و ساعتی","Yedek":"یدك","Osmanlıca yazılışlar":"عثمانلیجه یازیلیشلر",
+ "Sitede Lem'anın metnini seç, kopyala ve aşağıya yapıştır. Uygulama metni nükte ve konu geçişlerine göre kişi başı en fazla yaklaşık # sayfalık parçalara böler. Önce önizlemeyi görürsün, uygunsa eklersin.":"سایتده لمعه‌نك متننی سچ، قوپیاله و آشاغی‌یه یاپیشدیر. متن، نكته و موضوع گچیشلرینه گوره هر كیمسه‌یه اك چوق # صحیفه‌لق پارچه‌لره آیریلیر. اول اوك باقیشی گوریرسك، مناسب ایسه اكلرسك.",
+ "Lem'aları sitede aç":"لمعه‌لری سایتده آچ","Lem'a adı":"لمعه‌نك آدی","Başladığı sayfa":"باشلادیغی صحیفه","Metin":"متن","Parçalara böl":"پارچه‌لره بول","Bölünüyor…":"بولونیور…",
+ "örn. Üçüncü Lem'a":"مثلا اوچنجی لمعه","örn. #":"مثلا #","Metni buraya yapıştır":"متنی بورایه یاپیشدیر",
+ "Önizleme":"اوك باقیش","Listeye ekle":"لیسته‌یه اكله","Elle parça ekle":"ال ایله پارچه اكله","Henüz parça yok.":"هنوز پارچه یوق.","Düzenle":"دوزنله","Okundu":"اوقوندی","Sırada":"صره‌ده",
+ "Başlık":"باشلیق","İlk sayfa":"ایلك صحیفه","Son sayfa":"صوك صحیفه","Lem'a":"لمعه","Kaydet":"قید ات","Sil":"سیل",
+ "Sıra bu listeye göre döner. Gelecek hafta ilk okuyacak:":"صره بو لیسته‌یه گوره دونر. گله‌جك هفته ایلك اوقویه‌جق:",
+ "İlk o okusun":"ایلك او اوقوسون","Ekle":"اكله","Yeni kişi adı":"یكی كیمسه‌نك آدی","Ders adı":"درسك آدی","Ders günü":"درس گونی","Saat":"ساعت",
+ "Veriler buluta kaydediliyor. Ek güvence için yedeği kopyalayıp bir yere saklayabilirsin.":"معلومات بولوطه قید ایدیلیور. علاوه امنیت ایچون یدكی قوپیالایوب بر یره صاقلایه‌بیلیرسك.",
+ "Yedeği kopyala":"یدكی قوپیاله","Yedekten geri yükle":"یدكدن گری یوكله","Geri yükle":"گری یوكله","Yedek metnini buraya yapıştır":"یدك متننی بورایه یاپیشدیر",
+ "Kaydedildi":"قید ایدیلدی","Kopyalandı":"قوپیالاندی","Kaydedildi. Gelecek haftanın listesi hazır.":"قید ایدیلدی. گله‌جك هفته‌نك لیسته‌سی حاضر.",
+ "Parçalar eklendi":"پارچه‌لر اكلندی","Önce metni yapıştır":"اول متنی یاپیشدیر",
+ "Resim hazır":"رسم حاضر","Resmi kaydet":"رسمی صاقلا","Kapat":"قاپات","Resim hazırlanıyor…":"رسم حاضرلانیور…",
+ "Resmi kaydet, sonra WhatsApp grubuna resim olarak gönder. Resme basılı tutarak da paylaşabilirsin.":"رسمی صاقلا، صوكره واتس‌اپ غروپنه رسم اوله‌رق گوندر. رسمك اوزرینه باصیلی طوتارق ده پایلاشه‌بیلیرسك.",
+ "Parça daha sonra bildirilecek":"پارچه صوكره بیلدیریله‌جك","Bu hafta katılamayacak:":"بو هفته اشتراك ایده‌میه‌جك:","Kaldığı yerden:":"قالدیغی یردن:",
+ "Not: Hastalık ya da başka bir sebeple gelemeyecek olan lütfen önceden bildirsin, dersini sıradaki arkadaşımız hazırlasın. Ders nerede kalırsa gelecek hafta oradan devam edilecek.":"نوت: خسته‌لق ویاخود باشقه بر سببله گله‌میه‌جك اولان لطفاً اولجه‌دن بیلدیرسین، درسنی صره‌ده‌كی آرقداشمز حاضرلاسین. درس نره‌ده قالیرسه گله‌جك هفته اورادن دوام ایدیله‌جك.",
+ "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
+ "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
+ "Osmanlıca yazılışları buradan düzeltebilirsin. Boş bırakılanlar Claude ile tamamlanır.":"عثمانلیجه یازیلیشلری بورادن دوزلته‌بیلیرسك. بوش بیراقیلانلر Claude ایله تكمیل ایدیلیر."
+};
+/* Formulaic words: ordinals, Risale terms, months, days. */
+const W = {"birinci":"برنجی","ikinci":"ایكنجی","üçüncü":"اوچنجی","dördüncü":"دردنجی","beşinci":"بشنجی","altıncı":"آلتنجی","yedinci":"یدنجی","sekizinci":"سكزنجی","dokuzuncu":"طقوزنجی","onuncu":"اوننجی","on":"اون","yirminci":"یگرمنجی","yirmi":"یگرمی","otuzuncu":"اوتوزنجی","otuz":"اوتوز","bir":"بر","iki":"ایكی","üç":"اوچ","dört":"درت","beş":"بش","altı":"آلتی","yedi":"یدی","sekiz":"سكز","dokuz":"طقوز",
+ "lem'a":"لمعه","lem’a":"لمعه","nükte":"نكته","mes'ele":"مسئله","mesele":"مسئله","nokta":"نقطه","vecih":"وجه","makam":"مقام","mebhas":"مبحث","sebep":"سبب","sebeb":"سبب","ricâ":"رجا","rica":"رجا","hüccet":"حجت","sır":"سر","esas":"اساس","kısım":"قسم","mertebe":"مرتبه","mukaddime":"مقدمه","zeyl":"ذیل","hâtime":"خاتمه","elhâsıl":"الحاصل","elhasıl":"الحاصل","giriş":"مدخل","ve":"و","devamı":"دوامی","tamamı":"تمامی","misali":"مثالی","mesele)":"مسئله)","yeni":"یكی","parça":"پارچه",
+ "ocak":"كانون ثانی","şubat":"شباط","mart":"مارت","nisan":"نیسان","mayıs":"مایس","haziran":"حزیران","temmuz":"تموز","ağustos":"آغستوس","eylül":"ایلول","ekim":"تشرین اول","kasım":"تشرین ثانی","aralık":"كانون اول",
+ "pazar":"پازار","pazartesi":"پازارتسی","salı":"صالی","çarşamba":"چارشنبه","perşembe":"پنجشنبه","cuma":"جمعه","cumartesi":"جمعه ایرتسی"};
+const keyOf = t => t.replace(/\d+/g,"#");
+function fill(tpl, t){ const n=(t.match(/\d+/g)||[]); let i=0; return tpl.replace(/#/g,()=>n[i++]??""); }
+function byWords(t){
+  const out=[]; for(const raw of t.split(/\s+/)){
+    const m = raw.match(/^([(“"«]*)(.*?)([)”"».,:;]*)$/); const core=m[2]; const lc=core.toLocaleLowerCase("tr");
+    let v = /^\d+\.?$/.test(core) ? core : (W[lc] ?? W[lc.replace(/['’]/g,"'")]);
+    if(v===undefined) return null;
+    out.push(m[1].replace(/[“"]/g,"«")+v+m[3].replace(/[”"]/g,"»"));
+  } return out.join(" ");
+}
+const missing = new Set();
+/* Translate one string. Returns Ottoman text, or null when it is not known yet. */
+function trStr(t){
+  t=t.trim(); if(!t) return t; if(t==="·") return "،";
+  if(!/[A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ]/.test(t)) return ad(t);
+  const k=keyOf(t);
+  if(UI[k]) return ad(fill(UI[k],t));
+  const o=S.ota||{}; if(o[k]) return ad(fill(o[k],t));
+  const pg = t.match(/^s\. ?(\d+)(.*)$/); if(pg) return ad("ص "+pg[1]+pg[2].replace("ve devamı","و دوامی"));
+  const bw=byWords(t); if(bw) return ad(bw);
+  return null;
+}
+function trLoose(t){
+  const v=trStr(t); if(v!==null) return v;
+  const parts=t.split(/( · |, |: )/); if(parts.length>1){ let ok=true; const r=parts.map((p,i)=>{ if(i%2) return p===": "?": ":"، "; const x=trStr(p); if(x===null){ ok=false; if(p.trim()) missing.add(keyOf(p.trim())); return p; } return x; }); return r.join(""); }
+  missing.add(keyOf(t.trim())); return t;
+}
+const SKIP = new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","SELECT","OPTION","PRE"]);
+function rikaPass(root){
+  const tw=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode:n=>{ let p=n.parentNode; while(p&&p!==root){ if(SKIP.has(p.nodeName)||(p.dataset&&p.dataset.nort)) return NodeFilter.FILTER_REJECT; p=p.parentNode; } return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT; }});
+  const nodes=[]; while(tw.nextNode()) nodes.push(tw.currentNode);
+  nodes.forEach(n=>{ const lead=n.nodeValue.match(/^\s*/)[0], tail=n.nodeValue.match(/\s*$/)[0]; n.nodeValue = lead+trLoose(n.nodeValue.trim())+tail; });
+  root.querySelectorAll("[placeholder]").forEach(e=>{ const v=trStr(e.getAttribute("placeholder")); if(v) e.setAttribute("placeholder",v); });
+  root.querySelectorAll("option").forEach(e=>{ const v=trStr(e.textContent); if(v) e.textContent=v; });
+  if(missing.size) askOta();
+}
+let otaBusy=false, otaLast=0;
+async function askOta(){
+  if(!sample || otaBusy || Date.now()-otaLast<15000) return;
+  const list=[...missing].slice(0,60); if(!list.length) return;
+  otaBusy=true; otaLast=Date.now();
+  try{
+    const prompt=`Aşağıdaki Türkçe ifadeleri Osmanlı Türkçesi imlasıyla, Arap harfleriyle yaz. Risale-i Nur terimlerinde Risale-i Nur'un Osmanlıca nüshasındaki imlayı kullan (örn. Lem'a = لمعه, Nükte = نكته, Mes'ele = مسئله). Türkçe kelimelerde klasik Osmanlı imlasını kullan (ör. "gelecek" = گله‌جك, "için" = ایچون). Kişi adlarını yaygın Osmanlıca yazılışlarıyla, soyadlarını okunuşlarına uygun yaz. "#" işaretlerini olduğu gibi bırak. Sağır kef (ڭ) yerine ك kullan.
+Yalnızca bir JSON nesnesi döndür: anahtar Türkçe ifade, değer Osmanlıca yazılışı. Başka bir şey yazma.
+${JSON.stringify(list)}`;
+    const r=await sample(prompt,{modelTier:"complex",cache:false});
+    const t=(r.text||""); const obj=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));
+    S.ota = Object.assign({}, S.ota||{});
+    let n=0; for(const k of list){ if(typeof obj[k]==="string" && obj[k].trim()){ S.ota[k]=obj[k].trim(); n++; } missing.delete(k); }
+    otaBusy=false; if(n) save(); else render();
+  }catch(e){ otaBusy=false; }
+}
+function setRika(on){
+  rika=on; try{ localStorage.setItem("rika", on?"1":"0"); }catch(e){}
+  document.documentElement.classList.toggle("rika",on); document.documentElement.dir = on?"rtl":"ltr";
+  render();
+}
+/* Share as picture so the script reaches WhatsApp intact. */
+function otaMessageLines(items, date){
+  const L=[]; const T=s=>trLoose(s);
+  L.push({t:T(S.lesson.title), f:"700 58px", c:"#6b1d2f", g:14});
+  L.push({t:T(fmtDate(date))+"، ساعت "+ad(S.lesson.time), f:"400 36px", c:"#6d655d", g:30});
+  let lema=null;
+  items.forEach((it,i)=>{
+    const p=it.p;
+    if(p && p.lema!==lema){ lema=p.lema; L.push({t:T(lema), f:"700 44px", c:"#9a7426", g:18, rule:true}); }
+    L.push({t:ad(i+1)+". "+T(it.m.name), f:"700 40px", c:"#1d1916", g:4});
+    const pg = !p ? "" : ((p.tbd||!p.p1) ? UI["sayfa belirlenecek"] : "ص "+ad(p.p1)+(p.p2&&p.p2!==p.p1?"–"+ad(p.p2):(p.p2?"":" و دوامی")));
+    L.push({t: p ? T(p.title)+"  ("+pg+")" : UI["Parça daha sonra bildirilecek"], f:"400 36px", c:"#3b342e", g: p&&p.resume?2:18, ind:true});
+    if(p && p.resume) L.push({t:UI["Kaldığı yerden:"]+" "+T(p.resume), f:"400 32px", c:"#9b3b14", g:18, ind:true});
+  });
+  const abs=S.absent.map(mById).filter(Boolean);
+  if(abs.length) L.push({t:UI["Bu hafta katılamayacak:"]+" "+abs.map(m=>T(m.name)).join("، "), f:"400 34px", c:"#9b3b14", g:18});
+  L.push({t:UI[keyOf("Not: Hastalık ya da başka bir sebeple gelemeyecek olan lütfen önceden bildirsin, dersini sıradaki arkadaşımız hazırlasın. Ders nerede kalırsa gelecek hafta oradan devam edilecek.")], f:"400 32px", c:"#6d655d", g:0, top:20});
+  return L;
+}
+async function makeImage(items, date){
+  try{ await Promise.all([document.fonts.load('700 40px "Aref Ruqaa"',"لمعه"), document.fonts.load('400 40px "Aref Ruqaa"',"لمعه")]); }catch(e){}
+  const lines=otaMessageLines(items,date), Wd=1080, P=80, maxW=Wd-2*P;
+  const c=document.createElement("canvas"), x=c.getContext("2d");
+  const fam=' "Aref Ruqaa", serif';
+  const wrap=(t,f,mw)=>{ x.font=f+fam; const ws=t.split(" "); const out=[]; let cur=""; ws.forEach(w=>{ const tr=cur?cur+" "+w:w; if(x.measureText(tr).width>mw && cur){ out.push(cur); cur=w; } else cur=tr; }); if(cur) out.push(cur); return out; };
+  const laid=lines.map(l=>{ const size=+l.f.match(/(\d+)px/)[1]; const mw=maxW-(l.ind?40:0); return {...l, size, rows:wrap(l.t,l.f,mw)}; });
+  let H=P+20; laid.forEach(l=>{ H+=(l.top||0)+(l.rule?40:0)+l.rows.length*l.size*1.55+l.g; }); H+=P;
+  const dpr=1; c.width=Wd*dpr; c.height=Math.ceil(H)*dpr;
+  x.fillStyle="#fffdf8"; x.fillRect(0,0,Wd,H);
+  x.fillStyle="#6b1d2f"; x.fillRect(0,0,Wd,14); x.fillRect(0,H-14,Wd,14);
+  x.strokeStyle="#c9b48a"; x.lineWidth=2; x.strokeRect(34,48,Wd-68,H-96);
+  x.direction="rtl"; x.textAlign="right"; x.textBaseline="alphabetic";
+  let y=P+20;
+  laid.forEach(l=>{
+    y+=(l.top||0);
+    if(l.rule){ x.strokeStyle="#e2d6bf"; x.beginPath(); x.moveTo(P,y+6); x.lineTo(Wd-P,y+6); x.stroke(); y+=40; }
+    x.font=l.f+fam; x.fillStyle=l.c;
+    l.rows.forEach(r=>{ y+=l.size*1.55; x.fillText(r, Wd-P-(l.ind?40:0), y-l.size*0.35); });
+    y+=l.g;
+  });
+  return await new Promise(res=>c.toBlob(b=>res({blob:b, url:c.toDataURL("image/png")}),"image/png"));
+}
+async function showImage(items, date){
+  const m=$("#modal"); m.classList.remove("hide");
+  $("#modalBody").innerHTML=`<p class="note">${esc(UI["Resim hazırlanıyor…"])}</p>`;
+  if(missing.size){ otaLast=0; await askOta(); }
+  const img=await makeImage(items,date);
+  $("#modalBody").innerHTML=`<h2>${esc(UI["Resim hazır"])}</h2><img src="${img.url}" alt="" style="width:100%;border-radius:10px;border:1px solid var(--line)"><p class="note">${esc(UI["Resmi kaydet, sonra WhatsApp grubuna resim olarak gönder. Resme basılı tutarak da paylaşabilirsin."])}</p><div class="row">${APP?`<button class="wa" id="appImg">${esc(UI["WhatsApp'ta paylaş"])}</button>`:""}<button class="pri" id="dlImg">${esc(UI["Resmi kaydet"])}</button><button id="closeM">${esc(UI["Kapat"])}</button></div>`;
+  if(APP){ $("#appImg").onclick=()=>APP.shareImage(img.url); $("#dlImg").onclick=()=>{ APP.saveImage(img.url); toast("Kaydedildi"); }; $("#closeM").onclick=()=>m.classList.add("hide"); return; }
+  $("#dlImg").onclick=async()=>{ try{ const dl=await claude.use("downloads"); if(!dl) throw 0; await dl.save({filename:"lemalar-ders-"+iso(date)+".png", data:img.blob}); }catch(e){ toast("Kaydedilemedi; resme basılı tutup kaydet"); } };
+  $("#closeM").onclick=()=>m.classList.add("hide");
+}
+function otaEditor(){
+  const keys=new Set(); S.members.forEach(m=>keys.add(m.name)); S.parts.filter(p=>!p.done).forEach(p=>{ keys.add(p.lema); keys.add(keyOf(p.title)); }); keys.add(S.lesson.title);
+  return `<p class="note">Osmanlıca yazılışları buradan düzeltebilirsin. Boş bırakılanlar Claude ile tamamlanır.</p>`+[...keys].map(k=>`<label data-nort="1">${esc(k)}</label><input dir="rtl" class="otaIn" data-ok="${esc(k)}" value="${esc((S.ota||{})[k]||byWords(k)||"")}">`).join("")+`<div class="row" style="margin-top:10px"><button class="pri" id="saveOta">Kaydet</button></div>`;
+}
+
+/* ---------- splitting ---------- */
+const ORD = "(Birinci|İkinci|Üçüncü|Dördüncü|Beşinci|Altıncı|Yedinci|Sekizinci|Dokuzuncu|Onuncu|On|Yirmi|Otuz|Kırk|Elli)";
+const HEAD = new RegExp("^\\s*\\[?\\s*"+ORD+"[^\\n]{0,25}?(Nükte|Mes['’]?ele|Mesele|Nokta|Vecih|Lem['’]a|Makam|Mebhas|Sebeb|Sebep|Ricâ|Rica|Hüccet|Sır|Esas|Kısım|Mertebe|Mukaddime|Sual|Def['’]a|İşaret|Hâtime|Zeyl)", "i");
+const SUBHEAD = /^\s*(Elhâsıl|Elhasıl|Hâtime|Hatime|Zeyl|Hâşiye|Netice|Hülâsa|Sual:|Elcevap|El-cevap)/i;
+const CONT = /^\s*(Evet|Çünkü|Meselâ|Mesela|Hem|Ve hâkezâ|Demek|Yani|Fakat|Lâkin|Lakin|Ve|İşte|Öyle ise|Madem)\b/i;
+const words = s => s.trim().split(/\s+/).filter(Boolean);
+const firstW = s => words(s).slice(0,6).join(" ");
+const lastW = s => words(s).slice(-5).join(" ");
+function ruleSplit(text, lema, startPage, maxPages){
+  const WPP = 300, maxW = Math.max(150, maxPages*WPP);
+  let page = startPage||null, paras = [];
+  text.replace(/\r/g,"").split(/\n+/).forEach(line=>{
+    const m = line.match(/^\s*SAYFA\s*(\d+)\s*$/i) || line.match(/^\s*(?:s\.|sayfa)\s*(\d+)\s*$/i);
+    if(m){ page = +m[1]; return; }
+    if(line.trim()) paras.push({ t: line.trim(), page, head: HEAD.test(line), sub: SUBHEAD.test(line), cont: CONT.test(line), w: words(line).length });
+  });
+  const hasMarks = /SAYFA\s*\d+/i.test(text);
+  const sections = []; let cur = null;
+  paras.forEach(p=>{ if(!cur || (p.head && cur.paras.length)){ cur = {paras:[]}; sections.push(cur); } cur.paras.push(p); });
+  const chunks = [];
+  sections.forEach(sec=>{
+    const total = sec.paras.reduce((a,p)=>a+p.w,0);
+    if(total <= maxW*1.25){ chunks.push(sec.paras); return; }
+    let c = [], cw = 0;
+    sec.paras.forEach(p=>{
+      const breakHere = c.length && cw >= maxW*0.5 && (p.sub || (!p.cont && cw + p.w > maxW));
+      if(breakHere){ chunks.push(c); c=[]; cw=0; }
+      c.push(p); cw += p.w;
+    });
+    if(c.length) chunks.push(c);
+  });
+  for(let i=chunks.length-2;i>=0;i--){ if(chunks[i].reduce((a,p)=>a+p.w,0) < 60){ chunks[i+1] = chunks[i].concat(chunks[i+1]); chunks.splice(i,1); } }
+  const headOf = c => { const hs=c.filter(p=>p.head); const h=hs.find(p=>!/lem/i.test(p.t.match(HEAD)[0]))||hs[0]; if(!h) return null; const m=h.t.match(HEAD); return m ? m[0].replace(/[\[\]]/g,"").trim() : null; };
+  let wAcc = 0;
+  return chunks.map((c,i)=>{
+    const head = headOf(c);
+    const w = c.reduce((a,p)=>a+p.w,0);
+    let p1, p2;
+    if(hasMarks){ p1 = c[0].page; p2 = c[c.length-1].page; }
+    else if(startPage){ p1 = Math.floor(startPage + wAcc/WPP); p2 = Math.floor(startPage + (wAcc+w-1)/WPP); }
+    wAcc += w;
+    const prevHead = head || chunks.slice(0,i).reverse().map(headOf).find(Boolean);
+    const title = head || (prevHead ? prevHead+" (devamı)" : "Kısım "+(i+1));
+    return { id: uid(), lema, title: c[0].sub && !head ? (prevHead||"Kısım")+" · “"+words(c[0].t)[0]+"”tan itibaren" : title, p1: p1||null, p2: p2||null, start: firstW(c[0].t), end: lastW(c[c.length-1].t), summary: "", done:false };
+  });
+}
+async function aiSplit(text, lema, startPage, maxPages){
+  const prompt = `Sen Risale-i Nur ders halkası için metin bölen bir yardımcısın. Aşağıdaki metin "${lema}" bölümünden alınmıştır${startPage?`, ${startPage}. sayfadan başlar`:""}.
+Görev: Metni ders parçalarına böl. Kurallar:
+- Her parça konu bütünlüğünü korusun; bir fikir ya da misal ortadan bölünmesin. "Evet", "Çünkü", "Meselâ", "Hem" ile başlayan ve önceki paragrafa bağlı paragraflar aynı parçada kalsın.
+- Nükte, Mes'ele, Nokta, Vecih, Makam gibi başlıklar doğal sınırdır; kısa olsa bile her başlık ayrı parça olsun.
+- Bir parça en fazla yaklaşık ${maxPages} sayfa olsun (1 sayfa ≈ 300 kelime). Uzun bir başlığı "Elhâsıl" gibi doğal geçişlerden böl.
+- Metinde "SAYFA n" işaretleri varsa sayfa numaralarını onlardan al; yoksa başlangıç sayfasından kelime sayısıyla tahmin et.
+Yalnızca JSON dizi döndür, başka hiçbir şey yazma. Her eleman: {"title": "kısa başlık (örn. Dördüncü Nükte – Elhâsıl ve misal)", "p1": sayı, "p2": sayı, "start": "parçanın ilk 5-6 kelimesi", "end": "parçanın son 4-5 kelimesi", "summary": "konunun kendi cümlenle tek cümlelik özeti"}
+METİN:
+${text}`;
+  const r = await sample(prompt, { modelTier: "complex", cache: false });
+  const t = (r.text||"").trim(); const j = t.slice(t.indexOf("["), t.lastIndexOf("]")+1);
+  const arr = JSON.parse(j);
+  return arr.map(x=>({ id: uid(), lema, title: String(x.title||"Kısım"), p1: +x.p1||null, p2: +x.p2||null, start: String(x.start||""), end: String(x.end||""), summary: String(x.summary||""), done:false }));
+}
+function addSplit(){
+  const lema = draft.split[0]?.lema;
+  let at = S.parts.findIndex(p=>p.tbd && p.lema===lema);
+  S.parts = S.parts.filter(p=>!(p.tbd && p.lema===lema));
+  if(at<0){ const lastSame = S.parts.map(p=>p.lema).lastIndexOf(lema); at = lastSame<0 ? S.parts.length : lastSame+1; }
+  S.parts.splice(at,0,...draft.split); draft.split=[]; toast("Parçalar eklendi"); save();
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  const d = b.dataset;
+  if(d.t){ tab=d.t; window.scrollTo(0,0); render(); return; }
+  if(b.id==="rkBtn") return setRika(!rika);
+  if(b.id==="waApp") return APP.shareText(message(weekPlan(), nextMonday()));
+  if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
+  if(b.id==="saveRem"){ const r={on:$("#remOn").checked, day:+$("#remD").value, time:$("#remT").value||"20:00"}; try{ localStorage.setItem("reminder", JSON.stringify(r)); }catch(e){} const [hh,mm]=r.time.split(":").map(Number); APP.setReminder(r.on, r.day, hh, mm); toast("Kaydedildi"); return; }
+  if(b.id==="imgBtn") return showImage(weekPlan(), nextMonday());
+  if(d.wimg){ const w=aylikWeeks[+d.wimg]; if(w) return showImage(w.items, w.d); return; }
+  if(b.id==="saveOta"){ S.ota=Object.assign({},S.ota||{}); document.querySelectorAll(".otaIn").forEach(i=>{ const v=i.value.trim(); if(v) S.ota[i.dataset.ok]=v; else delete S.ota[i.dataset.ok]; }); toast("Kaydedildi"); return save(); }
+  if(d.fin) return saveResult(+d.fin);
+  if(b.id==="finBtn"){ finishing=true; window.scrollTo(0,0); render(); return; }
+  if(b.id==="cancelFin"){ finishing=false; render(); return; }
+  if(d.ab){ if(!S.absent.includes(d.ab)) S.absent.push(d.ab); return save(); }
+  if(d.back){ S.absent=S.absent.filter(x=>x!==d.back); return save(); }
+  if(b.id==="spGo"){
+    const text=$("#spT").value, lema=$("#spL").value.trim()||"Lem'a", sp=+$("#spP").value||null, mx=2;
+    if(!text.trim()){ toast("Önce metni yapıştır"); return; }
+    b.disabled=true; b.textContent="Bölünüyor…";
+    if(sample){ try{ draft.split = await aiSplit(text,lema,sp,mx); }catch(err){ draft.split = ruleSplit(text,lema,sp,mx); } }
+    else draft.split = ruleSplit(text,lema,sp,mx);
+    const keep={l:lema,p:sp,t:text}; render(); $("#spL").value=keep.l; $("#spP").value=keep.p||""; $("#spT").value=keep.t; $("#spOut").scrollIntoView({behavior:"smooth"}); return;
+  }
+  if(b.id==="spAdd") return addSplit();
+  if(b.id==="spClr"){ draft.split=[]; render(); return; }
+  if(b.id==="addPart"){ const p={id:uid(),lema:S.parts.filter(x=>!x.done).at(-1)?.lema||"Lem'a",title:"Yeni parça",p1:null,p2:null,done:false}; S.parts.push(p); await save(); const box=$("#ed-"+p.id); if(box){ box.innerHTML=editForm(p); box.scrollIntoView(); } return; }
+  if(d.ed){ const box=$("#ed-"+d.ed); box.innerHTML = box.innerHTML ? "" : editForm(S.parts.find(p=>p.id===d.ed)); return; }
+  if(d.sv){ const p=S.parts.find(x=>x.id===d.sv); const box=$("#ed-"+d.sv); box.querySelectorAll("[data-f]").forEach(i=>{ const f=i.dataset.f; p[f] = i.type==="checkbox"?i.checked:(i.type==="number"?(+i.value||null):i.value.trim()); }); if(p.p1) delete p.tbd; toast("Kaydedildi"); return save(); }
+  if(d.del){ S.parts=S.parts.filter(p=>p.id!==d.del); return save(); }
+  if(d.up||d.dn){ const i=+(d.up??d.dn), j=d.up?i-1:i+1; if(j<0||j>=S.parts.length) return; [S.parts[i],S.parts[j]]=[S.parts[j],S.parts[i]]; return save(); }
+  if(d.mu||d.md){ const i=+(d.mu??d.md), j=d.mu?i-1:i+1; if(j<0||j>=S.members.length) return; [S.members[i],S.members[j]]=[S.members[j],S.members[i]]; return save(); }
+  if(d.mx){ S.members=S.members.filter(m=>m.id!==d.mx); S.owed=S.owed.filter(x=>x!==d.mx); return save(); }
+  if(d.mf){ S.next.member=d.mf; toast("Gelecek hafta "+mById(d.mf).name+" ile başlar"); return save(); }
+  if(b.id==="addM"){ const n=$("#newM").value.trim(); if(!n) return; const m={id:uid(),name:n}; S.members.push(m); if(!S.next.member) S.next.member=m.id; return save(); }
+  if(b.id==="saveL"){ S.lesson={title:$("#lt").value.trim()||"Lem'alar Mütalaası",day:+$("#ld").value,time:$("#lh").value.trim()}; toast("Kaydedildi"); return save(); }
+  if(b.id==="exp") return copy(JSON.stringify(S));
+  if(b.id==="impB"){ try{ const o=JSON.parse($("#imp").value); if(!Array.isArray(o.members)||!Array.isArray(o.parts)) throw 0; S=norm(o); toast("Yedek yüklendi"); save(); }catch(err){ toast("Yedek metni okunamadı"); } return; }
+});
+document.addEventListener("toggle", e=>{ const k=e.target.dataset&&e.target.dataset.k; if(!k) return; if(e.target.open) openSet.add(k); else openSet.delete(k); }, true);
+document.addEventListener("change", e=>{
+  const t=e.target;
+  if(t.dataset.mn){ const m=mById(t.dataset.mn); const v=t.value.trim(); if(m && v && v!==m.name){ m.name=v; save(); } }
+});
+if(rika){ document.documentElement.classList.add("rika"); document.documentElement.dir="rtl"; }
+init();
+}
+</script>
+</body>
+</html>
