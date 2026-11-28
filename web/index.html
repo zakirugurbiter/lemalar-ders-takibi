@@ -297,7 +297,7 @@ function partsList(){
   S.parts.forEach((p,i)=>{
     if(p.lema!==lema){ lema=p.lema; h+=`<li class="lema">${esc(lema)}</li>`; }
     h+=`<li class="item"><span class="num">${i+1}</span><div><div class="what">${esc(p.title)}</div>`+
-      `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button></div>
+      `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button>${!p.readDate?`<button class="sm" data-from="${esc(p.id)}">Buradan başla</button>`:""}</div>
        <div id="ed-${esc(p.id)}"></div></div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
   });
   return `<ul class="list">${h||'<li class="note">Henüz parça yok.</li>'}</ul><div class="row" style="margin-top:10px">${APP?`<button class="pri" id="getParts">Yeni parçaları getir</button>`:""}<button id="addPart">Elle parça ekle</button></div>`;
@@ -352,6 +352,31 @@ async function fetchParts(manual){
 }
 window.onUpdate = tag => { const u=$("#upd"); u.classList.remove("hide"); $("#updTxt").textContent="Yeni sürüm hazır ("+tag+")"; };
 window.onUpdateProgress = pct => { const t=$("#updTxt"); if(!t) return; t.textContent = pct===-2 ? "İndirilemedi, tekrar dene" : (pct>=0 ? "İndiriliyor… %"+pct : "İndiriliyor…"); if(pct>=100) t.textContent="Kurulum ekranı açılıyor…"; };
+function welcomeHtml(){
+  const days=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  return `<div class="card" style="margin-top:16px"><b>Hoş geldin</b><p class="note">Kendi ders halkan için yeni bir program kur. Ders parçaları hazır gelir; sen sadece isimleri ve ders gününü yaz.</p>
+  <label for="wTitle">Ders adı</label><input id="wTitle" value="Lem'alar Mütalaası">
+  <label for="wNames">Ders arkadaşları (her satıra bir isim, okuma sırasıyla)</label><textarea id="wNames" style="min-height:180px" placeholder="Ahmet Yılmaz&#10;Mehmet Kaya&#10;…"></textarea>
+  <div class="row"><div style="flex:1"><label for="wDay">Ders günü</label><select id="wDay">${days.map((d,i)=>`<option value="${i}" ${i===1?"selected":""}>${d}</option>`).join("")}</select></div><div style="flex:1"><label for="wTime">Saat</label><input id="wTime" value="09:00–10:00"></div></div>
+  <div class="row" style="margin-top:12px"><button class="pri" id="wStart">Başla</button></div>
+  <p class="note">Kitabın ortasından başlıyorsanız: başladıktan sonra Ayarlar → Ders parçaları'nda kaldığınız parçanın yanındaki “Buradan başla”ya bas.</p></div>
+  <details class="card"><summary>Yedeğim var, geri yüklemek istiyorum</summary>${APP?backupForm():""}<label for="imp">Ya da yedek metnini yapıştır</label><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button id="impB">Geri yükle</button></div></details>`;
+}
+function startFresh(){
+  const names=$("#wNames").value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  if(!names.length){ toast("En az bir isim yaz"); return; }
+  S=norm(null);
+  S.members=names.map(n=>({id:uid(), name:n}));
+  S.next.member=S.members[0].id;
+  S.lesson={title:$("#wTitle").value.trim()||"Lem'alar Mütalaası", day:+$("#wDay").value, time:$("#wTime").value.trim()||"09:00–10:00"};
+  save(); toast("Program kuruldu");
+  if(APP) fetchParts(true);
+}
+function startFrom(id){
+  const i=S.parts.findIndex(p=>p.id===id); if(i<0) return;
+  S.parts.forEach((p,k)=>{ if(k<i){ if(!p.done){ p.done=true; p.readBy=p.readBy||""; } } else if(!p.readDate){ p.done=false; } });
+  toast("Program bu parçadan başlayacak"); save();
+}
 function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ return {}; } }
 window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: "+msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
 window.onRestore = (json,msg)=>{
@@ -362,8 +387,9 @@ function bkText(){ const i=bkInfo(); if(!i.hasToken) return "Otomatik yedek kapa
 function backupForm(){
   const i=bkInfo();
   return `<p class="note">Veriler her değişiklikten birkaç saniye sonra GitHub'daki gizli yedek depona kendiliğinden kaydedilir. Telefon değişse de oradan geri yüklersin.</p>
+  <details><summary class="note">Kurulum nasıl yapılır?</summary><p class="note">1) github.com/new adresinde Private bir depo aç (örn. lemalar-yedek). 2) github.com/settings/personal-access-tokens/new adresinde sadece o depoya erişen, Contents izni “Read and write” olan bir token oluştur. 3) Depo adını (kullaniciadi/lemalar-yedek) ve token'ı aşağıya yaz.</p></details>
   <p class="note" id="bkStat">${esc(bkText())}</p>
-  <label for="bkRepo">Yedek deposu</label><input id="bkRepo" value="${esc(i.repo||"zakirugurbiter/lemalar-yedek")}" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label for="bkRepo">Yedek deposu</label><input id="bkRepo" value="${esc(i.repo||"")}" placeholder="kullaniciadi/lemalar-yedek" autocapitalize="off" autocorrect="off" spellcheck="false">
   <label for="bkTok">Erişim anahtarı (token)</label><input id="bkTok" type="password" placeholder="${i.hasToken?"Kayıtlı (değiştirmek için yeni anahtarı yapıştır)":"github_pat_ ile başlayan anahtarı yapıştır"}" autocapitalize="off" autocorrect="off" spellcheck="false">
   <div class="row" style="margin-top:10px"><button class="pri" id="bkSave">Kaydet ve şimdi yedekle</button><button id="bkRestore">GitHub'dan geri yükle</button></div>`;
 }
@@ -401,7 +427,7 @@ function render(){
   header();
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.t===tab));
   const v = {hafta:vHafta,aylik:vAylik,ayar:vAyar}[tab];
-  if(!S.members.length && tab!=="ayar"){ bar(""); $("#view").innerHTML = APP ? `<div class="card" style="margin-top:16px"><b>Hoş geldin</b><p class="note">Verilerini web sürümünden taşımak için: web sürümünde Ayarlar → Yedek → “Yedeği kopyala”ya bas, sonra buraya yapıştır.</p><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="impB">Geri yükle</button></div><p class="note">Ya da Ayarlar → Kişiler ve sıra bölümünden baştan başla.</p></div><div class="card"><b>GitHub yedeğinden geri yükle</b>${backupForm()}</div>` : `<p class="note" style="margin-top:20px">Önce Ayarlar → Kişiler bölümünden ders arkadaşlarını ekle.</p>`; return; }
+  if(!S.members.length && tab!=="ayar"){ bar(""); $("#view").innerHTML = welcomeHtml(); return; }
   $("#view").innerHTML = v();
   const pb=$("#partial"); if(pb) pb.onchange=()=>$("#partialBox").classList.toggle("hide",!pb.checked);
   const ca=$("#cpAll"); if(ca) ca.onclick=()=>copy(aylikText);
@@ -448,6 +474,7 @@ const UI = {
  "Parça daha sonra bildirilecek":"پارچه صوكره بیلدیریله‌جك","Bu hafta katılamayacak:":"بو هفته اشتراك ایده‌میه‌جك:","Kaldığı yerden:":"قالدیغی یردن:",
  "Not: Hastalık ya da başka bir sebeple gelemeyecek olan lütfen önceden bildirsin, dersini sıradaki arkadaşımız hazırlasın. Ders nerede kalırsa gelecek hafta oradan devam edilecek.":"نوت: خسته‌لق ویاخود باشقه بر سببله گله‌میه‌جك اولان لطفاً اولجه‌دن بیلدیرسین، درسنی صره‌ده‌كی آرقداشمز حاضرلاسین. درس نره‌ده قالیرسه گله‌جك هفته اورادن دوام ایدیله‌جك.",
  "Güncelle":"گونجللە","Uygulama sürümü":"تطبیقات نسخه‌سی","Güncellemeleri denetle":"گونجللەمه‌لری دنتله",
+ "Buradan başla":"بورادن باشلا","Başla":"باشلا","Hoş geldin":"خوش گلدیك","Program kuruldu":"پروغرام قورولدی",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -651,6 +678,8 @@ document.addEventListener("click", async e=>{
   if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
   if(b.id==="updBtn"){ $("#updTxt").textContent="İndiriliyor…"; APP.installUpdate(); return; }
   if(b.id==="chkUpd"){ toast("Denetleniyor…"); APP.checkUpdate(); return; }
+  if(b.id==="wStart") return startFresh();
+  if(d.from) return startFrom(d.from);
   if(d.mg) return mergeNext(d.mg);
   if(d.un) return unmerge(d.un);
   if(b.id==="getParts"){ toast("Parçalar getiriliyor…"); return fetchParts(true); }

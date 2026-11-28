@@ -1,7 +1,16 @@
 {
- "version": 4,
+ "version": 5,
  "note": "Lem'alar ders parçaları (risale.online sayfa numaraları). Yalnızca bölüm başlıkları ve sayfa aralıkları; metin yoktur.",
  "parts": [
+  {
+   "id": "l1",
+   "lema": "Birinci Lem'a",
+   "title": "Hz. Yûnus'un münâcâtı (tamamı)",
+   "p1": 1,
+   "p2": 3,
+   "start": "Hazret-i Yûnus ibn-i Mettâ",
+   "summary": "Sebeplerin çaresiz kaldığı yerde yalnız Müsebbibü'l-esbâba sığınmak."
+  },
   {
    "id": "l2a",
    "lema": "İkinci Lem'a",
@@ -240,6 +249,7 @@
   "Yedincisi ve mağfiret îmâsı": "یدنجیسی و مغفرت ایماسی",
   "Bir Tetimme: Birinci ve İkinci Nükte": "بر تتمه: برنجی و ایكنجی نكته",
   "İkinci Îzâh ve Hâtime": "ایكنجی ایضاح و خاتمه",
-  "Sonrakiyle birleştir": "صوكرەكیله برلشدیر"
+  "Sonrakiyle birleştir": "صوكرەكیله برلشدیر",
+  "Hz. Yûnus'un münâcâtı (tamamı)": "حضرت یونسك مناجاتی (تمامی)"
  }
 }
