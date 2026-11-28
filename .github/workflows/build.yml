@@ -3,6 +3,8 @@ name: APK oluştur
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - parcalar.json
   workflow_dispatch:
 
 permissions:
