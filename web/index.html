@@ -121,6 +121,7 @@ async function save(){
     if(ref){ try{ await ref.set(body); status(""); }catch(e){ status("Kaydedilemedi: "+(e&&e.message||e.code||e)); } }
     else { try{ localStorage.setItem("lemalar", JSON.stringify(body)); }catch(e){} }
   });
+  if(APP && S.members.length){ clearTimeout(save.bk); save.bk = setTimeout(()=>{ try{ APP.backup(JSON.stringify(S)); }catch(e){} }, 4000); }
   render();
 }
 async function init(){
@@ -296,6 +297,21 @@ function membersList(){
   <ul class="list">${S.members.map((m,i)=>`<li class="item"><span class="num">${i+1}</span><div><input data-mn="${esc(m.id)}" value="${esc(m.name)}" aria-label="İsim"><div class="acts"><button class="sm" data-mf="${esc(m.id)}">İlk o okusun</button><button class="sm" data-mu="${i}" aria-label="Yukarı taşı">↑</button><button class="sm" data-md="${i}" aria-label="Aşağı taşı">↓</button><button class="sm" data-mx="${esc(m.id)}">Sil</button></div></div><span></span></li>`).join("")}</ul>
   <div class="row" style="margin-top:10px"><input id="newM" placeholder="Yeni kişi adı" style="flex:1"><button id="addM">Ekle</button></div>`;
 }
+function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ return {}; } }
+window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: "+msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
+window.onRestore = (json,msg)=>{
+  if(!json){ toast("Geri yüklenemedi: "+msg); return; }
+  try{ const o=JSON.parse(json); if(!Array.isArray(o.members)) throw 0; S=norm(o); toast("Yedek geri yüklendi"); save(); }catch(e){ toast("Yedek okunamadı"); }
+};
+function bkText(){ const i=bkInfo(); if(!i.hasToken) return "Otomatik yedek kapalı."; if(i.error) return "Son deneme başarısız: "+i.error+(i.last?" · son başarılı yedek: "+i.last:""); return i.last ? "Son yedek: "+i.last : "Henüz yedek alınmadı."; }
+function backupForm(){
+  const i=bkInfo();
+  return `<p class="note">Veriler her değişiklikten birkaç saniye sonra GitHub'daki gizli yedek depona kendiliğinden kaydedilir. Telefon değişse de oradan geri yüklersin.</p>
+  <p class="note" id="bkStat">${esc(bkText())}</p>
+  <label for="bkRepo">Yedek deposu</label><input id="bkRepo" value="${esc(i.repo||"zakirugurbiter/lemalar-yedek")}" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <label for="bkTok">Erişim anahtarı (token)</label><input id="bkTok" type="password" placeholder="${i.hasToken?"Kayıtlı (değiştirmek için yeni anahtarı yapıştır)":"github_pat_ ile başlayan anahtarı yapıştır"}" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <div class="row" style="margin-top:10px"><button class="pri" id="bkSave">Kaydet ve şimdi yedekle</button><button id="bkRestore">GitHub'dan geri yükle</button></div>`;
+}
 function reminderForm(){
   let r={on:true,day:6,time:"20:00"}; try{ r=Object.assign(r, JSON.parse(localStorage.getItem("reminder")||"{}")); }catch(e){}
   const days=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
@@ -317,6 +333,7 @@ function vAyar(){
   <label for="ld">Ders günü</label><select id="ld">${days.map((d,i)=>`<option value="${i}" ${S.lesson.day==i?"selected":""}>${d}</option>`).join("")}</select>
   <label for="lh">Saat</label><input id="lh" value="${esc(S.lesson.time)}"><div class="row" style="margin-top:10px"><button class="pri" id="saveL">Kaydet</button></div>`)+
   (APP?sec("hatir","Haftalık hatırlatma", reminderForm()):"")+
+  (APP?sec("bk","Otomatik yedek (GitHub)", backupForm()):"")+
   sec("ota","Osmanlıca yazılışlar", otaEditor())+
   sec("yedek","Yedek", `<p class="note">Veriler buluta kaydediliyor. Ek güvence için yedeği kopyalayıp bir yere saklayabilirsin.</p>
   <div class="row"><button id="exp">Yedeği kopyala</button></div><label for="imp">Yedekten geri yükle</label><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button id="impB">Geri yükle</button></div>`);
@@ -328,7 +345,7 @@ function render(){
   header();
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.t===tab));
   const v = {hafta:vHafta,aylik:vAylik,ayar:vAyar}[tab];
-  if(!S.members.length && tab!=="ayar"){ bar(""); $("#view").innerHTML = APP ? `<div class="card" style="margin-top:16px"><b>Hoş geldin</b><p class="note">Verilerini web sürümünden taşımak için: web sürümünde Ayarlar → Yedek → “Yedeği kopyala”ya bas, sonra buraya yapıştır.</p><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="impB">Geri yükle</button></div><p class="note">Ya da Ayarlar → Kişiler ve sıra bölümünden baştan başla.</p></div>` : `<p class="note" style="margin-top:20px">Önce Ayarlar → Kişiler bölümünden ders arkadaşlarını ekle.</p>`; return; }
+  if(!S.members.length && tab!=="ayar"){ bar(""); $("#view").innerHTML = APP ? `<div class="card" style="margin-top:16px"><b>Hoş geldin</b><p class="note">Verilerini web sürümünden taşımak için: web sürümünde Ayarlar → Yedek → “Yedeği kopyala”ya bas, sonra buraya yapıştır.</p><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button class="pri" id="impB">Geri yükle</button></div><p class="note">Ya da Ayarlar → Kişiler ve sıra bölümünden baştan başla.</p></div><div class="card"><b>GitHub yedeğinden geri yükle</b>${backupForm()}</div>` : `<p class="note" style="margin-top:20px">Önce Ayarlar → Kişiler bölümünden ders arkadaşlarını ekle.</p>`; return; }
   $("#view").innerHTML = v();
   const pb=$("#partial"); if(pb) pb.onchange=()=>$("#partialBox").classList.toggle("hide",!pb.checked);
   const ca=$("#cpAll"); if(ca) ca.onclick=()=>copy(aylikText);
@@ -574,6 +591,8 @@ document.addEventListener("click", async e=>{
   if(b.id==="rkBtn") return setRika(!rika);
   if(b.id==="waApp") return APP.shareText(message(weekPlan(), nextMonday()));
   if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
+  if(b.id==="bkSave"){ APP.setBackupConfig($("#bkRepo").value, $("#bkTok").value); if(!S.members.length){ toast("Kaydedildi. Veri olmadığı için yedek alınmadı."); return; } APP.backup(JSON.stringify(S)); toast("Yedekleniyor…"); return; }
+  if(b.id==="bkRestore"){ APP.setBackupConfig($("#bkRepo").value, $("#bkTok").value); APP.restore(); toast("Yedek getiriliyor…"); return; }
   if(b.id==="saveRem"){ const r={on:$("#remOn").checked, day:+$("#remD").value, time:$("#remT").value||"20:00"}; try{ localStorage.setItem("reminder", JSON.stringify(r)); }catch(e){} const [hh,mm]=r.time.split(":").map(Number); APP.setReminder(r.on, r.day, hh, mm); toast("Kaydedildi"); return; }
   if(b.id==="imgBtn") return showImage(weekPlan(), nextMonday());
   if(d.wimg){ const w=aylikWeeks[+d.wimg]; if(w) return showImage(w.items, w.d); return; }

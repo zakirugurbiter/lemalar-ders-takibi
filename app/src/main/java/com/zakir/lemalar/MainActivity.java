@@ -7,6 +7,7 @@ import android.content.ClipboardManager;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
@@ -26,7 +27,17 @@ import android.widget.Toast;
 import androidx.core.content.FileProvider;
 import androidx.webkit.WebViewAssetLoader;
 
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 
@@ -60,7 +71,7 @@ public class MainActivity extends Activity {
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
         ws.setAllowFileAccess(false);
-        web.addJavascriptInterface(new Bridge(this), "Android");
+        web.addJavascriptInterface(new Bridge(this, web), "Android");
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
 
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -77,7 +88,99 @@ public class MainActivity extends Activity {
 
     static class Bridge {
         private final Activity act;
-        Bridge(Activity a) { act = a; }
+        private final WebView web;
+        private final Object lock = new Object();
+        Bridge(Activity a, WebView w) { act = a; web = w; }
+
+        private SharedPreferences prefs() { return act.getSharedPreferences("backup", 0); }
+
+        /* ---- Automatic backup to a private GitHub repository ---- */
+        @JavascriptInterface
+        public void setBackupConfig(String repo, String token) {
+            SharedPreferences.Editor e = prefs().edit().putString("repo", repo.trim());
+            if (token != null && !token.trim().isEmpty()) e.putString("token", token.trim());
+            e.apply();
+        }
+
+        @JavascriptInterface
+        public String getBackupInfo() {
+            SharedPreferences p = prefs();
+            try {
+                return new JSONObject()
+                        .put("repo", p.getString("repo", ""))
+                        .put("hasToken", !p.getString("token", "").isEmpty())
+                        .put("last", p.getString("last", ""))
+                        .put("error", p.getString("error", "")).toString();
+            } catch (Exception e) { return "{}"; }
+        }
+
+        @JavascriptInterface
+        public void backup(String json) {
+            final String repo = prefs().getString("repo", ""), token = prefs().getString("token", "");
+            if (repo.isEmpty() || token.isEmpty()) return;
+            new Thread(() -> {
+                synchronized (lock) {
+                    try {
+                        String api = "https://api.github.com/repos/" + repo + "/contents/yedek.json";
+                        String sha = null;
+                        HttpURLConnection g = open(api, "GET", token);
+                        if (g.getResponseCode() == 200) sha = new JSONObject(read(g.getInputStream())).optString("sha", null);
+                        g.disconnect();
+                        JSONObject body = new JSONObject()
+                                .put("message", "Otomatik yedek " + now())
+                                .put("content", Base64.encodeToString(json.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP));
+                        if (sha != null) body.put("sha", sha);
+                        HttpURLConnection pu = open(api, "PUT", token);
+                        pu.setDoOutput(true);
+                        pu.getOutputStream().write(body.toString().getBytes(StandardCharsets.UTF_8));
+                        int code = pu.getResponseCode();
+                        pu.disconnect();
+                        if (code == 200 || code == 201) {
+                            prefs().edit().putString("last", now()).putString("error", "").apply();
+                            js("window.onBackup&&window.onBackup(true,'')");
+                        } else fail("GitHub " + code);
+                    } catch (Exception e) { fail("Bağlantı yok"); }
+                }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public void restore() {
+            final String repo = prefs().getString("repo", ""), token = prefs().getString("token", "");
+            new Thread(() -> {
+                try {
+                    HttpURLConnection g = open("https://api.github.com/repos/" + repo + "/contents/yedek.json", "GET", token);
+                    int code = g.getResponseCode();
+                    if (code != 200) { g.disconnect(); js("window.onRestore&&window.onRestore(null," + JSONObject.quote("GitHub " + code) + ")"); return; }
+                    String c = new JSONObject(read(g.getInputStream())).getString("content");
+                    g.disconnect();
+                    String data = new String(Base64.decode(c, Base64.DEFAULT), StandardCharsets.UTF_8);
+                    js("window.onRestore&&window.onRestore(" + JSONObject.quote(data) + ",'')");
+                } catch (Exception e) { js("window.onRestore&&window.onRestore(null,'Bağlantı yok')"); }
+            }).start();
+        }
+
+        private void fail(String m) {
+            prefs().edit().putString("error", m).apply();
+            js("window.onBackup&&window.onBackup(false," + JSONObject.quote(m) + ")");
+        }
+        private void js(String code) { act.runOnUiThread(() -> web.evaluateJavascript(code, null)); }
+        private static String now() { return new SimpleDateFormat("dd.MM.yyyy HH:mm", new Locale("tr")).format(new Date()); }
+        private static HttpURLConnection open(String url, String method, String token) throws Exception {
+            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            c.setRequestMethod(method);
+            c.setConnectTimeout(15000); c.setReadTimeout(20000);
+            c.setRequestProperty("Authorization", "Bearer " + token);
+            c.setRequestProperty("Accept", "application/vnd.github+json");
+            c.setRequestProperty("X-GitHub-Api-Version", "2022-11-28");
+            c.setRequestProperty("Content-Type", "application/json");
+            return c;
+        }
+        private static String read(InputStream in) throws Exception {
+            ByteArrayOutputStream b = new ByteArrayOutputStream(); byte[] buf = new byte[8192]; int n;
+            while ((n = in.read(buf)) > 0) b.write(buf, 0, n);
+            return b.toString("UTF-8");
+        }
 
         @JavascriptInterface
         public void shareText(String text) {
