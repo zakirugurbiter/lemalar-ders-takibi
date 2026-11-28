@@ -331,7 +331,7 @@ function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ retur
 window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: "+msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
 window.onRestore = (json,msg)=>{
   if(!json){ toast("Geri yüklenemedi: "+msg); return; }
-  try{ const o=JSON.parse(json); if(!Array.isArray(o.members)) throw 0; S=norm(o); toast("Yedek geri yüklendi"); save(); }catch(e){ toast("Yedek okunamadı"); }
+  try{ const o=JSON.parse(json); if(!Array.isArray(o.members)) throw 0; S=norm(o); toast("Yedek geri yüklendi"); save(); setTimeout(()=>fetchParts(false), 1500); }catch(e){ toast("Yedek okunamadı"); }
 };
 function bkText(){ const i=bkInfo(); if(!i.hasToken) return "Otomatik yedek kapalı."; if(i.error) return "Son deneme başarısız: "+i.error+(i.last?" · son başarılı yedek: "+i.last:""); return i.last ? "Son yedek: "+i.last : "Henüz yedek alınmadı."; }
 function backupForm(){
