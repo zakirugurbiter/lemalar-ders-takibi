@@ -268,10 +268,15 @@ function saveResult(k, all){
     const p = S.parts.find(x=>x.id===items[k].p.id);
     if(partial){ p.resume = resume || "bir kısmı okundu"; read.push({ name: items[k].m.name, title: p.lema+" · "+p.title+" (yarım)" }); }
   }
+  /* Next week's order: those the lesson did not reach (they keep the parts they prepared),
+     then those absent today, then today's readers - each group keeping its own order. */
   const readers = items.slice(0,upto).map(it=>it.m.id);
-  S.owed = S.owed.filter(id=>!readers.includes(id)).concat(S.absent.filter(id=>!S.owed.includes(id)));
-  if(all){ const ix = S.members.findIndex(m=>m.id===items[k].m.id); S.next.member = S.members[(ix+1)%S.members.length].id; }
-  else S.next.member = items[k].m.id;
+  const unread = items.slice(upto).map(it=>it.m.id);
+  const absent = S.members.map(m=>m.id).filter(id=>S.absent.includes(id));
+  const order = [...unread, ...absent, ...readers];
+  S.members.forEach(m=>{ if(!order.includes(m.id)) order.push(m.id); });
+  S.members = order.map(id=>mById(id)).filter(Boolean);
+  S.next.member = S.members[0].id; S.owed = [];
   S.history.push({ date, read, absent: S.absent.map(id=>mById(id)?.name).filter(Boolean) });
   S.absent = []; finishing = false;
   toast("Kaydedildi. Gelecek hafta "+(all?"sıradaki parçadan":"“"+(items[k].p?items[k].p.title:"")+"” parçasından")+" başlanacak."); window.scrollTo(0,0); save();
