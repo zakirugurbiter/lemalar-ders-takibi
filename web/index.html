@@ -204,7 +204,7 @@ function itemsHtml(items, opt={}){
       (opt.fin?`<div class="acts"><button class="sm pri" data-fin="${i}">Burada kaldık</button></div>`:"")+
       (opt.abs && p && p.start?`<div class="snip">“${esc(p.start)}…”</div>`:"")+
       (opt.abs && p && !p.tbd?`<div class="acts">${APP?`<button class="sm pri" data-app="${esc(p.id)}">Uygulamada aç</button>`:""}<a class="btn sm" href="${esc(textUrl(p,"osmanlica"))}" target="_blank" rel="noopener">Osmanlıca</a><a class="btn sm" href="${esc(textUrl(p,"latince"))}" target="_blank" rel="noopener">Latin</a></div>`:"")+
-      (opt.abs?`<div class="acts"><button class="sm" data-ab="${esc(it.m.id)}">Gelemeyecek</button>${p&&nextOpen(p)?`<button class="sm" data-mg="${esc(p.id)}">Sonrakiyle birleştir</button>`:""}${p&&p.mergedFrom&&p.mergedFrom.length?`<button class="sm" data-un="${esc(p.id)}">Ayır</button>`:""}</div>`:"")+
+      (opt.abs?`<div class="acts"><select class="sm possel" data-pos="${esc(it.m.id)}" aria-label="Sıra" style="width:auto;min-height:36px;padding:4px 8px">${items.map((_,j)=>`<option value="${j}" ${j===i?"selected":""}>${j+1}. sıra</option>`).join("")}</select><button class="sm" data-ab="${esc(it.m.id)}">Gelemeyecek</button>${p&&nextOpen(p)?`<button class="sm" data-mg="${esc(p.id)}">Sonrakiyle birleştir</button>`:""}${p&&p.mergedFrom&&p.mergedFrom.length?`<button class="sm" data-un="${esc(p.id)}">Ayır</button>`:""}</div>`:"")+
       `</div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
   });
   return `<ul class="list">${h}</ul>`;
@@ -531,6 +531,7 @@ const UI = {
  "Hepsi okundu":"هپسی اوقوندی","Bu parçanın bir kısmı okundu":"بو پارچه‌نك بر قسمی اوقوندی",
  "Okunamayan ilk parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır; gelecek hafta tam o parçadan ve o kişiden başlanır.":"اوقونامایان ایلك پارچه‌نك آلتنده‌كی «بوراده قالدق» دوگمه‌سنه باص. اوندن اولكیلر اوقونمش صاییلیر؛ گله‌جك هفته تام او پارچه‌دن و او كیمسه‌دن باشلانیر.",
  "Konu ayarı":"موضوع آیاری","◀ Bir konu geri":"◀ بر موضوع گری","Bir konu ileri ▶":"بر موضوع ایلری ▶","Şu konudan başla":"شو موضوعدن باشلا","Son dersi geri al":"صوك درسی گری آل","Kişiler ve sıraları değişmez, sadece konular kayar.":"كیمسه‌لر و صره‌لری دگیشمز، یالكز موضوعلر قایار.","Son ders geri alındı":"صوك درس گری آلیندی",
+ "# sıra":"# صره",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -839,6 +840,14 @@ document.addEventListener("click", async e=>{
 document.addEventListener("toggle", e=>{ const k=e.target.dataset&&e.target.dataset.k; if(!k) return; if(e.target.open) openSet.add(k); else openSet.delete(k); }, true);
 document.addEventListener("change", e=>{
   const t=e.target;
+  if(t.dataset && t.dataset.pos){
+    /* Move one person to another place in this week's list; the topics stay where they are. */
+    const week = weekPlan().map(it=>it.m.id), id=t.dataset.pos, to=+t.value;
+    const order = week.filter(x=>x!==id); order.splice(to,0,id);
+    S.members.forEach(m=>{ if(!order.includes(m.id)) order.push(m.id); });
+    S.members = order.map(x=>mById(x)).filter(Boolean); S.next.member = S.members[0].id; S.owed = [];
+    toast(mById(id).name+" "+(to+1)+". sıraya alındı"); save(); return;
+  }
   if(t.id==="fontIn" && t.files && t.files[0]){ importFont(t.files[0]); return; }
   if(t.dataset.mn){ const m=mById(t.dataset.mn); const v=t.value.trim(); if(m && v && v!==m.name){ m.name=v; save(); } }
 });
