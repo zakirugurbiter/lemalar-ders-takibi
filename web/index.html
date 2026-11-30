@@ -237,9 +237,10 @@ function vHafta(){
   const items = weekPlan(), date = nextMonday();
   if(finishing){
     bar(`<button id="cancelFin">Vazgeç</button>`);
-    return `<h2>Ders nerede kaldı?</h2><p class="note">En son okunan parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır, gelecek hafta sıradaki kişiden devam edilir.</p>
-    <div class="card"><label class="chk"><input type="checkbox" id="partial"> Son parça yarıda kaldı</label>
-    <div id="partialBox" class="hide"><input id="resume" placeholder="Nerede kaldınız? örn. s. 7, “Ama gelecek günler ise”"></div></div>
+    return `<h2>Ders nerede kaldı?</h2><p class="note">Okunamayan ilk parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır; gelecek hafta tam o parçadan ve o kişiden başlanır.</p>
+    <div class="card"><label class="chk"><input type="checkbox" id="partial"> Bu parçanın bir kısmı okundu</label>
+    <div id="partialBox" class="hide"><input id="resume" placeholder="Nerede kaldınız? örn. s. 7, “Ama gelecek günler ise”"></div>
+    <div class="row" style="margin-top:10px"><button class="pri" id="allRead">Hepsi okundu</button></div></div>
     ${itemsHtml(items,{fin:true})}`;
   }
   const msg = message(items, date);
@@ -251,26 +252,29 @@ function vHafta(){
   ${rika?"":`<details class="card"><summary>Mesajı gör ya da kopyala</summary><pre>${esc(msg)}</pre><button id="cpBtn">Kopyala</button></details>`}
   <details class="card"><summary>Geçmiş dersler</summary>${historyHtml()}</details>`;
 }
-function saveResult(k){
-  const items = weekPlan();
-  const partial = $("#partial").checked, resume = $("#resume").value.trim();
+function saveResult(k, all){
+  const items = weekPlan(); if(!items.length) return;
+  if(all) k = items.length-1;
+  const partial = !all && $("#partial").checked, resume = $("#resume").value.trim();
   const date = iso(nextMonday(Date.now()-86400000*6));
-  const read = [];
-  items.slice(0,k+1).forEach((it,i)=>{
+  const read = [], upto = all ? k+1 : k;
+  items.slice(0,upto).forEach(it=>{
     if(!it.p) return;
     const p = S.parts.find(x=>x.id===it.p.id);
-    const last = i===k;
-    if(last && partial){ p.resume = resume || "yarıda kaldı"; }
-    else { p.done = true; p.readBy = it.m.name; p.readDate = date; delete p.resume; }
-    read.push({ name: it.m.name, title: p.lema+" · "+p.title+(last&&partial?" (yarım)":"") });
+    p.done = true; p.readBy = it.m.name; p.readDate = date; delete p.resume;
+    read.push({ name: it.m.name, title: p.lema+" · "+p.title });
   });
-  const readers = items.slice(0,k+1).map(it=>it.m.id);
+  if(!all && items[k].p){
+    const p = S.parts.find(x=>x.id===items[k].p.id);
+    if(partial){ p.resume = resume || "bir kısmı okundu"; read.push({ name: items[k].m.name, title: p.lema+" · "+p.title+" (yarım)" }); }
+  }
+  const readers = items.slice(0,upto).map(it=>it.m.id);
   S.owed = S.owed.filter(id=>!readers.includes(id)).concat(S.absent.filter(id=>!S.owed.includes(id)));
-  const ix = S.members.findIndex(m=>m.id===items[k].m.id);
-  S.next.member = partial ? items[k].m.id : S.members[(ix+1)%S.members.length].id;
+  if(all){ const ix = S.members.findIndex(m=>m.id===items[k].m.id); S.next.member = S.members[(ix+1)%S.members.length].id; }
+  else S.next.member = items[k].m.id;
   S.history.push({ date, read, absent: S.absent.map(id=>mById(id)?.name).filter(Boolean) });
   S.absent = []; finishing = false;
-  toast("Kaydedildi. Gelecek haftanın listesi hazır."); window.scrollTo(0,0); save();
+  toast("Kaydedildi. Gelecek hafta "+(all?"sıradaki parçadan":"“"+(items[k].p?items[k].p.title:"")+"” parçasından")+" başlanacak."); window.scrollTo(0,0); save();
 }
 function vAylik(){
   bar("");
@@ -301,7 +305,7 @@ function partsList(){
   S.parts.forEach((p,i)=>{
     if(p.lema!==lema){ lema=p.lema; h+=`<li class="lema">${esc(lema)}</li>`; }
     h+=`<li class="item"><span class="num">${i+1}</span><div><div class="what">${esc(p.title)}</div>`+
-      `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button>${!p.readDate?`<button class="sm" data-from="${esc(p.id)}">Buradan başla</button>`:""}</div>
+      `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button><button class="sm" data-from="${esc(p.id)}">Buradan başla</button></div>
        <div id="ed-${esc(p.id)}"></div></div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
   });
   return `<ul class="list">${h||'<li class="note">Henüz parça yok.</li>'}</ul><div class="row" style="margin-top:10px">${APP?`<button class="pri" id="getParts">Yeni parçaları getir</button>`:""}<button id="addPart">Elle parça ekle</button></div>`;
@@ -381,7 +385,7 @@ function startFresh(){
 }
 function startFrom(id){
   const i=S.parts.findIndex(p=>p.id===id); if(i<0) return;
-  S.parts.forEach((p,k)=>{ if(k<i){ if(!p.done){ p.done=true; p.readBy=p.readBy||""; } } else if(!p.readDate){ p.done=false; } });
+  S.parts.forEach((p,k)=>{ if(k<i){ if(!p.done){ p.done=true; p.readBy=p.readBy||""; } } else { p.done=false; delete p.readBy; delete p.readDate; } });
   toast("Program bu parçadan başlayacak"); save();
 }
 function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ return {}; } }
@@ -490,6 +494,8 @@ const UI = {
  "Uygulamada aç":"تطبیقاتده آچ","Risale-i Nur uygulaması açılıyor…":"رسالهٔ نور تطبیقاتی آچیلیور…",
  "Lem'alar":"لمعالر","Sözler":"سوزلر","Mektûbât":"مكتوبات","Şuâlar":"شعاعلر","İşârâtü'l-İ'câz":"اشارات الاعجاز","Mesnevî-i Nûriye":"مثنوی نوریه","Muhâkemât":"محاكمات","Asâ-yı Mûsâ":"عصای موسی","Zülfikār":"ذوالفقار","Tılsımlar":"طلسملر","Sirâcü'n-Nûr":"سراج النور","Sikke-i Tasdîk-i Gaybî":"سكهٔ تصدیق غیبی","Gençlik Rehberi":"گنجلك رهبری","Hanımlar Rehberi":"خانملر رهبری","Beş Risâle":"بش رساله","Barla Lâhikası":"بارله لاحقه‌سی","Kastamonu Lâhikası":"قسطمونی لاحقه‌سی","Seçme Lâhikalar":"سچمه لاحقه‌لر",
  "Rıka yazı tipi":"رقعه یازی تیپی","Varsayılana dön":"وارسایلانه دون","eKalem.zip ya da .ttf dosyası seç":"eKalem.zip یاخود .ttf دوسیه‌سی سچ",
+ "Hepsi okundu":"هپسی اوقوندی","Bu parçanın bir kısmı okundu":"بو پارچه‌نك بر قسمی اوقوندی",
+ "Okunamayan ilk parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır; gelecek hafta tam o parçadan ve o kişiden başlanır.":"اوقونامایان ایلك پارچه‌نك آلتنده‌كی «بوراده قالدق» دوگمه‌سنه باص. اوندن اولكیلر اوقونمش صاییلیر؛ گله‌جك هفته تام او پارچه‌دن و او كیمسه‌دن باشلانیر.",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -757,7 +763,8 @@ document.addEventListener("click", async e=>{
   if(b.id==="imgBtn") return showImage(weekPlan(), nextMonday());
   if(d.wimg){ const w=aylikWeeks[+d.wimg]; if(w) return showImage(w.items, w.d); return; }
   if(b.id==="saveOta"){ S.ota=Object.assign({},S.ota||{}); document.querySelectorAll(".otaIn").forEach(i=>{ const v=i.value.trim(); if(v) S.ota[i.dataset.ok]=v; else delete S.ota[i.dataset.ok]; }); toast("Kaydedildi"); return save(); }
-  if(d.fin) return saveResult(+d.fin);
+  if(d.fin) return saveResult(+d.fin, false);
+  if(b.id==="allRead") return saveResult(0, true);
   if(b.id==="finBtn"){ finishing=true; window.scrollTo(0,0); render(); return; }
   if(b.id==="cancelFin"){ finishing=false; render(); return; }
   if(d.ab){ if(!S.absent.includes(d.ab)) S.absent.push(d.ab); return save(); }
