@@ -246,14 +246,22 @@ function vHafta(){
   const msg = message(items, date);
   bar((rika?`<button class="wa" id="imgBtn">Resim olarak paylaş</button>`:(APP?`<button class="wa" id="waApp">WhatsApp'ta paylaş</button>`:`<a class="btn wa" href="${esc(waLink(msg))}" target="_blank" rel="noopener">WhatsApp'ta paylaş</a>`))+`<button class="pri" id="finBtn">Ders bitti</button>`);
   const abs = S.absent.map(mById).filter(Boolean);
+  const open = S.parts.map((p,i)=>({p,i})).filter(x=>!x.p.tbd);
+  const fo = firstOpen();
+  const ctl = `<div class="card"><b>Konu ayarı</b><p class="note">Kişiler ve sıraları değişmez, sadece konular kayar.</p>
+    <div class="row"><button class="sm" id="topicBack" ${S.parts.some(p=>p.done)?"":"disabled"}>◀ Bir konu geri</button><button class="sm" id="topicFwd" ${fo>=0?"":"disabled"}>Bir konu ileri ▶</button></div>
+    <label for="topicSel">Şu konudan başla</label><select id="topicSel">${open.map(x=>`<option value="${esc(x.p.id)}" ${x.i===fo?"selected":""}>${esc(x.p.lema+" · "+x.p.title+(x.p.p1?" (s. "+x.p.p1+(x.p.p2&&x.p.p2!==x.p.p1?"–"+x.p.p2:"")+")":""))}</option>`).join("")}</select>
+    <div class="row" style="margin-top:8px"><button class="sm pri" id="topicGo">Buradan başla</button>${S.lastSnap?`<button class="sm" id="undoLesson">Son dersi geri al</button>`:""}</div></div>`;
   return `<h2>${esc(fmtDate(date))}</h2>
   ${itemsHtml(items,{abs:true})}
+  ${ctl}
   ${abs.length?`<div class="card"><b>Bu hafta gelemeyecek</b>${abs.map(m=>`<div class="row" style="justify-content:space-between;margin-top:8px"><span>${esc(m.name)}</span><button class="sm" data-back="${esc(m.id)}">Geri al</button></div>`).join("")}<p class="note">Geldiği ilk hafta sırası öne alınır.</p></div>`:""}
   ${rika?"":`<details class="card"><summary>Mesajı gör ya da kopyala</summary><pre>${esc(msg)}</pre><button id="cpBtn">Kopyala</button></details>`}
   <details class="card"><summary>Geçmiş dersler</summary>${historyHtml()}</details>`;
 }
 function saveResult(k, all){
   const items = weekPlan(); if(!items.length) return;
+  S.lastSnap = { parts: clone(S.parts), members: clone(S.members), next: clone(S.next), absent: clone(S.absent), owed: clone(S.owed||[]), hist: S.history.length };
   if(all) k = items.length-1;
   const partial = !all && $("#partial").checked, resume = $("#resume").value.trim();
   const date = iso(nextMonday(Date.now()-86400000*6));
@@ -522,6 +530,7 @@ const UI = {
  "Rıka yazı tipi":"رقعه یازی تیپی","Varsayılana dön":"وارسایلانه دون","eKalem.zip ya da .ttf dosyası seç":"eKalem.zip یاخود .ttf دوسیه‌سی سچ",
  "Hepsi okundu":"هپسی اوقوندی","Bu parçanın bir kısmı okundu":"بو پارچه‌نك بر قسمی اوقوندی",
  "Okunamayan ilk parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır; gelecek hafta tam o parçadan ve o kişiden başlanır.":"اوقونامایان ایلك پارچه‌نك آلتنده‌كی «بوراده قالدق» دوگمه‌سنه باص. اوندن اولكیلر اوقونمش صاییلیر؛ گله‌جك هفته تام او پارچه‌دن و او كیمسه‌دن باشلانیر.",
+ "Konu ayarı":"موضوع آیاری","◀ Bir konu geri":"◀ بر موضوع گری","Bir konu ileri ▶":"بر موضوع ایلری ▶","Şu konudan başla":"شو موضوعدن باشلا","Son dersi geri al":"صوك درسی گری آل","Kişiler ve sıraları değişmez, sadece konular kayar.":"كیمسه‌لر و صره‌لری دگیشمز، یالكز موضوعلر قایار.","Son ders geri alındı":"صوك درس گری آلیندی",
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
@@ -771,6 +780,15 @@ document.addEventListener("click", async e=>{
   if(b.id==="updBtn"){ $("#updTxt").textContent="İndiriliyor…"; APP.installUpdate(); return; }
   if(b.id==="chkUpd"){ toast("Denetleniyor…"); APP.checkUpdate(); return; }
   if(b.id==="wStart") return startFresh();
+  if(b.id==="topicBack"){ let i=-1; S.parts.forEach((p,k)=>{ if(p.done) i=k; }); if(i<0) return; const p=S.parts[i]; p.done=false; delete p.readBy; delete p.readDate; delete p.resume; toast("Bir konu geri alındı: "+p.title); return save(); }
+  if(b.id==="topicFwd"){ const i=firstOpen(); if(i<0) return; const p=S.parts[i]; p.done=true; p.readBy=p.readBy||""; delete p.resume; toast("Bir konu ileri: "+p.title+" atlandı"); return save(); }
+  if(b.id==="topicGo"){ const id=$("#topicSel").value; if(id) startFrom(id); return; }
+  if(b.id==="undoLesson"){
+    if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Emin misin? Tekrar bas"; return; }
+    const z=S.lastSnap; if(!z) return;
+    S.parts=z.parts; S.members=z.members; S.next=z.next; S.absent=z.absent; S.owed=z.owed; S.history=S.history.slice(0,z.hist); delete S.lastSnap;
+    toast("Son ders geri alındı"); return save();
+  }
   if(b.id==="fontReset"){ try{ localStorage.removeItem("rikaFont"); }catch(e){} applyUserFont(); toast("Varsayılan hatta dönüldü"); render(); return; }
   if(b.id==="swWork"){
     const nw=$("#nWork").value; if(nw===S.work){ toast("Zaten bu eser seçili"); return; }
