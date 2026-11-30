@@ -90,7 +90,7 @@ html.rika .snip,html.rika .note{font-size:18px}
   <button data-t="ayar">Ayarlar</button>
 </nav>
 <div id="status" class="warnbox hide"></div>
-<div id="upd" class="card hide" style="border:2px solid var(--gold)"><div class="row" style="justify-content:space-between"><span id="updTxt">Yeni sürüm hazır</span><button class="pri sm" id="updBtn">Güncelle</button></div></div>
+<div id="upd" class="card hide" style="border:2px solid var(--gold)"><div class="row" style="justify-content:space-between"><span id="updTxt">Yeni sürüm hazır</span><button class="pri sm" id="updBtn">İndir ve güncelle</button></div></div>
 <main id="view"></main>
 </div>
 <div class="bar hide" id="bar"><div class="row" id="barRow"></div></div>
@@ -367,7 +367,14 @@ function mergeParts(remote){
   const local = S.parts, byId = new Map(local.map(p=>[p.id,p]));
   const lemas = new Set(remote.parts.map(r=>r.lema));
   const removed = new Set(S.removed||[]);
-  const merged = remote.parts.filter(r=>!removed.has(r.id)).map(r=>{
+  const exp = S.expanded || {};
+  const merged0 = [];
+  remote.parts.filter(r=>!removed.has(r.id)).forEach(r=>{
+    if(exp[r.id]){ exp[r.id].forEach(id=>{ const l=byId.get(id); if(l) merged0.push(l); }); return; }
+    merged0.push(r);
+  });
+  const merged = merged0.map(r=>{
+    if(r.__local || (exp && Object.values(exp).some(a=>a.includes(r.id)))) return r;
     const l = byId.get(r.id);
     if(l && (l.done || l.custom)) return l;
     const n = Object.assign({}, l||{}, { id:r.id, lema:r.lema, title:r.title, p1:r.p1, p2:r.p2, start:r.start||"", summary:r.summary||"", done:false }); if(r.slug) n.slug=r.slug; if(r.sec) n.sec=true; else delete n.sec; if(r.work) n.work=r.work;
@@ -421,6 +428,88 @@ function startFrom(id){
   const i=S.parts.findIndex(p=>p.id===id); if(i<0) return;
   S.parts.forEach((p,k)=>{ if(k<i){ if(!p.done){ p.done=true; p.readBy=p.readBy||""; } } else { p.done=false; delete p.readBy; delete p.readDate; } });
   toast("Program bu parçadan başlayacak"); save();
+}
+/* ---- Split a whole section ("Tamamı") into lesson parts from risale.online's paragraphs ---- */
+const cbs = {}; window.__cb = (id,res)=>{ const f=cbs[id]; delete cbs[id]; if(f) f(res); };
+const callJ = (fn,...a) => new Promise(res=>{ const id=uid(); cbs[id]=res; try{ APP[fn](id,...a); }catch(e){ delete cbs[id]; res(""); } });
+const normT = t => String(t).toLocaleUpperCase("tr").replace(/[ÂÄ]/g,"A").replace(/[ÎÏ]/g,"I").replace(/[ÛÜ]/g,"U").replace(/[ĀĪŪ]/g,m=>({"Ā":"A","Ī":"I","Ū":"U"}[m])).replace(/[^A-ZÇĞİIÖŞ0-9]/g,"");
+const HEADS = "Nükte|Mes['’‘]?ele|Mesele|Nokta|Vecih|Vech|Makam|Mebhas|Sebeb|Sebep|Ricâ|Recâ|Hüccet|Sır|Esas|Asıl|Kısım|Mertebe|Mukaddime|Zeyl|Hâtime|Hatime|İşaret|Remiz|Dal|Meyve|Basamak|Maksad|Mevkıf|Mukaddeme|Def['’‘]?a|Sual|Suâl|Kelime|Hakikat|Hakîkat|Lem['’‘]?a|Söz|Mektub|Şuâ|Nota|Not|Fıkra|Hutbe|Telvih|Lemha|Tenbih|Muhakeme|Mahmil|Maddе|Madde|Ders|Hüve|Parça|Tetimme|Haşiye|Hâşiye|Hülâsa|Netice";
+const HEADRE = new RegExp("^\\s*\\[?\\s*((Birinci|İkinci|Üçüncü|Dördüncü|Beşinci|Altıncı|Yedinci|Sekizinci|Dokuzuncu|Onuncu|On|Yirmi|Otuz|Kırk|Elli|Bir)[^:.\\n]{0,28}?("+HEADS+")[^:.\\n]{0,12})\\s*[:\\].]", "i");
+const SUBRE = /^\s*(Elhâsıl|Elhasıl|El-hâsıl|Hâsıl-ı kelâm|Netice|Hülâsa|Hâtime|Zeyl|Bir Tetimme|Tetimme|Sual|Suâl|Elcevap|El-cevap|Cevap|Cevab|Eğer denilse|Eğer desen|Eğer dersen)/i;
+const CONTRE = /^\s*(Evet|Çünkü|Meselâ|Mesela|Hem|Ve hâkezâ|Demek|Yani|Fakat|Lâkin|Lakin|Ve|İşte|Öyle ise|Madem|Mâdem|Zîra|Zira|Belki)\b/i;
+const latin = t => /[A-Za-zÇĞİÖŞÜçğıöşüâîû]/.test(t);
+function splitParas(paras, sectionName, maxPages){
+  const words = t => latin(t) ? t.split(/\s+/).length : Math.ceil(t.split(/\s+/).length*0.6);
+  const pages = Math.max(1, paras[paras.length-1].s - paras[0].s + 1);
+  const total = paras.reduce((a,p)=>a+words(p.t),0), wpp = Math.max(150, total/pages), maxW = wpp*maxPages;
+  const P = paras.map(p=>{ const m = latin(p.t) && p.t.match(HEADRE); return {...p, w:words(p.t), head: m ? m[1].replace(/[\[\]]/g,"").trim() : null, type: m ? normT(m[3]).slice(0,4) : null, sub: SUBRE.test(p.t), cont: CONTRE.test(p.t)}; });
+  const TOP=/^(LEMA|SÖZ|MEKT|ŞUA|ŞUÂ)/; const prim = (P.find(p=>p.head && !TOP.test(p.type)) || {}).type;
+  P.forEach(p=>{ if(p.head && TOP.test(p.type)) p.head = null; });
+  P.forEach(p=>{ if(p.head && p.type!==prim){ p.sub = true; p.head = null; } });
+  const secs=[]; let cur=null;
+  P.forEach(p=>{ if(!cur || (p.head && cur.ps.some(x=>latin(x.t) && !x.c))){ cur={head:p.head, ps:[]}; secs.push(cur); } if(!cur.head && p.head) cur.head=p.head; cur.ps.push(p); });
+  let chunks=[];
+  secs.forEach(sec=>{
+    const sw = sec.ps.reduce((a,p)=>a+p.w,0);
+    if(sw <= maxW*1.3){ chunks.push({head:sec.head, ps:sec.ps}); return; }
+    let c=[], cw=0, k=0;
+    sec.ps.forEach(p=>{
+      if(c.length && cw >= maxW*0.55 && !p.cont && (p.sub || cw + p.w > maxW)){ chunks.push({head:sec.head, ps:c, k:k++}); c=[]; cw=0; }
+      c.push(p); cw+=p.w;
+    });
+    if(c.length) chunks.push({head:sec.head, ps:c, k:k});
+  });
+  /* very short pieces join the next one (or the previous, at the end) */
+  for(let i=0;i<chunks.length;i++){
+    const w = chunks[i].ps.reduce((a,p)=>a+p.w,0);
+    if(w < maxW*0.3 && chunks.length>1){
+      if(i<chunks.length-1){ const n=chunks[i+1]; n.ps=chunks[i].ps.concat(n.ps); n.joined=(chunks[i].head?[chunks[i].head]:[]).concat(n.joined||[]); chunks.splice(i,1); i--; }
+      else { const pv=chunks[i-1]; pv.ps=pv.ps.concat(chunks[i].ps); if(chunks[i].head) pv.joined2=(pv.joined2||[]).concat(chunks[i].head); chunks.splice(i,1); }
+    }
+  }
+  return chunks.map((c,i)=>{
+    const heads=[...(c.joined||[]), ...(c.head?[c.head]:[]), ...(c.joined2||[])].filter((h,j,a)=>a.indexOf(h)===j);
+    let title;
+    if(heads.length){ title = heads.join(" ve "); if(c.k) title += " (devamı)"; else if(c.k===0) title += " (baştan)"; }
+    else title = (sectionName||"Bölüm") + " – " + (i+1) + ". kısım";
+    const first = c.ps.find(p=>latin(p.t)) || c.ps[0];
+    return { title, p1:c.ps[0].s, p2:c.ps[c.ps.length-1].s, start: first.t.split(/\s+/).slice(0,6).join(" ") };
+  });
+}
+let expanding = false;
+async function expandSection(p){
+  const i = S.parts.findIndex(x=>x.id===p.id); if(i<0) return false;
+  const st = await callJ("sectionStart", textUrl(p,"latince")); if(!st) return false;
+  const [eser, start] = st.split("/").map(Number);
+  const nx = S.parts.slice(i+1).find(x=>x.lema!==p.lema);
+  let end = workOf().pages;
+  if(nx){ if(nx.p1) end = nx.p1; else { const s2 = await callJ("sectionStart", textUrl(nx,"latince")); if(s2) end = +s2.split("/")[1]; } }
+  if(end < start) end = start;
+  const raw = await callJ("paragraphs", eser, start, Math.min(end, start+80)); if(!raw) return false;
+  let paras = JSON.parse(raw); if(!paras.length) return false;
+  const me = normT(p.lema), you = nx ? normT(nx.lema) : null;
+  const a = paras.findIndex(q=>q.s===start && normT(q.t).includes(me)); if(a>0) paras = paras.slice(a);
+  if(you){ const b = paras.findIndex((q,j)=>j>0 && q.s===end && normT(q.t).includes(you)); if(b>0) paras = paras.slice(0,b); }
+  const chunks = splitParas(paras, p.lema, 2);
+  const base = String(p.id).replace(/[^A-Za-z0-9]/g,"_");
+  const made = chunks.map((c,n)=>({ id: base+"_"+(n+1), lema:p.lema, title:c.title, p1:c.p1, p2:c.p2, start:c.start, summary:"", done:false, work:p.work||S.work, slug:p.slug, auto:true }));
+  const cur = S.parts.findIndex(x=>x.id===p.id); if(cur<0 || S.parts[cur].done) return false;
+  S.parts.splice(cur, 1, ...made);
+  S.expanded = Object.assign({}, S.expanded||{}, {[p.id]: made.map(x=>x.id)});
+  return true;
+}
+async function ensureExpanded(){
+  if(!APP || expanding || !S || !S.members.length) return;
+  const fo = firstOpen(); if(fo<0) return;
+  const win = S.parts.slice(fo, fo + Math.max(8, S.members.length)*5).filter(p=>p.sec && !p.done);
+  if(!win.length) return;
+  expanding = true;
+  for(const p of win){
+    status(p.lema+" konulara ayrılıyor…");
+    let ok=false; try{ ok = await expandSection(p); }catch(e){}
+    if(ok) save(); else break;
+  }
+  status(""); expanding = false;
 }
 function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ return {}; } }
 window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: "+msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
@@ -480,6 +569,7 @@ function render(){
   $("#view").innerHTML = v();
   const pb=$("#partial"); if(pb) pb.onchange=()=>$("#partialBox").classList.toggle("hide",!pb.checked);
   const ca=$("#cpAll"); if(ca) ca.onclick=()=>copy(aylikText);
+  if(APP && !expanding) setTimeout(ensureExpanded, 50);
   const cb=$("#cpBtn"); if(cb) cb.onclick=()=>copy(message(weekPlan(), nextMonday()));
   $("#rkBtn").textContent = rika ? "Latin" : "رقعه";
   const TL={hafta:"Bu hafta",aylik:"Aylık plan",ayar:"Ayarlar"}; document.querySelectorAll("#tabs button").forEach(b=>b.textContent=TL[b.dataset.t]); document.querySelector("h1").textContent="Risale-i Nur Haftalık Ders Takibi";
@@ -778,7 +868,7 @@ document.addEventListener("click", async e=>{
   if(b.id==="rkBtn") return setRika(!rika);
   if(b.id==="waApp") return APP.shareText(message(weekPlan(), nextMonday()));
   if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
-  if(b.id==="updBtn"){ $("#updTxt").textContent="İndiriliyor…"; APP.installUpdate(); return; }
+  if(b.id==="updBtn"){ APP.openExternal("https://github.com/zakirugurbiter/lemalar-ders-takibi/releases/latest/download/LemalarDersi.apk"); $("#updTxt").textContent="İnen dosyayı açıp Güncelle'ye bas"; return; }
   if(b.id==="chkUpd"){ toast("Denetleniyor…"); APP.checkUpdate(); return; }
   if(b.id==="wStart") return startFresh();
   if(b.id==="topicBack"){ let i=-1; S.parts.forEach((p,k)=>{ if(p.done) i=k; }); if(i<0) return; const p=S.parts[i]; p.done=false; delete p.readBy; delete p.readDate; delete p.resume; toast("Bir konu geri alındı: "+p.title); return save(); }

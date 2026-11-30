@@ -205,39 +205,50 @@ public class MainActivity extends Activity {
             }).start();
         }
 
+        /* Updates are downloaded in the browser and installed by the user (no install permission). */
         @JavascriptInterface
-        public void installUpdate() {
-            if (Build.VERSION.SDK_INT >= 26 && !act.getPackageManager().canRequestPackageInstalls()) {
-                toast("Bir kereliğine izin ver, sonra tekrar Güncelle'ye bas");
-                act.runOnUiThread(() -> {
-                    try { act.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + act.getPackageName()))); }
-                    catch (Exception ignored) {}
-                });
-                return;
-            }
+        public void openExternal(String url) {
+            act.runOnUiThread(() -> openInBrowser(act, Uri.parse(url)));
+        }
+
+        /* ---- risale.online data for splitting a section into lesson parts ---- */
+        @JavascriptInterface
+        public void sectionStart(String id, String url) {
             new Thread(() -> {
+                String res = "";
                 try {
-                    File dir = new File(act.getCacheDir(), "update"); dir.mkdirs();
-                    File f = new File(dir, "LemalarDersi.apk");
-                    HttpURLConnection c = (HttpURLConnection) new URL(APK).openConnection();
-                    c.setInstanceFollowRedirects(true);
-                    c.setConnectTimeout(20000); c.setReadTimeout(60000);
-                    int total = c.getContentLength(); long got = 0; int last = -1;
-                    try (InputStream in = c.getInputStream(); FileOutputStream o = new FileOutputStream(f)) {
-                        byte[] buf = new byte[16384]; int n;
-                        while ((n = in.read(buf)) > 0) {
-                            o.write(buf, 0, n); got += n;
-                            int pct = total > 0 ? (int) (got * 100 / total) : -1;
-                            if (pct != last && pct % 10 == 0) { last = pct; js("window.onUpdateProgress&&window.onUpdateProgress(" + pct + ")"); }
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setConnectTimeout(15000); c.setReadTimeout(30000);
+                    String html = read(c.getInputStream()); c.disconnect();
+                    java.util.regex.Matcher m = java.util.regex.Pattern.compile("uygulama\\.risale\\.dev/oku/(\\d+)/(\\d+)").matcher(html);
+                    if (m.find()) res = m.group(1) + "/" + m.group(2);
+                } catch (Exception ignored) {}
+                js("window.__cb&&window.__cb(" + JSONObject.quote(id) + "," + JSONObject.quote(res) + ")");
+            }).start();
+        }
+
+        @JavascriptInterface
+        public void paragraphs(String id, int eser, int from, int to) {
+            new Thread(() -> {
+                org.json.JSONArray out = new org.json.JSONArray();
+                boolean ok = true;
+                try {
+                    for (int a = from; a <= to; a += 8) {
+                        int b = Math.min(to, a + 7);
+                        HttpURLConnection c = (HttpURLConnection) new URL("https://risale.online/risale-api/paragraf?eserid=" + eser + "&ilksayfa=" + a + "&sonsayfa=" + b + "&yazi=latince").openConnection();
+                        c.setConnectTimeout(15000); c.setReadTimeout(60000);
+                        org.json.JSONArray arr = new org.json.JSONArray(read(c.getInputStream())); c.disconnect();
+                        for (int i = 0; i < arr.length(); i++) {
+                            JSONObject o = arr.getJSONObject(i);
+                            String h = o.optString("latince_html", "");
+                            String t = h.replaceAll("<[^>]+>", " ").replace("&nbsp;", " ").replace("&amp;", "&").replace("&quot;", "\"").replace("&#39;", "'").replaceAll("\\s+", " ").trim();
+                            if (t.isEmpty()) continue;
+                            out.put(new JSONObject().put("s", o.optInt("sayfa")).put("t", t).put("c", h.contains("hizalama-ortali")));
                         }
                     }
-                    c.disconnect();
-                    Uri uri = FileProvider.getUriForFile(act, "com.zakir.lemalar.files", f);
-                    Intent i = new Intent(Intent.ACTION_VIEW);
-                    i.setDataAndType(uri, "application/vnd.android.package-archive");
-                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    act.runOnUiThread(() -> act.startActivity(i));
-                } catch (Exception e) { toast("Güncelleme indirilemedi"); js("window.onUpdateProgress&&window.onUpdateProgress(-2)"); }
+                } catch (Exception e) { ok = false; }
+                String res = ok ? out.toString() : "";
+                js("window.__cb&&window.__cb(" + JSONObject.quote(id) + "," + JSONObject.quote(res) + ")");
             }).start();
         }
 
