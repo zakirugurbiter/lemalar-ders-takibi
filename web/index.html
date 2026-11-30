@@ -257,6 +257,9 @@ function saveResult(k, all){
   if(all) k = items.length-1;
   const partial = !all && $("#partial").checked, resume = $("#resume").value.trim();
   const date = iso(nextMonday(Date.now()-86400000*6));
+  /* The plan as it would have been with everyone present: who was meant to read which part. */
+  const base = clone(S); base.owed = [];
+  const orig = planFrom(base, []);
   const read = [], upto = all ? k+1 : k;
   items.slice(0,upto).forEach(it=>{
     if(!it.p) return;
@@ -264,17 +267,35 @@ function saveResult(k, all){
     p.done = true; p.readBy = it.m.name; p.readDate = date; delete p.resume;
     read.push({ name: it.m.name, title: p.lema+" · "+p.title });
   });
-  if(!all && items[k].p){
+  if(!all && items[k].p && partial){
     const p = S.parts.find(x=>x.id===items[k].p.id);
-    if(partial){ p.resume = resume || "bir kısmı okundu"; read.push({ name: items[k].m.name, title: p.lema+" · "+p.title+" (yarım)" }); }
+    p.resume = resume || "bir kısmı okundu"; read.push({ name: items[k].m.name, title: p.lema+" · "+p.title+" (yarım)" });
   }
-  /* Next week's order: those the lesson did not reach (they keep the parts they prepared),
-     then those absent today, then today's readers - each group keeping its own order. */
+  /* Next week's order, decided part by part from the first unread part:
+     - an absent person whose originally planned part was not reached gets that same part back
+       (anyone it had been shifted to moves on to their own original part, so nobody else shifts);
+     - otherwise the part stays with whoever prepared it this week;
+     - then absent people whose part someone else read, then today's readers, each in their order. */
   const readers = items.slice(0,upto).map(it=>it.m.id);
-  const unread = items.slice(upto).map(it=>it.m.id);
-  const absent = S.members.map(m=>m.id).filter(id=>S.absent.includes(id));
-  const order = [...unread, ...absent, ...readers];
-  S.members.forEach(m=>{ if(!order.includes(m.id)) order.push(m.id); });
+  const absentIds = S.members.map(m=>m.id).filter(id=>S.absent.includes(id));
+  const actualOwner = new Map(items.slice(upto).filter(it=>it.p).map(it=>[it.p.id, it.m.id]));
+  const origAbsent = new Map(orig.filter(e=>e.p && absentIds.includes(e.m.id)).map(e=>[e.p.id, e.m.id]));
+  const fallback = [...items.slice(upto).map(it=>it.m.id), ...absentIds, ...readers];
+  const order = [], carry = [];
+  const take = id => { if(id && !order.includes(id)){ order.push(id); return true; } return false; };
+  let pi = S.parts.findIndex(x=>!x.done);
+  if(partial && items[k] && items[k].p){ take(items[k].m.id); pi = S.parts.findIndex(x=>x.id===items[k].p.id)+1; }
+  while(order.length < S.members.length && pi >= 0 && pi < S.parts.length){
+    const pid = S.parts[pi].id, owner = actualOwner.get(pid), ab = origAbsent.get(pid);
+    let who = null;
+    if(ab && !order.includes(ab)) who = ab;
+    else { while(carry.length && order.includes(carry[0])) carry.shift(); who = carry.length ? carry.shift() : (owner && !order.includes(owner) ? owner : fallback.find(id=>!order.includes(id))); }
+    if(owner && owner !== who && !order.includes(owner) && !readers.includes(owner)) carry.push(owner);
+    if(!take(who)) break;
+    pi++;
+  }
+  [...carry, ...fallback].forEach(take);
+  S.members.forEach(m=>take(m.id));
   S.members = order.map(id=>mById(id)).filter(Boolean);
   S.next.member = S.members[0].id; S.owed = [];
   S.history.push({ date, read, absent: S.absent.map(id=>mById(id)?.name).filter(Boolean) });
