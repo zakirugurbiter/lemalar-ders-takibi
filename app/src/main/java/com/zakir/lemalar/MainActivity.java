@@ -193,15 +193,15 @@ public class MainActivity extends Activity {
                     HttpURLConnection c = (HttpURLConnection) new URL(REL).openConnection();
                     c.setConnectTimeout(15000); c.setReadTimeout(20000);
                     c.setRequestProperty("Accept", "application/vnd.github+json");
-                    if (c.getResponseCode() != 200) { c.disconnect(); return; }
+                    if (c.getResponseCode() != 200) { c.disconnect(); js("window.onUpToDate&&window.onUpToDate(false)"); return; }
                     String tag = new JSONObject(read(c.getInputStream())).optString("tag_name", "");
                     c.disconnect();
                     long remote = Long.parseLong(tag.substring(tag.lastIndexOf('.') + 1));
                     if (remote > myCode()) {
                         js("window.onUpdate&&window.onUpdate(" + JSONObject.quote(tag) + ")");
                         Reminder.notifyUpdate(act, tag);
-                    }
-                } catch (Exception ignored) {}
+                    } else js("window.onUpToDate&&window.onUpToDate(true)");
+                } catch (Exception e) { js("window.onUpToDate&&window.onUpToDate(false)"); }
             }).start();
         }
 

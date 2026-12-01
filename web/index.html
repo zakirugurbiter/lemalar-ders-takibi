@@ -111,8 +111,12 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid = () => Math.random().toString(36).slice(2, 9);
 const clone = o => JSON.parse(JSON.stringify(o));
-function toast(t){ const e=$("#toast"); e.textContent=(rika&&typeof trStr==="function"&&trStr(t))||t; e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),2200); }
-function status(t){ const e=$("#status"); e.textContent=t||""; e.classList.toggle("hide",!t); }
+function tr(t, ...v){ const plain = () => { let i=0; return t.replace(/@/g,()=>String(v[i++]??"")); };
+  if(!rika || typeof trLoose!=="function") return plain();
+  const tpl = UI[keyOf(t)]; if(tpl){ let i=0; return ad(fill(tpl,t)).replace(/@/g,()=>trLoose(String(v[i++]??""))); }
+  return trLoose(plain()); }
+function toast(t, ...v){ const e=$("#toast"); e.textContent=tr(t, ...v); e.classList.add("on"); clearTimeout(toast.t); toast.t=setTimeout(()=>e.classList.remove("on"),2200); }
+function status(t, ...v){ const e=$("#status"); e.textContent=t?tr(t, ...v):""; e.classList.toggle("hide",!t); }
 
 function emptyState(){ return { v:1, members:[], parts:[], next:{member:null}, absent:[], owed:[], lesson:{day:1,time:"09:00–10:00",title:"Lem'alar Mütalaası"}, history:[] }; }
 function norm(s){ const e=emptyState(); s=Object.assign(e, s||{}); if(!s.work) s.work="lemalar"; s.lesson=Object.assign(emptyState().lesson, s.lesson||{}); return s; }
@@ -122,7 +126,7 @@ async function save(){
   S.updated = new Date().toISOString();
   const body = clone(S);
   saving = saving.then(async()=>{
-    if(ref){ try{ await ref.set(body); status(""); }catch(e){ status("Kaydedilemedi: "+(e&&e.message||e.code||e)); } }
+    if(ref){ try{ await ref.set(body); status(""); }catch(e){ status("Kaydedilemedi: @", (e&&e.message||e.code||e)); } }
     else { try{ localStorage.setItem("lemalar", JSON.stringify(body)); }catch(e){} }
   });
   if(APP && S.members.length){ clearTimeout(save.bk); save.bk = setTimeout(()=>{ try{ APP.backup(JSON.stringify(S)); }catch(e){} }, 4000); }
@@ -200,9 +204,9 @@ function itemsHtml(items, opt={}){
     if(p && p.lema!==lema){ lema=p.lema; h+=`<li class="lema">${esc(lema)}</li>`; }
     h+=`<li class="item"><span class="num">${i+1}</span><div><div class="who">${esc(it.m.name)}</div>`+
       (p?`<div class="what">${esc(p.title)}${p.resume?` <span class="tag w"><span>kaldığı yer:</span> <span>${esc(p.resume)}</span></span>`:""}${p.tbd?` <span class="tag w">sayfa belirlenecek</span>`:""}</div>`
-      :`<div class="snip">Parça yok. Ayarlar'dan yeni Lem'a ekle.</div>`)+
+      :`<div class="snip">Parça yok. Ayarlar'dan yeni bölüm ekle.</div>`)+
       (opt.fin?`<div class="acts"><button class="sm pri" data-fin="${i}">Burada kaldık</button></div>`:"")+
-      (opt.abs && p && p.start?`<div class="snip">“${esc(p.start)}…”</div>`:"")+
+      (opt.abs && p && p.start && !rika?`<div class="snip">“${esc(p.start)}…”</div>`:"")+
       (opt.abs && p && !p.tbd?`<div class="acts">${APP?`<button class="sm pri" data-app="${esc(p.id)}">Uygulamada aç</button>`:""}<a class="btn sm" href="${esc(textUrl(p,"osmanlica"))}" target="_blank" rel="noopener">Osmanlıca</a><a class="btn sm" href="${esc(textUrl(p,"latince"))}" target="_blank" rel="noopener">Latin</a></div>`:"")+
       (opt.abs?`<div class="acts"><select class="sm possel" data-pos="${esc(it.m.id)}" aria-label="Sıra" style="width:auto;min-height:36px;padding:4px 8px">${items.map((_,j)=>`<option value="${j}" ${j===i?"selected":""}>${j+1}. sıra</option>`).join("")}</select><button class="sm" data-ab="${esc(it.m.id)}">Gelemeyecek</button>${p&&nextOpen(p)?`<button class="sm" data-mg="${esc(p.id)}">Sonrakiyle birleştir</button>`:""}${p&&p.mergedFrom&&p.mergedFrom.length?`<button class="sm" data-un="${esc(p.id)}">Ayır</button>`:""}</div>`:"")+
       `</div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
@@ -219,7 +223,7 @@ function mergeNext(id){
   const keep=clone(a); keep.mergedFrom=(a.mergedFrom||[]).concat([{part:clone(nb), prevTitle:a.title, prevP2:a.p2}]);
   keep.title=a.title+" + "+nb.title; keep.p2=nb.p2||a.p2; keep.custom=true;
   S.parts.splice(i,2,keep); S.removed=(S.removed||[]).concat(nb.id);
-  toast("Birleştirildi, sonraki parçalar bir kişi kaydı"); save();
+  toast("Sonraki parçayla birleştirildi"); save();
 }
 function unmerge(id){
   const i=S.parts.findIndex(x=>x.id===id), a=S.parts[i]; if(!a||!a.mergedFrom||!a.mergedFrom.length) return;
@@ -308,7 +312,7 @@ function saveResult(k, all){
   S.next.member = S.members[0].id; S.owed = [];
   S.history.push({ date, read, absent: S.absent.map(id=>mById(id)?.name).filter(Boolean) });
   S.absent = []; finishing = false;
-  toast("Kaydedildi. Gelecek hafta "+(all?"sıradaki parçadan":"“"+(items[k].p?items[k].p.title:"")+"” parçasından")+" başlanacak."); window.scrollTo(0,0); save();
+  if(all) toast("Kaydedildi. Gelecek hafta sıradaki parçadan başlanacak."); else toast("Kaydedildi. Gelecek hafta “@” parçasından başlanacak.", items[k].p?items[k].p.title:""); window.scrollTo(0,0); save();
 }
 function vAylik(){
   bar("");
@@ -352,7 +356,7 @@ function splitPreview(){
 function editForm(p){
   return `<div class="card"><label>Başlık</label><input data-f="title" value="${esc(p.title)}">
   <div class="row"><div style="flex:1"><label>İlk sayfa</label><input data-f="p1" type="number" value="${esc(p.p1||"")}"></div><div style="flex:1"><label>Son sayfa</label><input data-f="p2" type="number" value="${esc(p.p2||"")}"></div></div>
-  <label>Lem'a</label><input data-f="lema" value="${esc(p.lema)}">
+  <label>Bölüm</label><input data-f="lema" value="${esc(p.lema)}">
   <label class="chk"><input type="checkbox" data-f="done" ${p.done?"checked":""}> Okundu</label>
   <div class="row"><button class="pri sm" data-sv="${esc(p.id)}">Kaydet</button><button class="sm" data-del="${esc(p.id)}">Sil</button></div></div>`;
 }
@@ -400,7 +404,9 @@ async function fetchParts(manual){
     toast("Ders parçaları güncellendi ("+S.parts.length+" parça)");
   }catch(e){ if(manual) toast("Parçalar alınamadı, internet bağlantını kontrol et"); }
 }
-window.onUpdate = tag => { const u=$("#upd"); u.classList.remove("hide"); $("#updTxt").textContent="Yeni sürüm hazır ("+tag+")"; };
+let manualUpd=false;
+window.onUpToDate = ok => { if(manualUpd) toast(ok ? "Uygulama güncel" : "Denetlenemedi, internet bağlantını kontrol et"); manualUpd=false; };
+window.onUpdate = tag => { manualUpd=false; const u=$("#upd"); u.classList.remove("hide"); $("#updTxt").textContent=tr("Yeni sürüm hazır (@)", tag); };
 window.onUpdateProgress = pct => { const t=$("#updTxt"); if(!t) return; t.textContent = pct===-2 ? "İndirilemedi, tekrar dene" : (pct>=0 ? "İndiriliyor… %"+pct : "İndiriliyor…"); if(pct>=100) t.textContent="Kurulum ekranı açılıyor…"; };
 function welcomeHtml(){
   const days=["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
@@ -498,30 +504,42 @@ async function expandSection(p){
   S.expanded = Object.assign({}, S.expanded||{}, {[p.id]: made.map(x=>x.id)});
   return true;
 }
+let expandFailed = 0; const noSplit = new Set();
 async function ensureExpanded(){
-  if(!APP || expanding || !S || !S.members.length) return;
-  const fo = firstOpen(); if(fo<0) return;
-  const win = S.parts.slice(fo, fo + Math.max(8, S.members.length)*5).filter(p=>p.sec && !p.done);
-  if(!win.length) return;
+  if(!APP || expanding || !S || !S.members.length || Date.now()-expandFailed < 60000) return;
+  /* Only as far ahead as the monthly plan looks (5 weeks), so few sections are fetched at a time. */
+  const need = S.members.length*5;
+  let i = firstOpen(), count = 0, changed = false, fails = 0;
+  if(i<0) return;
   expanding = true;
-  for(const p of win){
-    status(p.lema+" konulara ayrılıyor…");
+  while(i < S.parts.length && count < need){
+    const p = S.parts[i];
+    if(p.done){ i++; continue; }
+    if(!p.sec || noSplit.has(p.id)){ count++; i++; continue; }
+    status("@ konulara ayrılıyor…", p.lema);
     let ok=false; try{ ok = await expandSection(p); }catch(e){}
-    if(ok) save(); else break;
+    if(!ok){
+      /* One section that cannot be split stays whole; two in a row usually means no internet. */
+      noSplit.add(p.id);
+      if(++fails >= 2){ expandFailed = Date.now(); noSplit.clear(); toast("@ konulara ayrılamadı; internet gelince yeniden denenecek", p.lema); break; }
+      continue;
+    }
+    fails = 0; changed = true;
   }
   status(""); expanding = false;
+  if(changed) save();
 }
 function bkInfo(){ try{ return JSON.parse(APP.getBackupInfo()); }catch(e){ return {}; } }
-window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: "+msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
+window.onBackup = (ok,msg)=>{ if(!ok) toast("Yedeklenemedi: @", msg); const b=$("#bkStat"); if(b) b.textContent=bkText(); };
 window.onRestore = (json,msg)=>{
-  if(!json){ toast("Geri yüklenemedi: "+msg); return; }
+  if(!json){ toast("Geri yüklenemedi: @", msg); return; }
   try{ const o=JSON.parse(json); if(!Array.isArray(o.members)) throw 0; S=norm(o); toast("Yedek geri yüklendi"); save(); setTimeout(()=>fetchParts(false), 1500); }catch(e){ toast("Yedek okunamadı"); }
 };
 function bkText(){ const i=bkInfo(); if(!i.hasToken) return "Otomatik yedek kapalı."; if(i.error) return "Son deneme başarısız: "+i.error+(i.last?" · son başarılı yedek: "+i.last:""); return i.last ? "Son yedek: "+i.last : "Henüz yedek alınmadı."; }
 function backupForm(){
   const i=bkInfo();
   return `<p class="note">Veriler her değişiklikten birkaç saniye sonra GitHub'daki gizli yedek depona kendiliğinden kaydedilir. Telefon değişse de oradan geri yüklersin.</p>
-  <details><summary class="note">Kurulum nasıl yapılır?</summary><p class="note">1) github.com/new adresinde Private bir depo aç (örn. lemalar-yedek). 2) github.com/settings/personal-access-tokens/new adresinde sadece o depoya erişen, Contents izni “Read and write” olan bir token oluştur. 3) Depo adını (kullaniciadi/lemalar-yedek) ve token'ı aşağıya yaz.</p></details>
+  <details><summary class="note">Kurulum nasıl yapılır?</summary><p class="note" data-nort="1" dir="ltr">1) github.com/new adresinde Private bir depo aç (örn. lemalar-yedek). 2) github.com/settings/personal-access-tokens/new adresinde sadece o depoya erişen, Contents izni “Read and write” olan bir token oluştur. 3) Depo adını (kullaniciadi/lemalar-yedek) ve token'ı aşağıya yaz.</p></details>
   <p class="note" id="bkStat">${esc(bkText())}</p>
   <label for="bkRepo">Yedek deposu</label><input id="bkRepo" value="${esc(i.repo||"")}" placeholder="kullaniciadi/lemalar-yedek" autocapitalize="off" autocorrect="off" spellcheck="false">
   <label for="bkTok">Erişim anahtarı (token)</label><input id="bkTok" type="password" placeholder="${i.hasToken?"Kayıtlı (değiştirmek için yeni anahtarı yapıştır)":"github_pat_ ile başlayan anahtarı yapıştır"}" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -544,7 +562,7 @@ function vAyar(){
   return sec("yeni","Yeni bölüm ekle (metin yapıştır)", splitForm())+
   sec("parca","Ders parçaları", partsList())+
   sec("kisi","Kişiler ve sıra", membersList())+
-  sec("eser","Okunan eser", `<p class="note">Şu an: <b>${esc(workOf().name)}</b>. Başka bir esere geçersen ders parçaları o eserin parçalarıyla değişir; kişiler, sıra ve geçmiş kayıtlar kalır.</p>
+  sec("eser","Okunan eser", `<p class="note"><span>Şu an:</span> <b>${esc(workOf().name)}</b></p><p class="note">Başka bir esere geçersen ders parçaları o eserin parçalarıyla değişir; kişiler, sıra ve geçmiş kayıtlar kalır.</p>
   <select id="nWork">${WORKS.map(w=>`<option value="${w.id}" ${w.id===S.work?"selected":""}>${esc(w.name)}</option>`).join("")}</select>
   <div class="row" style="margin-top:10px"><button id="swWork">Bu esere geç</button></div>`)+
   sec("ders","Ders günü ve saati", `<label for="lt">Ders adı</label><input id="lt" value="${esc(S.lesson.title)}">
@@ -554,7 +572,7 @@ function vAyar(){
   (APP?sec("bk","Otomatik yedek (GitHub)", backupForm()):"")+
   sec("font","Rıka yazı tipi", fontForm())+
   sec("ota","Osmanlıca yazılışlar", otaEditor())+
-  (APP?sec("surum","Uygulama sürümü", `<p class="note">Kurulu sürüm: ${esc((()=>{ try{ return APP.getVersion(); }catch(e){ return ""; } })())}. Yeni sürüm çıkınca bildirim gelir ve en üstte “Güncelle” düğmesi görünür.</p><div class="row"><button id="chkUpd">Güncellemeleri denetle</button></div>`):"")+
+  (APP?sec("surum","Uygulama sürümü", `<p class="note"><span>Kurulu sürüm:</span> <span>${esc((()=>{ try{ return APP.getVersion(); }catch(e){ return ""; } })())}</span></p><p class="note">Yeni sürüm çıkınca bildirim gelir; en üstteki “İndir ve güncelle” düğmesine basarsın.</p><div class="row"><button id="chkUpd">Güncellemeleri denetle</button></div>`):"")+
   sec("yedek","Yedek", `<p class="note">Veriler buluta kaydediliyor. Ek güvence için yedeği kopyalayıp bir yere saklayabilirsin.</p>
   <div class="row"><button id="exp">Yedeği kopyala</button></div><label for="imp">Yedekten geri yükle</label><textarea id="imp" placeholder="Yedek metnini buraya yapıştır"></textarea><div class="row" style="margin-top:8px"><button id="impB">Geri yükle</button></div>`);
 }
@@ -565,11 +583,12 @@ function render(){
   header();
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.t===tab));
   const v = {hafta:vHafta,aylik:vAylik,ayar:vAyar}[tab];
-  if(!S.members.length && tab!=="ayar"){ bar(""); $("#view").innerHTML = welcomeHtml(); return; }
-  $("#view").innerHTML = v();
+  const welcome = !S.members.length && tab!=="ayar";
+  if(welcome){ bar(""); $("#view").innerHTML = welcomeHtml(); }
+  else $("#view").innerHTML = v();
   const pb=$("#partial"); if(pb) pb.onchange=()=>$("#partialBox").classList.toggle("hide",!pb.checked);
   const ca=$("#cpAll"); if(ca) ca.onclick=()=>copy(aylikText);
-  if(APP && !expanding) setTimeout(ensureExpanded, 50);
+  if(APP && !expanding && !welcome) setTimeout(ensureExpanded, 50);
   const cb=$("#cpBtn"); if(cb) cb.onclick=()=>copy(message(weekPlan(), nextMonday()));
   $("#rkBtn").textContent = rika ? "Latin" : "رقعه";
   const TL={hafta:"Bu hafta",aylik:"Aylık plan",ayar:"Ayarlar"}; document.querySelectorAll("#tabs button").forEach(b=>b.textContent=TL[b.dataset.t]); document.querySelector("h1").textContent="Risale-i Nur Haftalık Ders Takibi";
@@ -593,7 +612,7 @@ const UI = {
  "Gelmeyen:":"گلمه‌ین:","# parça":"# پارچه","Ders nerede kaldı?":"درس نره‌ده قالدی؟",
  "En son okunan parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır, gelecek hafta sıradaki kişiden devam edilir.":"اك صوك اوقونان پارچه‌نك آلتنده‌كی «بوراده قالدق» دوگمه‌سنه باص. اوندن اولكیلر اوقونمش صاییلیر، گله‌جك هفته صره‌ده‌كی كیمسه‌دن دوام ایدیلیر.",
  "Son parça yarıda kaldı":"صوك پارچه یاریده قالدی","Nerede kaldınız? örn. s. #, “Ama gelecek günler ise”":"نره‌ده قالدیكز؟",
- "Parça yok. Ayarlar'dan yeni Lem'a ekle.":"پارچه یوق. آیارلردن یكی لمعه اكله.","sayfa belirlenecek":"صحیفه‌سی تعیین ایدیله‌جك","kaldığı yer:":"قالدیغی یر:",
+ "Parça yok. Ayarlar'dan yeni bölüm ekle.":"پارچه یوق. آیارلردن یكی بولوم اكله.","sayfa belirlenecek":"صحیفه‌سی تعیین ایدیله‌جك","kaldığı yer:":"قالدیغی یر:",
  "Her hafta listenin tamamının okunduğu varsayılır. Ders nerede kalırsa, sonucu kaydettiğinde plan kendiliğinden kayar.":"هر هفته لیسته‌نك تمامی اوقوندیغی فرض ایدیلیر. درس نره‌ده قالیرسه، نتیجه‌یی قید ایتدیككده پلان كندیلیگندن قایار.",
  "Ayın tamamını kopyala":"آیك تمامنی قوپیاله","Bu haftayı paylaş":"بو هفته‌یی پایلاش","Plan için kişi ve parça gerekli.":"پلان ایچون كیمسه و پارچه لازم.",
  "Yeni bölüm ekle (metin yapıştır)":"یكی بولوم اكله (متن یاپیشدیر)","Yeni Lem'a ekle (metin yapıştır)":"یكی لمعه اكله (متن یاپیشدیر)","Ders parçaları":"درس پارچه‌لری","Kişiler ve sıra":"كیمسه‌لر و صره","Ders günü ve saati":"درس گونی و ساعتی","Yedek":"یدك","Osmanlıca yazılışlar":"عثمانلیجه یازیلیشلر",
@@ -617,7 +636,7 @@ const UI = {
  "Tamamı":"تمامی","Okunan eser":"اوقونان اثر","Bu esere geç":"بو اثره گچ","Hangi eseri okuyacaksınız?":"هانكی اثری اوقویاجقسكز؟",
  "Uygulamada aç":"تطبیقاتده آچ","Risale-i Nur uygulaması açılıyor…":"رسالهٔ نور تطبیقاتی آچیلیور…",
  "Lem'alar":"لمعالر","Sözler":"سوزلر","Mektûbât":"مكتوبات","Şuâlar":"شعاعلر","İşârâtü'l-İ'câz":"اشارات الاعجاز","Mesnevî-i Nûriye":"مثنوی نوریه","Muhâkemât":"محاكمات","Asâ-yı Mûsâ":"عصای موسی","Zülfikār":"ذوالفقار","Tılsımlar":"طلسملر","Sirâcü'n-Nûr":"سراج النور","Sikke-i Tasdîk-i Gaybî":"سكهٔ تصدیق غیبی","Gençlik Rehberi":"گنجلك رهبری","Hanımlar Rehberi":"خانملر رهبری","Beş Risâle":"بش رساله","Barla Lâhikası":"بارله لاحقه‌سی","Kastamonu Lâhikası":"قسطمونی لاحقه‌سی","Seçme Lâhikalar":"سچمه لاحقه‌لر",
- "Rıka yazı tipi":"رقعه یازی تیپی","Varsayılana dön":"وارسایلانه دون","eKalem.zip ya da .ttf dosyası seç":"eKalem.zip یاخود .ttf دوسیه‌سی سچ",
+ "Rıka yazı tipi":"رقعه یازی تیپی","Varsayılana dön":"وارسایلانه دون","eKalem.zip ya da .ttf dosyası seç":"یازی تیپی دوسیه‌سی سچ",
  "Hepsi okundu":"هپسی اوقوندی","Bu parçanın bir kısmı okundu":"بو پارچه‌نك بر قسمی اوقوندی",
  "Okunamayan ilk parçanın altındaki “Burada kaldık” düğmesine bas. Ondan öncekiler okundu sayılır; gelecek hafta tam o parçadan ve o kişiden başlanır.":"اوقونامایان ایلك پارچه‌نك آلتنده‌كی «بوراده قالدق» دوگمه‌سنه باص. اوندن اولكیلر اوقونمش صاییلیر؛ گله‌جك هفته تام او پارچه‌دن و او كیمسه‌دن باشلانیر.",
  "Konu ayarı":"موضوع آیاری","◀ Bir konu geri":"◀ بر موضوع گری","Bir konu ileri ▶":"بر موضوع ایلری ▶","Şu konudan başla":"شو موضوعدن باشلا","Son dersi geri al":"صوك درسی گری آل","Kişiler ve sıraları değişmez, sadece konular kayar.":"كیمسه‌لر و صره‌لری دگیشمز، یالكز موضوعلر قایار.","Son ders geri alındı":"صوك درس گری آلیندی",
@@ -625,18 +644,73 @@ const UI = {
  "Sonrakiyle birleştir":"صوكرەكیله برلشدیر","Ayır":"آییر","Osmanlıca":"عثمانلیجه","Latin":"لاتین","Birleştirildi, sonraki parçalar bir kişi kaydı":"برلشدیریلدی، صوكرەكی پارچه‌لر بر كیشی قایدی","Parçalar ayrıldı":"پارچه‌لر آیریلدی",
  "Haftalık hatırlatma":"هفته‌لق خاطرلاتمه","Hatırlatma açık":"خاطرلاتمه آچیق","Gün":"گون",
  "Seçtiğin gün ve saatte telefonuna bildirim gelir. Bildirime dokununca uygulama açılır, “WhatsApp'ta paylaş” ile listeyi gruba gönderirsin.":"سچدیگك گون و ساعتده تلفونكه بیلدیریم گلیر. بیلدیریمه طوقونونجه تطبیقات آچیلیر، «واتس‌اپده پایلاش» ایله لیسته‌یی غروپه گوندریرسك.",
- "Osmanlıca yazılışları buradan düzeltebilirsin. Boş bırakılanlar Claude ile tamamlanır.":"عثمانلیجه یازیلیشلری بورادن دوزلته‌بیلیرسك. بوش بیراقیلانلر Claude ایله تكمیل ایدیلیر."
+ "Osmanlıca yazılışları buradan düzeltebilirsin. Boş bırakılanlar otomatik yazılır (soluk görünen); beğenmediğini düzeltip kaydet.":"عثمانلیجه یازیلیشلری بورادن دوزلته‌بیلیرسك. بوش بیراقیلانلر اوتوماتیك یازیلیر؛ بگنمه‌دیگكی دوزلتوب قید ات.",
+ "Bir konu geri alındı: @":"بر موضوع گری آلیندی: @","Bir konu ileri: @ atlandı":"بر موضوع ایلری: @ آتلاندی","Sonraki parçayla birleştirildi":"صوكره‌كی پارچه ایله برلشدیریلدی","Denetleniyor…":"دنتلنیور…","Ders parçaları güncellendi (# parça)":"درس پارچه‌لری گونجللندی (# پارچه)","En az bir isim yaz":"اك آز بر اسم یاز","Eser değişti. Parçalar uygulamada otomatik gelir.":"اثر دگیشدی. پارچه‌لر تطبیقاتده اوتوماتیك گلیر.","Gelecek hafta @ ile başlar":"گله‌جك هفته @ ایله باشلار","Geri yüklenemedi: @":"گری یوكله‌نه‌مدی: @","Kaydedildi. Gelecek hafta sıradaki parçadan başlanacak.":"قید ایدیلدی. گله‌جك هفته صره‌ده‌كی پارچه‌دن باشلانه‌جق.","Kaydedildi. Gelecek hafta “@” parçasından başlanacak.":"قید ایدیلدی. گله‌جك هفته «@» پارچه‌سندن باشلانه‌جق.","Kaydedildi. Veri olmadığı için yedek alınmadı.":"قید ایدیلدی. معلومات اولمادیغی ایچون یدك آلینمادی.","Kopyalanamadı; metni basılı tutup kopyala":"قوپیالانامادی؛ متنه باصیلی طوتوب قوپیاله","Parçalar alınamadı, internet bağlantını kontrol et":"پارچه‌لر آلینه‌مدی، اینترنت باغلانتیكی كنترول ات","Parçalar getiriliyor…":"پارچه‌لر گتیریلیور…","Program bu parçadan başlayacak":"پروغرام بو پارچه‌دن باشلایه‌جق","Son ders geri alındı":"صوك درس گری آلیندی","Varsayılan hatta dönüldü":"وارسایلان خطه دونولدی","Yazı tipi okunamadı. eKalem.zip ya da .ttf dosyası seç.":"یازی تیپی اوقونامادی. باشقه بر دوسیه سچ.","Yazı tipi yüklendi: @":"یازی تیپی یوكلندی: @","Yedek geri yüklendi":"یدك گری یوكلندی","Yedek getiriliyor…":"یدك گتیریلیور…","Yedek metni okunamadı":"یدك متنی اوقونامادی","Yedek okunamadı":"یدك اوقونامادی","Yedek yüklendi":"یدك یوكلندی","Yedeklenemedi: @":"یدكلنه‌مدی: @","Yedekleniyor…":"یدكلنیور…","Zaten bu eser seçili":"ضاتاً بو اثر سچیلی","@ #. sıraya alındı":"@ #. صره‌یه آلیندی","@ konulara ayrılıyor…":"@ موضوعلره آیریلیور…","@ konulara ayrılamadı; internet gelince yeniden denenecek":"@ موضوعلره آیریلامادی؛ اینترنت گلنجه یكیدن دنه‌نه‌جك","Kaydedilemedi: @":"قید ایدیله‌مدی: @","Emin misin? Tekrar bas":"امین میسك؟ تكرار باص","Yeni sürüm hazır (@)":"یكی نسخه حاضر (@)","Yeni sürüm hazır":"یكی نسخه حاضر","İnen dosyaya dokun ve Güncelle'ye bas":"اینن دوسیه‌یه طوقون و «گونجللە»یه باص","İndir ve güncelle":"ایندیر و گونجللە","Yeni parçaları getir":"یكی پارچه‌لری گتیر","Şu an:":"شمدی:","Başka bir esere geçersen ders parçaları o eserin parçalarıyla değişir; kişiler, sıra ve geçmiş kayıtlar kalır.":"باشقه بر اثره گچرسك درس پارچه‌لری او اثرك پارچه‌لریله دگیشیر؛ كیمسه‌لر، صره و گچمش قیدلر قالیر.","Otomatik yedek (GitHub)":"اوتوماتیك یدك (گیت‌هاب)","Veriler her değişiklikten birkaç saniye sonra GitHub'daki gizli yedek depona kendiliğinden kaydedilir. Telefon değişse de oradan geri yüklersin.":"معلومات هر دگیشیكلكدن بر قاچ ثانیه صوكره گیت‌هابده‌كی گیزلی یدك دپوكه كندیلیگندن قید ایدیلیر. تلفون دگیشسه ده اورادن گری یوكلرسك.","Kurulum nasıl yapılır?":"قورولوم ناصل یاپیلیر؟","Otomatik yedek kapalı.":"اوتوماتیك یدك قاپالی.","Henüz yedek alınmadı.":"هنوز یدك آلینمادی.","Son yedek":"صوك یدك","Son deneme başarısız":"صوك تجربه موفقیتسز","son başarılı yedek":"صوك موفقیتلی یدك","Yedek deposu":"یدك دپوسی","Erişim anahtarı (token)":"ارشیم آناختاری","Kaydet ve şimdi yedekle":"قید ات و شمدی یدكله","GitHub'dan geri yükle":"گیت‌هابدن گری یوكله","Rıka modunda kullanılan hat. Varsayılan e-Kalem Düz'dür (Hayrat Vakfı'nın izniyle). İstersen başka bir yazı tipi dosyası seçebilirsin; dosya yalnızca bu telefonda kalır.":"رقعه مودنده قوللانیلان خط. وارسایلانی ای‌قلم دوزدر (خیرات وقفنك اذنیله). ایسترسك باشقه بر یازی تیپی دوسیه‌سی سچه‌بیلیرسك؛ دوسیه یالكز بو تلفونده قالیر.","Aref Ruqaa (varsayılan)":"عارف رقعه (وارسایلان)","e-Kalem Düz (varsayılan)":"ای‌قلم دوز (وارسایلان)","Kurulu sürüm:":"قورولو نسخه:","Yeni sürüm çıkınca bildirim gelir; en üstteki “İndir ve güncelle” düğmesine basarsın.":"یكی نسخه چیقنجه بیلدیریم گلیر؛ اك اوستده‌كی «ایندیر و گونجللە» دوگمه‌سنه باصارسك.","Kendi ders halkan için yeni bir program kur. Ders parçaları hazır gelir; sen sadece isimleri ve ders gününü yaz.":"كندی درس حلقه‌ك ایچون یكی بر پروغرام قور. درس پارچه‌لری حاضر گلیر؛ سن یالكز اسملری و درس گوننی یاز.","Ders arkadaşları (her satıra bir isim, okuma sırasıyla)":"درس آرقداشلری (هر صطره بر اسم، اوقوما صره‌سیله)","Kitabın ortasından başlıyorsanız: başladıktan sonra Ayarlar → Ders parçaları'nda kaldığınız parçanın yanındaki “Buradan başla”ya bas.":"كتابك اورته‌سندن باشلایورسه‌كز: باشلادقدن صوكره آیارلر ← درس پارچه‌لرنده قالدیغكز پارچه‌نك یانینده‌كی «بورادن باشلا»یه باص.","Yedeğim var, geri yüklemek istiyorum":"یدكم وار، گری یوكلمك ایستیورم","Ya da yedek metnini yapıştır":"یاخود یدك متننی یاپیشدیر","Uygulama güncel":"تطبیقات گونجل","Denetlenemedi, internet bağlantını kontrol et":"دنتلنه‌مدی، اینترنت باغلانتیكی كنترول ات","Bölüm":"بولوم"
 };
+/* Section names of the other works, written by hand. */
+const UI2 = {"Bakara Sûresi'nin Tefsîri": "سورهٔ بقره‌نك تفسیری", "Bir zaman Eskişehir Hapishanesinin penceresinde oturmuştum": "بر زمان اسكیشهر حبسخانه‌سنك پنجره‌سنده اوطورمشدم", "Birden ihtar edilen bir mes'ele-i mühimme": "بردن اخطار ایدیلن بر مسئلهٔ مهمه", "Birkaç bîçare gençlere verilen bir tenbîh": "بر قاچ بیچاره گنجلره ویریلن بر تنبیه", "Câzibedâr bir fitne içinde bulunan ve daha aklını kaybetmeyen bazı gençlerle bir muhâveredir": "جاذبه‌دار بر فتنه ایچنده بولونان و داها عقلنی غائب ایتمه‌ین بعض گنجلرله بر محاوره‌در", "Dokuzuncu Şuâ‘": "طقوزنجی شعاع", "Dördüncü Şuâ‘ın Birinci Mertebesi": "دردنجی شعاعك برنجی مرتبه‌سی", "Ecnebî Feylesofların Kur'ân-ı Kerîm Hakkındaki Şehâdetleri": "اجنبی فیلسوفلرك قرآن كریم حقنده‌كی شهادتلری", "Ehl-i îmân âhiret hemşirelerim olan kadınlar tâifesiyle bir muhâveredir": "اهل ایمان آخرت همشیره‌لرم اولان قادینلر طائفه‌سیله بر محاوره‌در", "Emirdağ Lâhikası #": "امیرطاغ لاحقه‌سی #", "Emirdağ Lâhikası # Mütalaası": "امیرطاغ لاحقه‌سی # مطالعه‌سی", "Emirdağı’nın ma‘nîdar bir hâtırası": "امیرطاغینك معنی‌دار بر خاطره‌سی", "Fihriste-i Mektubât": "فهرستهٔ مكتوبات", "Fâtiha Sûresi'nin Tefsîri": "سورهٔ فاتحه‌نك تفسیری", "Gāyet ehemmiyetli bir hakîkate gāyet kısa bir işaret": "غایت اهمیتلی بر حقیقته غایت قیصه بر اشارت", "Habbe Risâlesi": "حبه رساله‌سی", "Habâb Risalesi": "حباب رساله‌سی", "Hasan Feyzi’nin Bir Kasîdesi": "حسن فیضینك بر قصیده‌سی", "Hazret-i Üstâdın Gâyesi": "حضرت استادك غایه‌سی", "Hazret-i Üstâdın Husûsiyetleri": "حضرت استادك خصوصیتلری", "Hazret-i Üstâdın Müceddidliği": "حضرت استادك مجددلیغی", "Hazret-i Üstâdın Takvâsı": "حضرت استادك تقواسی", "Hazret-i Üstâdın Târihçe-i Hayâtı": "حضرت استادك تاریخچهٔ حیاتی", "Hulâsatü’l-Hulâsa": "خلاصة الخلاصه", "Husrev Efendi ve Tevâfuklu Kur’ân-ı Kerîm": "خسرو افندی و توافقلی قرآن كریم", "Husrev Efendi’nin Bâzı Husûsiyetleri": "خسرو افندینك بعض خصوصیتلری", "Husrev Efendi’nin Hayrü’l-Halef Olması": "خسرو افندینك خیر الخلف اولماسی", "Husrev Efendi’nin Hizmetleri": "خسرو افندینك خدمتلری", "Hutbe-i Şâmiye": "خطبهٔ شامیه", "Katre Risâlesi": "قطره رساله‌سی", "Katre’nin Zeyli": "قطره‌نك ذیلی", "Kur'ân nedir? Ta'rîfi nasıldır?": "قرآن نه‌در؟ تعریفی ناصلدر؟", "Lemeât Risâlesi’nden": "لمعات رساله‌سندن", "Lem‘alar Risâlesi": "لمعه‌لر رساله‌سی", "Leyle-i Kadir'de ihtâr edilen bir mes'ele-i mühimme": "لیلهٔ قدرده اخطار ایدیلن بر مسئلهٔ مهمه", "Lâhikaya Parlak Bir Zeyl": "لاحقه‌یه پارلاق بر ذیل", "Lâhikaya Parlak Bir Zeyl Mütalaası": "لاحقه‌یه پارلاق بر ذیل مطالعه‌سی", "Lâsiyyemâlar": "لاسیمالر", "Muhtelif Mes’eleler": "مختلف مسئله‌لر", "Mukaddeme": "مقدمه", "Mu‘cizât-ı Ahmediye (asm)": "معجزات احمدیه (ع‌س‌م)", "Münâcât": "مناجات", "Münâzarât": "مناظرات", "Münâzarât Risâlesi’nden": "مناظرات رساله‌سندن", "Nur'un İlk Kapısı": "نورك ایلك قاپیسی", "Nur'un İlk Kapısı Mütalaası": "نورك ایلك قاپیسی مطالعه‌سی", "On Birinci Kelime": "اون برنجی كلمه", "On Dördüncü Lem‘a’nın İkinci Makamı": "اون دردنجی لمعه‌نك ایكنجی مقامی", "On Dördüncü Reşha": "اون دردنجی رشحه", "On İkinci Nota": "اون ایكنجی نوطه", "Onuncu Kelimenin Zeyli": "اوننجی كلمه‌نك ذیلی", "Onuncu Risâle": "اوننجی رساله", "Otuz Birinci Söz’ün Dördüncü Esası": "اوتوز برنجی سوزك دردنجی اساسی", "Otuz İkinci Söz’ün Üçüncü Mevkıfı’ndan": "اوتوز ایكنجی سوزك اوچنجی موقفندن", "Otuzuncu Söz’ün İkinci Maksadı": "اوتوزنجی سوزك ایكنجی مقصدی", "Reşhalar Risâlesi": "رشحه‌لر رساله‌سی", "Risâle-i Nûr": "رسالهٔ نور", "Risâle-i Nûr Talebelerinin Birbirine Karşı Sorumlulukları": "رسالهٔ نور طلبه‌لرینك بربرینه قارشی مسئولیتلری", "Risâle-i Nûr Talebelerinin Hüsn-ü Âkıbetleri": "رسالهٔ نور طلبه‌لرینك حسن عاقبتلری", "Risâle-i Nûr Talebelerinin Şahs-ı Ma‘nevîsi": "رسالهٔ نور طلبه‌لرینك شخص معنویسی", "Risâle-i Nûr Talebesinin Husûsiyetleri": "رسالهٔ نور طلبه‌سنك خصوصیتلری", "Risâle-i Nûr Talebesinin Vazîfesi": "رسالهٔ نور طلبه‌سنك وظیفه‌سی", "Risâle-i Nûr hakkında gelecek i‘tirâzlara cevab olmak üzere yazılan bir mektûb": "رسالهٔ نور حقنده گله‌جك اعتراضلره جواب اولمق اوزره یازیلان بر مكتوب", "Risâle-i Nûr ile Hizmetin Kıymeti": "رسالهٔ نور ایله خدمتك قیمتی", "Risâle-i Nûr ile Hizmetin Mükâfâtı": "رسالهٔ نور ایله خدمتك مكافاتی", "Risâle-i Nûr talebeleri tarafından sorulan bir suâle cevab": "رسالهٔ نور طلبه‌لری طرفندن صوریلان بر سؤاله جواب", "Risâle-i Nûr'un Mahiyetine ve Hizmet-i Kur'âniye'ye Dâir Bir Kısım Mektublar": "رسالهٔ نورك ماهیتنه و خدمت قرآنیه‌یه دائر بر قسم مكتوبلر", "Risâle-i Nûrun Mahiyetine ve Hizmet-i Kur'âniye'ye Dâir Bir Kısım Mektublar - II": "رسالهٔ نورك ماهیتنه و خدمت قرآنیه‌یه دائر بر قسم مكتوبلر - ٢", "Risâle-i Nûr’un": "رسالهٔ نورك", "Risâle-i Nûr’un Gâyesi": "رسالهٔ نورك غایه‌سی", "Risâle-i Nûr’un Husûsiyetleri": "رسالهٔ نورك خصوصیتلری", "Risâle-i Nûr’un Mâhiyeti": "رسالهٔ نورك ماهیتی", "Risâle-i Nûr’un fıtrî talebeleri": "رسالهٔ نورك فطری طلبه‌لری", "Tabiat Risâlesi": "طبیعت رساله‌سی", "Tenbîh": "تنبیه", "Yazı Mektubu": "یازی مكتوبی", "Yedinci Recâ": "یدنجی رجا", "Yirmi Dokuzuncu Söz’ün İkinci Maksadı": "یگرمی طقوزنجی سوزك ایكنجی مقصدی", "Yirmi Dördüncü Söz’ün Beşinci Dalı": "یگرمی دردنجی سوزك بشنجی دالی", "Yirmi Sekizinci Mektub’un Yedinci Mes’elesi": "یگرمی سكزنجی مكتوبك یدنجی مسئله‌سی", "Yirmi Yedinci Mektub’un mukaddimesi": "یگرمی یدنجی مكتوبك مقدمه‌سی", "Yirmi Yedinci Söz’ün Zeyli": "یگرمی یدنجی سوزك ذیلی", "Yirmi İkinci Söz’ün İkinci Makamı": "یگرمی ایكنجی سوزك ایكنجی مقامی", "Yirminci Mektub’un Onuncu Kelimesi": "یگرمنجی مكتوبك اوننجی كلمه‌سی", "Zehre Risâlesi": "زهره رساله‌سی", "Zerre Risâlesi": "ذره رساله‌سی", "Zeylü’l-Habbe": "ذیل الحبه", "Zeylü’l-Habâb": "ذیل الحباب", "Zeylü’z-Zeyl": "ذیل الذیل", "bir ders ve bir ihtârdır": "بر درس و بر اخطاردر", "felsefenin yalnız muzır kısmına hücûm ettiğine dâir bir mektûb": "فلسفه‌نك یالكز مضر قسمنه هجوم ایتدیگنه دائر بر مكتوب", "yani evlenmedin?” suâline cevab": "یعنی اولنمه‌دك؟» سؤالنه جواب", "Çocuk vefeyâtıyla münâsebetdâr bir mektub parçası": "چوجوق وفیاتیله مناسبتدار بر مكتوب پارچه‌سی", "İfâdetü'l-merâm": "افادة المرام", "İhlâs Risâlesi": "اخلاص رساله‌سی", "İhtiyâr kadınlara ehemmiyetli bir müjde.. ve bekâr kalmak isteyen genç kızlara bir ihtâr": "اختیار قادینلره اهمیتلی بر مژده.. و بكار قالمق ایسته‌ین گنج قیزلره بر اخطار", "İhtiyârlar Risâlesi’nden Yedi Recâ": "اختیارلر رساله‌سندن یدی رجا", "Şemme Risâlesi": "شمه رساله‌سی", "Şu‘le Risâlesi": "شعله رساله‌سی", "Şu‘le’nin Zeyli": "شعله‌نك ذیلی", "Şükür Risâlesi": "شكر رساله‌سی", "“Neden sünnet-i seniyeye muhâlif olarak mücerred kaldın": "«نه‌دن سنت سنیه‌یه مخالف اوله‌رق مجرد قالدك", "I": "١"};
 /* Formulaic words: ordinals, Risale terms, months, days. */
-const W = {"birinci":"برنجی","ikinci":"ایكنجی","üçüncü":"اوچنجی","dördüncü":"دردنجی","beşinci":"بشنجی","altıncı":"آلتنجی","yedinci":"یدنجی","sekizinci":"سكزنجی","dokuzuncu":"طقوزنجی","onuncu":"اوننجی","on":"اون","yirminci":"یگرمنجی","yirmi":"یگرمی","otuzuncu":"اوتوزنجی","otuz":"اوتوز","bir":"بر","iki":"ایكی","üç":"اوچ","dört":"درت","beş":"بش","altı":"آلتی","yedi":"یدی","sekiz":"سكز","dokuz":"طقوز",
+const W = {"eser":"اثر","duâsı":"دعاسی","duası":"دعاسی","mütalaası":"مطالعه‌سی","mütâlaası":"مطالعه‌سی","mütalaa":"مطالعه","dersi":"درسی","halkası":"حلقه‌سی","sohbeti":"صحبتی","kısım":"قسم","kısmı":"قسمی","tamamı":"تمامی","devamı":"دوامی","baştan":"باشدن","ve":"و","giriş":"مدخل","lâhikası":"لاحقه‌سی","lahikası":"لاحقه‌سی","risale":"رساله","risale-i":"رسالهٔ","nur":"نور","birinci":"برنجی","ikinci":"ایكنجی","üçüncü":"اوچنجی","dördüncü":"دردنجی","beşinci":"بشنجی","altıncı":"آلتنجی","yedinci":"یدنجی","sekizinci":"سكزنجی","dokuzuncu":"طقوزنجی","onuncu":"اوننجی","on":"اون","yirminci":"یگرمنجی","yirmi":"یگرمی","otuzuncu":"اوتوزنجی","otuz":"اوتوز","bir":"بر","iki":"ایكی","üç":"اوچ","dört":"درت","beş":"بش","altı":"آلتی","yedi":"یدی","sekiz":"سكز","dokuz":"طقوز",
  "lem'a":"لمعه","lem’a":"لمعه","nükte":"نكته","mes'ele":"مسئله","mesele":"مسئله","nokta":"نقطه","vecih":"وجه","makam":"مقام","mebhas":"مبحث","sebep":"سبب","sebeb":"سبب","ricâ":"رجا","rica":"رجا","hüccet":"حجت","sır":"سر","esas":"اساس","kısım":"قسم","mertebe":"مرتبه","mukaddime":"مقدمه","zeyl":"ذیل","hâtime":"خاتمه","elhâsıl":"الحاصل","elhasıl":"الحاصل","giriş":"مدخل","ve":"و","devamı":"دوامی","tamamı":"تمامی","misali":"مثالی","mesele)":"مسئله)","yeni":"یكی","parça":"پارچه",
  "ocak":"كانون ثانی","şubat":"شباط","mart":"مارت","nisan":"نیسان","mayıs":"مایس","haziran":"حزیران","temmuz":"تموز","ağustos":"آغستوس","eylül":"ایلول","ekim":"تشرین اول","kasım":"تشرین ثانی","aralık":"كانون اول",
  "söz":"سوز","mektub":"مكتوب","mektup":"مكتوب","şuâ":"شعاع","şua":"شعاع","şuâ‘":"شعاع","ders":"درس","dua":"دعا","duâ":"دعا","sayfa":"صحیفه","huccet-i":"حجت","îmâniye":"ایمانیه","risâlesi":"رساله‌سی","pazar":"پازار","pazartesi":"پازارتسی","salı":"صالی","çarşamba":"چارشنبه","perşembe":"پنجشنبه","cuma":"جمعه","cumartesi":"جمعه ایرتسی"};
+/* Names and other words not in the lists above: common names by their usual Ottoman spelling,
+   anything else by Turkish spelling rules, so nothing stays in Latin letters. */
+const NAMES = {"ahmet":"احمد","ahmed":"احمد","mehmet":"محمد","mehmed":"محمد","muhammed":"محمد","muhammet":"محمد","mustafa":"مصطفی","ali":"علی","hasan":"حسن","hüseyin":"حسین","ömer":"عمر","osman":"عثمان","abdullah":"عبدالله","abdurrahman":"عبدالرحمن","abdülkadir":"عبدالقادر","abdulkadir":"عبدالقادر","abdülhamit":"عبدالحمید","abdülhamid":"عبدالحمید","abdülaziz":"عبدالعزیز","abdulaziz":"عبدالعزیز","abdülkerim":"عبدالكریم","abdulkerim":"عبدالكریم","abdülmecit":"عبدالمجید","abdülvahap":"عبدالوهاب","abdülbaki":"عبدالباقی","abdülhakim":"عبدالحكیم","abdüssamet":"عبدالصمد","ibrahim":"ابراهیم","ismail":"اسماعیل","yusuf":"یوسف","yakup":"یعقوب","yakub":"یعقوب","ishak":"اسحاق","musa":"موسی","isa":"عیسی","süleyman":"سلیمان","davut":"داود","davud":"داود","bilal":"بلال","sabri":"صبری","zakir":"ذاكر","hüsrev":"خسرو","uğur":"اوغور","halil":"خلیل","hamza":"حمزه","hamdi":"حمدی","hakan":"خاقان","harun":"هارون","hayri":"خیری","hikmet":"حكمت","hilmi":"حلمی","hulusi":"خلوصی","kemal":"كمال","kadir":"قادر","kerim":"كریم","kâmil":"كامل","kamil":"كامل","necati":"نجاتی","nuri":"نوری","nurettin":"نورالدین","nureddin":"نورالدین","recep":"رجب","receb":"رجب","ramazan":"رمضان","rıza":"رضا","sait":"سعید","said":"سعید","saîd":"سعید","salih":"صالح","selim":"سلیم","selahattin":"صلاح الدین","selâhattin":"صلاح الدین","sinan":"سنان","şükrü":"شكری","tahir":"طاهر","talha":"طلحه","tayyip":"طیب","tayyib":"طیب","vahdettin":"وحیدالدین","yasin":"یاسین","yunus":"یونس","zübeyir":"زبیر","zübeyr":"زبیر","zeki":"ذكی","zeynel":"زین","enes":"انس","emre":"امره","faruk":"فاروق","fatih":"فاتح","ferhat":"فرهاد","fikri":"فكری","furkan":"فرقان","hakkı":"حقی","hacı":"حاجی","ihsan":"احسان","ilyas":"الیاس","kasım":"قاسم","lütfi":"لطفی","lütfü":"لطفی","mahmut":"محمود","mahmud":"محمود","mesut":"مسعود","mesud":"مسعود","murat":"مراد","murad":"مراد","muhsin":"محسن","mücahit":"مجاهد","mücahid":"مجاهد","nazım":"ناظم","nezir":"نذیر","nihat":"نهاد","orhan":"اورخان","raşit":"راشد","raşid":"راشد","rahmi":"رحمی","sadık":"صادق","sami":"سامی","seyit":"سید","seyyid":"سید","sıddık":"صدیق","şerif":"شریف","şevket":"شوكت","tevfik":"توفیق","veli":"ولی","yahya":"یحیی","zafer":"ظفر","zahit":"زاهد","zahid":"زاهد","zekeriya":"زكریا","bekir":"بكر","ebubekir":"ابوبكر","cemal":"جمال","cemil":"جمیل","celal":"جلال","celâl":"جلال","adem":"آدم","âdem":"آدم","abbas":"عباس","arif":"عارف","asım":"عاصم","bayram":"بایرام","burak":"براق","cafer":"جعفر","cevdet":"جودت","ekrem":"اكرم","emin":"امین","ertuğrul":"ارطغرل","esat":"اسعد","esad":"اسعد","eyüp":"ایوب","eyyüp":"ایوب","eyüb":"ایوب","fahri":"فخری","fuat":"فؤاد","fuad":"فؤاد","hidayet":"هدایت","hüsnü":"حسنی","mehdi":"مهدی","mümin":"مؤمن","münir":"منیر","nail":"نائل","necmettin":"نجم الدین","nedim":"ندیم","rauf":"رئوف","refik":"رفیق","reşat":"رشاد","reşad":"رشاد","sadettin":"سعدالدین","saffet":"صفوت","sefa":"صفا","safa":"صفا","seyfettin":"سیف الدین","şahin":"شاهین","şakir":"شاكر","tarık":"طارق","ümit":"امید","vehbi":"وهبی","yaşar":"یاشار","yavuz":"یاوز","abdussamed":"عبدالصمد","âkif":"عاكف","akif":"عاكف","alaattin":"علاءالدین","atıf":"عاطف","bahattin":"بهاءالدین","bedirhan":"بدرخان","bedii":"بدیعی","bediüzzaman":"بدیع الزمان","burhan":"برهان","cihad":"جهاد","cihat":"جهاد","cüneyt":"جنید","ehad":"احد","emrullah":"امرالله","enver":"انور","esref":"اشرف","eşref":"اشرف","fadıl":"فاضل","fazıl":"فاضل","ferit":"فرید","ferid":"فرید","habib":"حبیب","habip":"حبیب","hafız":"حافظ","haydar":"حیدر","hayrettin":"خیرالدین","hayati":"حیاتی","heybetullah":"هیبت الله","hidayetullah":"هدایت الله","hilal":"هلال","hüdai":"هدائی","idris":"ادریس","ilhan":"ایلخان","ilhami":"الهامی","kaan":"قاآن","kutbettin":"قطب الدین","lokman":"لقمان","mahir":"ماهر","mansur":"منصور","mazhar":"مظهر","mecit":"مجید","mecid":"مجید","melih":"ملیح","mikail":"میكائیل","mithat":"مدحت","muammer":"معمر","muhammet":"محمد","muhittin":"محیی الدین","muhyiddin":"محیی الدین","mukadder":"مقدر","muzaffer":"مظفر","mücteba":"مجتبی","müslüm":"مسلم","nasuh":"نصوح","nasrullah":"نصرالله","necip":"نجیب","necib":"نجیب","nesim":"نسیم","nizamettin":"نظام الدین","numan":"نعمان","nusret":"نصرت","rahim":"رحیم","rasim":"راسم","ruhi":"روحی","sabahattin":"صباح الدین","safvet":"صفوت","sadrettin":"صدرالدین","salahattin":"صلاح الدین","sebahattin":"صباح الدین","semih":"سمیح","serdar":"سردار","sıtkı":"صدقی","sezai":"سزائی","şeref":"شرف","şemsettin":"شمس الدین","şuayb":"شعیب","şuayip":"شعیب","tahsin":"تحسین","taha":"طه","tâhâ":"طه","tâhir":"طاهر","talat":"طلعت","tekin":"تكین","ubeydullah":"عبیدالله","ubeyd":"عبید","ufuk":"افق","ümmet":"امت","vahit":"واحد","vasfi":"وصفی","vedat":"وداد","yakup":"یعقوب","yasir":"یاسر","yaser":"یاسر","yıldırım":"ییلدیریم","yılmaz":"ییلماز","zahir":"ظاهر","zeyd":"زید","zeyt":"زید","zihni":"ذهنی","zülfikar":"ذوالفقار","ayşe":"عائشه","fatma":"فاطمه","fatıma":"فاطمه","hatice":"خدیجه","zeynep":"زینب","zeyneb":"زینب","meryem":"مریم","emine":"امینه","esma":"اسما","rabia":"رابعه","elif":"الف","hacer":"هاجر","sümeyye":"سمیه","kübra":"كبری","büşra":"بشری","merve":"مروه","zehra":"زهرا","rukiye":"رقیه","rukiyye":"رقیه","hafsa":"حفصه","saliha":"صالحه","havva":"حوا","esra":"اسرا","nur":"نور","şeyma":"شیما","halime":"حلیمه","hanife":"حنیفه","hayriye":"خیریه","sare":"ساره","sara":"ساره","safiye":"صفیه","seher":"سحر","sevde":"سوده","hüsna":"حسنی","nurhan":"نورخان","nurten":"نورتن","melek":"ملك","naciye":"ناجیه","nazife":"نظیفه","necla":"نجلا","nefise":"نفیسه","nesrin":"نسرین","raziye":"راضیه","reyhan":"ریحان","şerife":"شریفه","tuba":"طوبی","ümmühan":"امهان","züleyha":"زلیخا","zübeyde":"زبیده","bey":"بك","efendi":"افندی","hoca":"خواجه","hocam":"خواجه‌م","abi":"آغابی","ağabey":"آغابك","hafız":"حافظ","hâfız":"حافظ","dr":"دكتور","ve":"و"};
+function translitWord(w){
+  const s = w.toLocaleLowerCase("tr").replace(/['’‘`]/g,"");
+  if(!s) return "";
+  const V="aâeıiîoöuüû", BACK="aâıouû";
+  const isV=c=>V.includes(c);
+  let out="";
+  for(let i=0;i<s.length;i++){
+    const c=s[i], prev=s[i-1], next=s[i+1];
+    if(c===prev && !isV(c)) continue;
+    let near=""; for(let j=i+1;j<s.length;j++){ if(isV(s[j])){ near=s[j]; break; } } if(!near) for(let j=i-1;j>=0;j--){ if(isV(s[j])){ near=s[j]; break; } }
+    const back = BACK.includes(near);
+    if(isV(c)){
+      const first = i===0, last = i===s.length-1;
+      if(first){ out += "aâ".includes(c) ? "آ" : (c==="e" ? "ا" : ("ıiî".includes(c) ? "ای" : "او")); continue; }
+      if("aâ".includes(c)) out += last ? (s.length>3?"ه":"ا") : "ا";
+      else if(c==="e") out += last ? "ه" : "";
+      else if("ıiî".includes(c)) out += "ی";
+      else out += "و";
+      continue;
+    }
+    const m = {b:"ب",c:"ج","ç":"چ",d:"د",f:"ف",ğ:"غ",h:"ه",j:"ژ",l:"ل",m:"م",n:"ن",p:"پ",r:"ر",ş:"ش",v:"و",y:"ی",z:"ز"}[c];
+    if(m){ out += m; continue; }
+    if(c==="k") out += back ? "ق" : "ك";
+    else if(c==="g") out += back ? "غ" : "گ";
+    else if(c==="t") out += back ? "ط" : "ت";
+    else if(c==="s") out += back ? "ص" : "س";
+    else if(/\d/.test(c)) out += AD[+c];
+    else out += c;
+  }
+  return out;
+}
+/* One word, with any punctuation around it and any suffix after an apostrophe. */
+function trWord(tok){
+  if(!tok.trim()) return tok;
+  const m = tok.match(/^([(“"«\[]*)(.*?)([)”"»\].,:;!?]*)$/); let core=m[2];
+  const pre=m[1].replace(/[“"]/g,"«"), post=m[3].replace(/[”"]/g,"»").replace(/,/g,"،").replace(/;/g,"؛").replace(/\?/g,"؟");
+  if(!core) return pre+post;
+  if(/^\d+([.–-]\d+)?\.?$/.test(core)) return pre+ad(core)+post;
+  if(core==="·"||core==="–"||core==="-"||core==="+"||core==="—") return pre+(core==="·"?"،":core)+post;
+  const one = c => { const lc=c.toLocaleLowerCase("tr"); const o=(S&&S.ota)||{};
+    if(o[c]) return o[c];
+    return W[lc] ?? W[lc.replace(/['’]/g,"'")] ?? NAMES[lc] ?? (/[A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ]/.test(c) ? translitWord(c) : c); };
+  const ap = core.match(/^(.+?)['’](.+)$/);
+  if(ap && !W[core.toLocaleLowerCase("tr").replace(/’/g,"'")]) return pre+one(ap[1])+translitWord(ap[2])+post;
+  return pre+one(core)+post;
+}
+function trWords(t){ return t.split(/(\s+)/).map(trWord).join(""); }
+(()=>{ const tens={on:"اون",yirmi:"یگرمی",otuz:"اوتوز"}; const ones={birinci:"برنجی",ikinci:"ایكنجی","üçüncü":"اوچنجی","dördüncü":"دردنجی","beşinci":"بشنجی","altıncı":"آلتنجی",yedinci:"یدنجی",sekizinci:"سكزنجی",dokuzuncu:"طقوزنجی"};
+  for(const t in tens) for(const o in ones) if(!W[t+o]) W[t+o]=tens[t]+" "+ones[o]; })();
 const keyOf = t => t.replace(/\d+/g,"#");
 function fill(tpl, t){ const n=(t.match(/\d+/g)||[]); let i=0; return tpl.replace(/#/g,()=>n[i++]??""); }
 function byWords(t){
   const out=[]; for(const raw of t.split(/\s+/)){
-    const m = raw.match(/^([(“"«]*)(.*?)([)”"».,:;]*)$/); const core=m[2]; const lc=core.toLocaleLowerCase("tr");
+    const m = raw.match(/^([(“"«]*)(.*?)([)”"».,:;]*)$/); const core=m[2]; const lc=core.toLocaleLowerCase("tr").replace(/[‘’`]/g,"'");
     let v = /^\d+\.?$/.test(core) ? core : (W[lc] ?? W[lc.replace(/['’]/g,"'")]);
     if(v===undefined) return null;
     out.push(m[1].replace(/[“"]/g,"«")+v+m[3].replace(/[”"]/g,"»"));
@@ -649,15 +723,20 @@ function trStr(t){
   if(!/[A-Za-zÇĞİÖŞÜçğıöşüâîûÂÎÛ]/.test(t)) return ad(t);
   const k=keyOf(t);
   if(UI[k]) return ad(fill(UI[k],t));
+  if(UI2[k]) return ad(fill(UI2[k],t));
   const o=S.ota||{}; if(o[k]) return ad(fill(o[k],t));
+  const sp = t.match(/^Sayfa (\d+)(?:[–-](\d+))?$/); if(sp) return ad("صحیفه "+sp[1]+(sp[2]?"–"+sp[2]:""));
   const pg = t.match(/^s\. ?(\d+)(.*)$/); if(pg) return ad("ص "+pg[1]+pg[2].replace("ve devamı","و دوامی"));
+  const mt=t.match(/^(.+?) (Mütalaası|Mütâlaası|Dersi|Sohbeti)$/); if(mt && UI[mt[1]]) return UI[mt[1]]+" "+W[mt[2].toLocaleLowerCase("tr")];
   const bw=byWords(t); if(bw) return ad(bw);
   return null;
 }
 function trLoose(t){
   const v=trStr(t); if(v!==null) return v;
-  const parts=t.split(/( · |, |: )/); if(parts.length>1){ let ok=true; const r=parts.map((p,i)=>{ if(i%2) return p===": "?": ":"، "; const x=trStr(p); if(x===null){ ok=false; if(p.trim()) missing.add(keyOf(p.trim())); return p; } return x; }); return r.join(""); }
-  missing.add(keyOf(t.trim())); return t;
+  const note = p => { try{ (window.__fb=window.__fb||new Set()).add(p.trim()); }catch(e){} if(sample && p.trim() && /[A-Za-zÇĞİÖŞÜçğıöşü]/.test(p)) missing.add(keyOf(p.trim())); };
+  const parts=t.split(/( · |, |: | – | \+ )/);
+  if(parts.length>1) return parts.map((p,i)=>{ if(i%2) return p===": "?": ":(p===" – "||p===" + "?p:"، "); const x=trStr(p); if(x===null){ note(p); return trWords(p); } return x; }).join("");
+  note(t); return trWords(t);
 }
 const SKIP = new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","SELECT","OPTION","PRE"]);
 function rikaPass(root){
@@ -776,7 +855,7 @@ async function importFont(file){
     if(head[0]===0x50 && head[1]===0x4b) r=await unzipFont(buf); else r={name:file.name||"yazitipi.ttf", bytes:new Uint8Array(buf)};
     const ff=new FontFace("UserRika", r.bytes.buffer); await ff.load();
     localStorage.setItem("rikaFont", JSON.stringify({name:r.name.split("/").pop(), data:b64(r.bytes)}));
-    await applyUserFont(); toast("Yazı tipi yüklendi: "+r.name.split("/").pop()); render();
+    await applyUserFont(); toast("Yazı tipi yüklendi: @", r.name.split("/").pop()); render();
   }catch(e){ toast("Yazı tipi okunamadı. eKalem.zip ya da .ttf dosyası seç."); }
 }
 function fontForm(){
@@ -788,7 +867,7 @@ function fontForm(){
 }
 function otaEditor(){
   const keys=new Set(); S.members.forEach(m=>keys.add(m.name)); S.parts.filter(p=>!p.done).forEach(p=>{ keys.add(p.lema); keys.add(keyOf(p.title)); }); keys.add(S.lesson.title);
-  return `<p class="note">Osmanlıca yazılışları buradan düzeltebilirsin. Boş bırakılanlar Claude ile tamamlanır.</p>`+[...keys].map(k=>`<label data-nort="1">${esc(k)}</label><input dir="rtl" class="otaIn" data-ok="${esc(k)}" value="${esc((S.ota||{})[k]||byWords(k)||"")}">`).join("")+`<div class="row" style="margin-top:10px"><button class="pri" id="saveOta">Kaydet</button></div>`;
+  return `<p class="note">Osmanlıca yazılışları buradan düzeltebilirsin. Boş bırakılanlar otomatik yazılır (soluk görünen); beğenmediğini düzeltip kaydet.</p>`+[...keys].map(k=>`<label data-nort="1">${esc(k)}</label><input dir="rtl" class="otaIn" data-ok="${esc(k)}" value="${esc((S.ota||{})[k]||"")}" placeholder="${esc(trLoose(k))}">`).join("")+`<div class="row" style="margin-top:10px"><button class="pri" id="saveOta">Kaydet</button></div>`;
 }
 
 /* ---------- splitting ---------- */
@@ -868,14 +947,14 @@ document.addEventListener("click", async e=>{
   if(b.id==="rkBtn") return setRika(!rika);
   if(b.id==="waApp") return APP.shareText(message(weekPlan(), nextMonday()));
   if(d.wtxt){ const w=aylikWeeks[+d.wtxt]; if(w) APP.shareText(message(w.items,w.d)); return; }
-  if(b.id==="updBtn"){ APP.openExternal("https://github.com/zakirugurbiter/lemalar-ders-takibi/releases/latest/download/LemalarDersi.apk"); $("#updTxt").textContent="İnen dosyayı açıp Güncelle'ye bas"; return; }
-  if(b.id==="chkUpd"){ toast("Denetleniyor…"); APP.checkUpdate(); return; }
+  if(b.id==="updBtn"){ APP.openExternal("https://github.com/zakirugurbiter/lemalar-ders-takibi/releases/latest/download/LemalarDersi.apk"); $("#updTxt").textContent=tr("İnen dosyaya dokun ve Güncelle'ye bas"); return; }
+  if(b.id==="chkUpd"){ toast("Denetleniyor…"); manualUpd=true; APP.checkUpdate(); return; }
   if(b.id==="wStart") return startFresh();
-  if(b.id==="topicBack"){ let i=-1; S.parts.forEach((p,k)=>{ if(p.done) i=k; }); if(i<0) return; const p=S.parts[i]; p.done=false; delete p.readBy; delete p.readDate; delete p.resume; toast("Bir konu geri alındı: "+p.title); return save(); }
-  if(b.id==="topicFwd"){ const i=firstOpen(); if(i<0) return; const p=S.parts[i]; p.done=true; p.readBy=p.readBy||""; delete p.resume; toast("Bir konu ileri: "+p.title+" atlandı"); return save(); }
+  if(b.id==="topicBack"){ let i=-1; S.parts.forEach((p,k)=>{ if(p.done) i=k; }); if(i<0) return; const p=S.parts[i]; p.done=false; delete p.readBy; delete p.readDate; delete p.resume; toast("Bir konu geri alındı: @", p.title); return save(); }
+  if(b.id==="topicFwd"){ const i=firstOpen(); if(i<0) return; const p=S.parts[i]; p.done=true; p.readBy=p.readBy||""; delete p.resume; toast("Bir konu ileri: @ atlandı", p.title); return save(); }
   if(b.id==="topicGo"){ const id=$("#topicSel").value; if(id) startFrom(id); return; }
   if(b.id==="undoLesson"){
-    if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Emin misin? Tekrar bas"; return; }
+    if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent=tr("Emin misin? Tekrar bas"); return; }
     const z=S.lastSnap; if(!z) return;
     S.parts=z.parts; S.members=z.members; S.next=z.next; S.absent=z.absent; S.owed=z.owed; S.history=S.history.slice(0,z.hist); delete S.lastSnap;
     toast("Son ders geri alındı"); return save();
@@ -883,8 +962,8 @@ document.addEventListener("click", async e=>{
   if(b.id==="fontReset"){ try{ localStorage.removeItem("rikaFont"); }catch(e){} applyUserFont(); toast("Varsayılan hatta dönüldü"); render(); return; }
   if(b.id==="swWork"){
     const nw=$("#nWork").value; if(nw===S.work){ toast("Zaten bu eser seçili"); return; }
-    if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent="Emin misin? Tekrar bas"; return; }
-    S.work=nw; S.parts=[]; S.partsVersion=0; S.removed=[]; S.lesson.title=workOf().name+" Mütalaası";
+    if(b.dataset.sure!=="1"){ b.dataset.sure="1"; b.textContent=tr("Emin misin? Tekrar bas"); return; }
+    S.work=nw; S.parts=[]; S.partsVersion=0; S.removed=[]; S.expanded={}; expandFailed=0; S.lesson.title=workOf().name+" Mütalaası";
     save(); if(APP) fetchParts(true); else toast("Eser değişti. Parçalar uygulamada otomatik gelir."); return;
   }
   if(d.from) return startFrom(d.from);
@@ -921,7 +1000,7 @@ document.addEventListener("click", async e=>{
   if(d.up||d.dn){ const i=+(d.up??d.dn), j=d.up?i-1:i+1; if(j<0||j>=S.parts.length) return; [S.parts[i],S.parts[j]]=[S.parts[j],S.parts[i]]; return save(); }
   if(d.mu||d.md){ const i=+(d.mu??d.md), j=d.mu?i-1:i+1; if(j<0||j>=S.members.length) return; [S.members[i],S.members[j]]=[S.members[j],S.members[i]]; return save(); }
   if(d.mx){ S.members=S.members.filter(m=>m.id!==d.mx); S.owed=S.owed.filter(x=>x!==d.mx); return save(); }
-  if(d.mf){ S.next.member=d.mf; toast("Gelecek hafta "+mById(d.mf).name+" ile başlar"); return save(); }
+  if(d.mf){ S.next.member=d.mf; toast("Gelecek hafta @ ile başlar", mById(d.mf).name); return save(); }
   if(b.id==="addM"){ const n=$("#newM").value.trim(); if(!n) return; const m={id:uid(),name:n}; S.members.push(m); if(!S.next.member) S.next.member=m.id; return save(); }
   if(b.id==="saveL"){ S.lesson={title:$("#lt").value.trim()||"Lem'alar Mütalaası",day:+$("#ld").value,time:$("#lh").value.trim()}; toast("Kaydedildi"); return save(); }
   if(b.id==="exp") return copy(JSON.stringify(S));
@@ -936,7 +1015,7 @@ document.addEventListener("change", e=>{
     const order = week.filter(x=>x!==id); order.splice(to,0,id);
     S.members.forEach(m=>{ if(!order.includes(m.id)) order.push(m.id); });
     S.members = order.map(x=>mById(x)).filter(Boolean); S.next.member = S.members[0].id; S.owed = [];
-    toast(mById(id).name+" "+(to+1)+". sıraya alındı"); save(); return;
+    toast("@ "+(to+1)+". sıraya alındı", mById(id).name); save(); return;
   }
   if(t.id==="fontIn" && t.files && t.files[0]){ importFont(t.files[0]); return; }
   if(t.dataset.mn){ const m=mById(t.dataset.mn); const v=t.value.trim(); if(m && v && v!==m.name){ m.name=v; save(); } }
