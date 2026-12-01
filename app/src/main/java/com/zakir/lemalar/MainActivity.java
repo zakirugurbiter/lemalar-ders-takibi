@@ -89,7 +89,8 @@ public class MainActivity extends Activity {
         ws.setJavaScriptEnabled(true);
         ws.setDomStorageEnabled(true);
         ws.setAllowFileAccess(false);
-        web.addJavascriptInterface(new Bridge(this, web), "Android");
+        bridge = new Bridge(this, web);
+        web.addJavascriptInterface(bridge, "Android");
         web.loadUrl("https://appassets.androidplatform.net/assets/index.html");
 
         if (Build.VERSION.SDK_INT >= 33 &&
@@ -138,6 +139,17 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+
+    static boolean pendingInstall = false;
+    private Bridge bridge;
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (pendingInstall && bridge != null && (Build.VERSION.SDK_INT < 26 || getPackageManager().canRequestPackageInstalls())) {
+            pendingInstall = false; bridge.installUpdate();
+        }
     }
 
     static class Bridge {
@@ -202,6 +214,43 @@ public class MainActivity extends Activity {
                         Reminder.notifyUpdate(act, tag);
                     } else js("window.onUpToDate&&window.onUpToDate(true)");
                 } catch (Exception e) { js("window.onUpToDate&&window.onUpToDate(false)"); }
+            }).start();
+        }
+
+        @JavascriptInterface
+        public void installUpdate() {
+            if (Build.VERSION.SDK_INT >= 26 && !act.getPackageManager().canRequestPackageInstalls()) {
+                pendingInstall = true;
+                toast("Bir kereliğine “Bu kaynaktan izin ver”i aç ve geri dön; güncelleme kendiliğinden başlar");
+                act.runOnUiThread(() -> {
+                    try { act.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + act.getPackageName()))); }
+                    catch (Exception ignored) {}
+                });
+                return;
+            }
+            new Thread(() -> {
+                try {
+                    File dir = new File(act.getCacheDir(), "update"); dir.mkdirs();
+                    File f = new File(dir, "LemalarDersi.apk");
+                    HttpURLConnection c = (HttpURLConnection) new URL(APK).openConnection();
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(20000); c.setReadTimeout(60000);
+                    int total = c.getContentLength(); long got = 0; int last = -1;
+                    try (InputStream in = c.getInputStream(); FileOutputStream o = new FileOutputStream(f)) {
+                        byte[] buf = new byte[16384]; int n;
+                        while ((n = in.read(buf)) > 0) {
+                            o.write(buf, 0, n); got += n;
+                            int pct = total > 0 ? (int) (got * 100 / total) : -1;
+                            if (pct != last && pct % 10 == 0) { last = pct; js("window.onUpdateProgress&&window.onUpdateProgress(" + pct + ")"); }
+                        }
+                    }
+                    c.disconnect();
+                    Uri uri = FileProvider.getUriForFile(act, "com.zakir.lemalar.files", f);
+                    Intent i = new Intent(Intent.ACTION_VIEW);
+                    i.setDataAndType(uri, "application/vnd.android.package-archive");
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    act.runOnUiThread(() -> act.startActivity(i));
+                } catch (Exception e) { toast("Güncelleme indirilemedi"); js("window.onUpdateProgress&&window.onUpdateProgress(-2)"); }
             }).start();
         }
 
