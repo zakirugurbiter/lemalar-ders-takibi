@@ -28,6 +28,7 @@ Bu dosya, her oturumda kodu baştan okumadan işe başlamak için yazıldı. Kul
 - Ayarlar → Ders parçaları: `partsList()`, düzenleme formu `editForm(p)`, kutu `#ed-<id>`.
 - Parça işlemleri: `mergeNext`/`unmerge` (birleştir/ayır), `partSplitForm`/`doSplit`/`undoSplit` (elle **➕ Böl**: bir parçayı 2–10 parçaya böler), `expandSection` (risale.online paragraflarından otomatik bölme), `splitParas`.
 - Uzaktan gelen liste ile birleştirme: `mergeParts(remote)`. Kural: `S.removed` içindeki id'ler geri gelmez; `S.expanded[remoteId] = [yerel id'ler]` o parçanın yerine yereldekileri **aynı sırada** koyar. Bölünen/genişletilen parçalarda sıra bozulmasın diye bu eşlemeyi kullan.
+- Haftanın tarihi: `nextMonday()`; `pendingLesson()` ders günü geçmiş ama sonucu (`history`) kaydedilmemiş dersi döndürür, kaydedilene kadar sonraki haftaya geçilmez ("Bu hafta ders yapılmadı" = `history`'ye `skipped:true` kaydı).
 - Dağıtım: `planFrom(st, absent)` açık (done=false) parçaları sırayla kişilere verir; bölünmüş parçalar ayrı kişilere gider.
 - Dil: arayüz Latin ya da **Osmanlıca**. `tr(t, ...v)` metni çevirir (`@` yer tutucu). Sözlük ~satır 650'de (`"Türkçe":"عثمانلیجه"`). Sözlükte olmayan metin harf harf çevrilir; önemli yeni metinleri sözlüğe eklemek iyi olur.
 - **İsim çakışmasına dikkat**: `splitForm()` "Yeni bölüm ekle (metin yapıştır)" içindir. Yeni fonksiyon eklemeden önce `grep -n "function ADI"` ile aynı adın olmadığını kontrol et.

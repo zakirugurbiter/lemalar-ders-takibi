@@ -155,7 +155,13 @@ async function init(){
 const mById = id => S.members.find(m=>m.id===id);
 const firstOpen = () => S.parts.findIndex(p=>!p.done);
 function pagesTxt(p){ if(!p) return ""; if(p.tbd||!p.p1) return ""; return "s. "+p.p1+(p.p2&&p.p2!==p.p1?"–"+p.p2:(p.p2?"":"–…")); }
-function nextMonday(from){ const d=new Date(from||Date.now()); d.setHours(12,0,0,0); const day=S.lesson.day??1; let add=(day-d.getDay()+7)%7; if(add===0 && from===undefined && new Date().getHours()>=10) add=7; d.setDate(d.getDate()+add); return d; }
+/* Ders günü geçtiyse ama sonucu ("Ders bitti" → kim geldi, nerede kaldık) kaydedilmediyse, sonraki haftaya geçilmez. */
+function lessonDue(){ const d=new Date(); d.setHours(12,0,0,0); const day=S.lesson.day??1; d.setDate(d.getDate()-((d.getDay()-day+7)%7)); return d; }
+function pendingLesson(){
+  if(!S.members.length) return null; const d=lessonDue(), k=iso(d), last=S.history.length?S.history[S.history.length-1].date:null;
+  if(last && last>=k) return null; const t=new Date(); t.setHours(12,0,0,0); if(!last && k!==iso(t)) return null; return d;
+}
+function nextMonday(from){ if(from===undefined){ const p=pendingLesson(); if(p) return p; } const d=new Date(from||Date.now()); d.setHours(12,0,0,0); const day=S.lesson.day??1; let add=(day-d.getDay()+7)%7; if(add===0 && from===undefined && (new Date().getHours()>=10 || S.history.some(h=>h.date===iso(d)))) add=7; d.setDate(d.getDate()+add); return d; }
 const fmtDate = d => d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"});
 const iso = d => d.toISOString().slice(0,10);
 
@@ -236,7 +242,7 @@ function unmerge(id){
 }
 function historyHtml(){
   if(!S.history.length) return `<p class="note">Henüz kayıt yok.</p>`;
-  return `<ul class="list">${S.history.slice().reverse().map(h=>`<li class="item"><span class="num">•</span><div><div class="who">${esc(fmtDate(new Date(h.date+"T12:00")))}</div><div class="snip">${h.read.map(r=>"<span>"+esc(r.name)+"</span>: <span>"+esc(r.title)+"</span>").join("<br>")}${h.absent&&h.absent.length?"<br><span>Gelmeyen:</span> "+h.absent.map(x=>"<span>"+esc(x)+"</span>").join(", "):""}</div></div><span class="pg">${h.read.length} parça</span></li>`).join("")}</ul>`;
+  return `<ul class="list">${S.history.slice().reverse().map(h=>`<li class="item"><span class="num">•</span><div><div class="who">${esc(fmtDate(new Date(h.date+"T12:00")))}</div><div class="snip">${h.skipped?"<span>Ders yapılmadı</span>":""}${h.read.map(r=>"<span>"+esc(r.name)+"</span>: <span>"+esc(r.title)+"</span>").join("<br>")}${h.absent&&h.absent.length?"<br><span>Gelmeyen:</span> "+h.absent.map(x=>"<span>"+esc(x)+"</span>").join(", "):""}</div></div><span class="pg">${h.read.length} parça</span></li>`).join("")}</ul>`;
 }
 function vHafta(){
   const items = weekPlan(), date = nextMonday();
@@ -257,7 +263,10 @@ function vHafta(){
     <div class="row"><button class="sm" id="topicBack" ${S.parts.some(p=>p.done)?"":"disabled"}>◀ Bir konu geri</button><button class="sm" id="topicFwd" ${fo>=0?"":"disabled"}>Bir konu ileri ▶</button></div>
     <label for="topicSel">Şu konudan başla</label><select id="topicSel">${open.map(x=>`<option value="${esc(x.p.id)}" ${x.i===fo?"selected":""}>${esc(x.p.lema+" · "+x.p.title+(x.p.p1?" (s. "+x.p.p1+(x.p.p2&&x.p.p2!==x.p.p1?"–"+x.p.p2:"")+")":""))}</option>`).join("")}</select>
     <div class="row" style="margin-top:8px"><button class="sm pri" id="topicGo">Buradan başla</button>${S.lastSnap?`<button class="sm" id="undoLesson">Son dersi geri al</button>`:""}</div></div>`;
+  const pd=pendingLesson(), now=new Date(), st=parseInt(String(S.lesson.time||"").split(/[:.]/)[0])||0;
+  const late = pd && (iso(pd)<iso(new Date(new Date().setHours(12,0,0,0))) || now.getHours()>=st);
   return `<h2>${esc(fmtDate(date))}</h2>
+  ${late?`<div class="card" style="border-left:4px solid var(--accent,#7a1f2b)"><b>Bu dersin sonucu henüz kaydedilmedi</b><p class="note">Ders bittiyse alttaki <b>“Ders bitti”</b>ye basıp kimin gelmediğini ve nerede kaldığınızı işaretleyin. Kaydedince sonraki haftaya geçilir.</p><div class="row"><button class="sm" id="noLesson">Bu hafta ders yapılmadı</button></div><p class="note">“Ders yapılmadı” dersen parçalar ve sıra değişmez, sonraki haftaya geçilir.</p></div>`:""}
   ${itemsHtml(items,{abs:true})}
   ${ctl}
   ${abs.length?`<div class="card"><b>Bu hafta gelemeyecek</b>${abs.map(m=>`<div class="row" style="justify-content:space-between;margin-top:8px"><span>${esc(m.name)}</span><button class="sm" data-back="${esc(m.id)}">Geri al</button></div>`).join("")}<p class="note">Geldiği ilk hafta sırası öne alınır.</p></div>`:""}
@@ -1039,6 +1048,7 @@ document.addEventListener("click", async e=>{
   }
   if(b.id==="spAdd") return addSplit();
   if(b.id==="spClr"){ draft.split=[]; render(); return; }
+  if(b.id==="noLesson"){ const pd=pendingLesson(); if(!pd) return; if(d.sure!=="1"){ d.sure="1"; b.textContent=tr("Emin misin? Onaylamak için tekrar bas"); return; } S.history.push({date:iso(pd), read:[], absent:[], skipped:true}); toast("Kaydedildi"); return save(); }
   if(b.id==="addPart"){ const p={id:uid(),lema:S.parts.filter(x=>!x.done).at(-1)?.lema||"Lem'a",title:"Yeni parça",p1:null,p2:null,done:false}; S.parts.push(p); await save(); const box=$("#ed-"+p.id); if(box){ box.innerHTML=editForm(p); box.scrollIntoView(); } return; }
   if(d.bl){ const box=$("#ed-"+d.bl), p=S.parts.find(x=>x.id===d.bl); box.innerHTML = box.querySelector(".bs") ? "" : partSplitForm(p, Math.min(10,splitBase(p).n)); return; }
   if(d.bc){ const p=S.parts.find(x=>x.id===d.bc); $("#ed-"+d.bc).innerHTML=partSplitForm(p, Math.max(2,Math.min(10,+d.n))); return; }
