@@ -344,7 +344,7 @@ function partsList(){
   S.parts.forEach((p,i)=>{
     if(p.lema!==lema){ lema=p.lema; h+=`<li class="lema">${esc(lema)}</li>`; }
     h+=`<li class="item"><span class="num">${i+1}</span><div><div class="what">${esc(p.title)}</div>`+
-      `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button><button class="sm" data-from="${esc(p.id)}">Buradan başla</button></div>
+      `<div class="acts">${p.done?`<span class="tag ok"><span>Okundu</span>${p.readBy?" · <span>"+esc(p.readBy)+"</span>":""}</span>`:`<span class="tag">Sırada</span>`}<button class="sm" data-ed="${esc(p.id)}">Düzenle</button><button class="sm" data-from="${esc(p.id)}">Buradan başla</button>${p.done?"":`<button class="sm" data-bl="${esc(p.id)}" aria-label="Parçayı böl">➕ Böl</button>`}${p.splitOf&&!p.done?`<button class="sm" data-bu="${esc(p.id)}">Bölmeyi geri al</button>`:""}</div>
        <div id="ed-${esc(p.id)}"></div></div><span class="pg">${esc(pagesTxt(p))}</span></li>`;
   });
   return `<ul class="list">${h||'<li class="note">Henüz parça yok.</li>'}</ul><div class="row" style="margin-top:10px">${APP?`<button class="pri" id="getParts">Yeni parçaları getir</button>`:""}<button id="addPart">Elle parça ekle</button></div>`;
@@ -360,6 +360,48 @@ function editForm(p){
   <label>Bölüm</label><input data-f="lema" value="${esc(p.lema)}">
   <label class="chk"><input type="checkbox" data-f="done" ${p.done?"checked":""}> Okundu</label>
   <div class="row"><button class="pri sm" data-sv="${esc(p.id)}">Kaydet</button><button class="sm" data-del="${esc(p.id)}">Sil</button></div></div>`;
+}
+/* ---- Bir parçayı elle birkaç parçaya bölme (ör. "Beşinci Nükte (üç mesele)" → her mesele ayrı kişiye) ---- */
+const ORDW=["Birinci","İkinci","Üçüncü","Dördüncü","Beşinci","Altıncı","Yedinci","Sekizinci","Dokuzuncu","Onuncu"];
+const NUMW={"iki":2,"üç":3,"dört":4,"beş":5,"altı":6,"yedi":7,"sekiz":8,"dokuz":9,"on":10};
+const splitBase = p => { const m=String(p.title).match(/^(.*?)\s*\((\S+)\s+([^)]+)\)\s*$/); if(m){ const n=NUMW[m[2].toLocaleLowerCase("tr")]; if(n) return {base:m[1].trim(), n, unit:m[3].trim()}; } return {base:String(p.title).replace(/\s*\([^)]*\)\s*$/,"").trim(), n:2, unit:""}; };
+function splitDefaults(p,n){
+  const b=splitBase(p), U=b.unit?b.unit.charAt(0).toLocaleUpperCase("tr")+b.unit.slice(1).replace(/ler$|lar$/,""):"";
+  return Array.from({length:n},(_,k)=>{
+    let a=p.p1||null, e=p.p2||null;
+    if(p.p1&&p.p2){ const sp=p.p2-p.p1; a=p.p1+Math.floor(sp*k/n); e=k===n-1?p.p2:Math.max(a,p.p1+Math.floor(sp*(k+1)/n)); }
+    return { title: U ? `${b.base} – ${ORDW[k]||(k+1)+"."} ${U}` : `${b.base} (${k+1}. kısım)`, p1:a, p2:e };
+  });
+}
+function partSplitForm(p,n){
+  const rows=splitDefaults(p,n);
+  return `<div class="card"><b>Parçayı böl</b><p class="note">Bu parça ayrı kişilere verilecek <b>${n}</b> parçaya bölünür. Başlıkları ve sayfaları istediğin gibi düzeltebilirsin.</p>
+  <div class="row"><button class="sm" data-bc="${esc(p.id)}" data-n="${n-1}" ${n<=2?"disabled":""}>−</button><b style="align-self:center">${n} parça</b><button class="sm" data-bc="${esc(p.id)}" data-n="${n+1}" ${n>=10?"disabled":""}>+</button></div>
+  ${rows.map((r,k)=>`<div class="bs" style="border-top:1px solid #0001;margin-top:8px;padding-top:6px"><label>${k+1}. parça başlığı</label><input data-bt value="${esc(r.title)}">
+  <div class="row"><div style="flex:1"><label>İlk sayfa</label><input data-b1 type="number" value="${esc(r.p1||"")}"></div><div style="flex:1"><label>Son sayfa</label><input data-b2 type="number" value="${esc(r.p2||"")}"></div></div></div>`).join("")}
+  <div class="row" style="margin-top:8px"><button class="pri sm" data-bk="${esc(p.id)}">Böl ve kaydet</button><button class="sm" data-bx="${esc(p.id)}">Vazgeç</button></div></div>`;
+}
+function doSplit(id){
+  const i=S.parts.findIndex(x=>x.id===id), p=S.parts[i]; if(!p||p.done) return;
+  const box=$("#ed-"+id), made=[...box.querySelectorAll(".bs")].map((r,k)=>({ id:String(p.id)+"_b"+(k+1)+"_"+uid().slice(0,4), lema:p.lema,
+    title:r.querySelector("[data-bt]").value.trim()||`${p.title} (${k+1}. kısım)`, p1:+r.querySelector("[data-b1]").value||null, p2:+r.querySelector("[data-b2]").value||null,
+    start:k===0?(p.start||""):"", summary:"", done:false, work:p.work||S.work, slug:p.slug, custom:true, splitOf:clone(p) }));
+  if(made.length<2) return;
+  S.parts.splice(i,1,...made);
+  /* Uzaktan gelen parça listesi güncellenince bölünmüş parçalar yerinde kalsın: "expanded" eşlemesi kullanılır. */
+  const ex=Object.assign({}, S.expanded||{}), ids=made.map(x=>x.id), host=Object.keys(ex).find(k=>ex[k].includes(p.id));
+  if(host) ex[host]=ex[host].flatMap(x=>x===p.id?ids:[x]); else ex[p.id]=ids; S.expanded=ex;
+  toast("Parça @ parçaya bölündü", String(made.length)); save();
+}
+function undoSplit(id){
+  const a=S.parts.find(x=>x.id===id); if(!a||!a.splitOf) return; const orig=a.splitOf;
+  const sib=S.parts.filter(x=>x.splitOf&&x.splitOf.id===orig.id); if(sib.some(x=>x.done)){ toast("Okunmuş parçası olduğu için geri alınamaz"); return; }
+  const i=S.parts.findIndex(x=>x.splitOf&&x.splitOf.id===orig.id);
+  const ids=sib.map(x=>x.id), ex=Object.assign({}, S.expanded||{});
+  for(const k of Object.keys(ex)){ if(k===orig.id&&ex[k].every(x=>ids.includes(x))) delete ex[k]; else if(ex[k].some(x=>ids.includes(x))){ const out=[]; ex[k].forEach(x=>{ if(!ids.includes(x)) out.push(x); else if(!out.includes(orig.id)) out.push(orig.id); }); ex[k]=out; } }
+  S.expanded=ex;
+  S.parts=S.parts.filter(x=>!(x.splitOf&&x.splitOf.id===orig.id)); S.parts.splice(i,0,orig);
+  toast("Bölme geri alındı"); save();
 }
 function membersList(){
   return `<p class="note">Sıra bu listeye göre döner. Gelecek hafta ilk okuyacak: <b>${esc(mById(S.next.member)?.name||"—")}</b></p>
@@ -998,6 +1040,11 @@ document.addEventListener("click", async e=>{
   if(b.id==="spAdd") return addSplit();
   if(b.id==="spClr"){ draft.split=[]; render(); return; }
   if(b.id==="addPart"){ const p={id:uid(),lema:S.parts.filter(x=>!x.done).at(-1)?.lema||"Lem'a",title:"Yeni parça",p1:null,p2:null,done:false}; S.parts.push(p); await save(); const box=$("#ed-"+p.id); if(box){ box.innerHTML=editForm(p); box.scrollIntoView(); } return; }
+  if(d.bl){ const box=$("#ed-"+d.bl), p=S.parts.find(x=>x.id===d.bl); box.innerHTML = box.querySelector(".bs") ? "" : partSplitForm(p, Math.min(10,splitBase(p).n)); return; }
+  if(d.bc){ const p=S.parts.find(x=>x.id===d.bc); $("#ed-"+d.bc).innerHTML=partSplitForm(p, Math.max(2,Math.min(10,+d.n))); return; }
+  if(d.bk) return doSplit(d.bk);
+  if(d.bx){ $("#ed-"+d.bx).innerHTML=""; return; }
+  if(d.bu) return undoSplit(d.bu);
   if(d.ed){ const box=$("#ed-"+d.ed); box.innerHTML = box.innerHTML ? "" : editForm(S.parts.find(p=>p.id===d.ed)); return; }
   if(d.sv){ const p=S.parts.find(x=>x.id===d.sv); const box=$("#ed-"+d.sv); box.querySelectorAll("[data-f]").forEach(i=>{ const f=i.dataset.f; p[f] = i.type==="checkbox"?i.checked:(i.type==="number"?(+i.value||null):i.value.trim()); }); if(p.p1) delete p.tbd; toast("Kaydedildi"); return save(); }
   if(d.del){ S.parts=S.parts.filter(p=>p.id!==d.del); return save(); }
